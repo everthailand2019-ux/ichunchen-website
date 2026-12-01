@@ -8,8 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261201">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261201b">
 <style>
 .study-wrap { max-width: 680px; margin: 0 auto; padding: 48px 0 72px; }
 .study-label {
@@ -26,11 +26,12 @@
 }
 .study-hero .sub { color: var(--muted); font-size: 15px; }
 
-.study-lang-toggle { display: flex; gap: 6px; margin-bottom: 36px; }
+.study-lang-toggle { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 36px; }
 .study-lang-toggle button {
-  padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px;
   background: var(--surface); color: var(--muted); cursor: pointer;
-  font-family: var(--body); font-size: 13px; font-weight: 500; transition: all .15s;
+  font-family: var(--body); font-size: 12.5px; font-weight: 500; transition: all .15s;
+  white-space: nowrap;
 }
 .study-lang-toggle button:hover { border-color: var(--gold); color: var(--ink); }
 .study-lang-toggle button.active {
@@ -77,13 +78,27 @@
 .study-wrap h1[lang].active-lang { display: block; }
 .study-wrap p.sub[lang].active-lang { display: block; }
 
+/* RTL support for Arabic */
+.study-wrap [dir="rtl"] { text-align: right; }
+.study-wrap [dir="rtl"] .study-section ul { padding-left: 0; padding-right: 18px; }
+.study-wrap [dir="rtl"] .study-card { border-left: 1px solid var(--line); border-right: 3px solid var(--pine); }
+.study-wrap [dir="rtl"] .study-label { direction: rtl; }
+.study-wrap [dir="rtl"] .study-label::before { order: 1; }
+.study-wrap [dir="rtl"] .study-contact { text-align: center; }
+[lang="ar"] { font-family: "Noto Sans Arabic", "Inter", sans-serif; }
+[lang="ja"] { font-family: "Noto Sans JP", "Inter", sans-serif; }
+
 .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 24px; }
 .back-link:hover { color: var(--pine); }
 .back-link svg { width: 14px; height: 14px; }
 
 .study-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; border-radius: 12px; overflow: hidden; }
 .study-photos img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
-@media (max-width: 520px) { .study-photos { grid-template-columns: 1fr; } .study-photos img { height: 180px; } }
+@media (max-width: 520px) {
+  .study-photos { grid-template-columns: 1fr; }
+  .study-photos img { height: 180px; }
+  .study-lang-toggle button { padding: 4px 10px; font-size: 12px; }
+}
 </style>
 </head>
 <body>
@@ -111,17 +126,38 @@
 <a class="back-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to Projects</a>
 
 <div class="study-hero">
-  <div class="study-label" lang="de" class="active-lang">Qualitative Pilotstudie</div>
+  <div class="study-label active-lang" lang="de">Qualitative Pilotstudie</div>
   <div class="study-label" lang="en">Qualitative Pilot Study</div>
   <div class="study-label" lang="zh-Hant">質性先導研究</div>
+  <div class="study-label" lang="tr">Nitel Pilot Çalışma</div>
+  <div class="study-label" lang="ar">دراسة نوعية تجريبية</div>
+  <div class="study-label" lang="uk">Якісне пілотне дослідження</div>
+  <div class="study-label" lang="pl">Jakościowe badanie pilotażowe</div>
+  <div class="study-label" lang="el">Ποιοτική πιλοτική μελέτη</div>
+  <div class="study-label" lang="it">Studio pilota qualitativo</div>
+  <div class="study-label" lang="ja">質的パイロット研究</div>
 
-  <h1 lang="de" class="active-lang">Altern, Migration und Hitze</h1>
+  <h1 class="active-lang" lang="de">Altern, Migration und Hitze</h1>
   <h1 lang="en">Ageing, Migration and Heat</h1>
   <h1 lang="zh-Hant">老化、遷移與高溫</h1>
+  <h1 lang="tr">Yaşlanma, Göç ve Sıcaklık</h1>
+  <h1 lang="ar">الشيخوخة والهجرة والحرارة</h1>
+  <h1 lang="uk">Старіння, міграція та спека</h1>
+  <h1 lang="pl">Starzenie się, migracja i upały</h1>
+  <h1 lang="el">Γήρανση, μετανάστευση και καύσωνας</h1>
+  <h1 lang="it">Invecchiamento, migrazione e calore</h1>
+  <h1 lang="ja">加齢・移住・暑熱</h1>
 
-  <p class="sub" lang="de" class="active-lang">Raum Düsseldorf · TU Dortmund</p>
+  <p class="sub active-lang" lang="de">Raum Düsseldorf · TU Dortmund</p>
   <p class="sub" lang="en">Düsseldorf area · TU Dortmund University</p>
   <p class="sub" lang="zh-Hant">杜塞道夫地區 · 多特蒙德工業大學</p>
+  <p class="sub" lang="tr">Düsseldorf bölgesi · TU Dortmund Üniversitesi</p>
+  <p class="sub" lang="ar">منطقة دوسلدورف · جامعة دورتموند التقنية</p>
+  <p class="sub" lang="uk">Район Дюссельдорфа · Технічний університет Дортмунда</p>
+  <p class="sub" lang="pl">Region Düsseldorfu · TU Dortmund</p>
+  <p class="sub" lang="el">Περιοχή Ντίσελντορφ · Πανεπιστήμιο TU Dortmund</p>
+  <p class="sub" lang="it">Area di Düsseldorf · TU Dortmund</p>
+  <p class="sub" lang="ja">デュッセルドルフ地域 · ドルトムント工科大学</p>
 </div>
 
 <div class="study-photos">
@@ -132,6 +168,13 @@
 <div class="study-lang-toggle">
   <button onclick="switchLang('de')" class="active" id="btn-de">Deutsch</button>
   <button onclick="switchLang('en')" id="btn-en">English</button>
+  <button onclick="switchLang('tr')" id="btn-tr">Türkçe</button>
+  <button onclick="switchLang('ar')" id="btn-ar">العربية</button>
+  <button onclick="switchLang('uk')" id="btn-uk">Українська</button>
+  <button onclick="switchLang('pl')" id="btn-pl">Polski</button>
+  <button onclick="switchLang('el')" id="btn-el">Ελληνικά</button>
+  <button onclick="switchLang('it')" id="btn-it">Italiano</button>
+  <button onclick="switchLang('ja')" id="btn-ja">日本語</button>
   <button onclick="switchLang('zh-Hant')" id="btn-zh-Hant">中文</button>
 </div>
 
@@ -142,7 +185,6 @@
 <p>Hitzewellen treffen ältere Menschen besonders hart. Für Menschen mit Migrationsgeschichte können Sprachbarrieren, geringere Vertrautheit mit dem deutschen Gesundheitssystem und fehlende lokale Netzwerke die Belastung zusätzlich verstärken.</p>
 <p>In dieser Pilotstudie möchten wir erfahren, wie ältere Menschen mit Migrationsgeschichte im Raum Düsseldorf Hitze im Alltag erleben, welche sozialen Kontakte und Unterstützung ihnen zur Verfügung stehen und welche Erwartungen sie an Gesundheits- und Pflegeangebote haben.</p>
 </div>
-
 <div class="study-section">
 <h2>Wer kann teilnehmen?</h2>
 <div class="study-card">
@@ -155,7 +197,6 @@
 </div>
 <p>Das Interview kann auf Deutsch, Englisch, Chinesisch (Mandarin) oder Japanisch geführt werden. In weiteren Sprachen ist eine qualifizierte Sprachmittlung möglich.</p>
 </div>
-
 <div class="study-section">
 <h2>Was erwartet Sie?</h2>
 <ul>
@@ -165,13 +206,11 @@
 <li>Keine Tests, keine medizinischen Untersuchungen, keine Fragen zum Aufenthaltsstatus</li>
 </ul>
 </div>
-
 <div class="study-section">
 <h2>Freiwilligkeit und Datenschutz</h2>
 <p>Die Teilnahme ist freiwillig. Sie können jederzeit Fragen überspringen, pausieren oder ohne Angabe von Gründen abbrechen. Ein Rücktritt hat keine Nachteile.</p>
 <p>Alle Daten werden pseudonymisiert und ausschließlich für diese Forschung verwendet. Verantwortlich ist die TU Dortmund. Die Studie wurde von der Ethikkommission der TU Dortmund geprüft und genehmigt.</p>
 </div>
-
 <div class="study-section">
 <h2>Interesse?</h2>
 <div class="study-contact">
@@ -180,7 +219,6 @@
 <p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
-
 <div class="study-ethics">
 <p>Ethikvotum GEKTUDO_2026_90 · Gemeinsame Ethikkommission der TU Dortmund und der FH Dortmund · Genehmigt 25.11.2026<br>
 Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
@@ -194,7 +232,6 @@ Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
 <p>Heat waves are especially dangerous for older adults. For people with a migration background, language barriers, unfamiliarity with the German health system, and limited local networks can make things harder.</p>
 <p>This pilot study explores how older adults with migration experience in the Düsseldorf area experience heat in daily life, what social contacts and support they have, and what they expect from health and care services.</p>
 </div>
-
 <div class="study-section">
 <h2>Who can take part?</h2>
 <div class="study-card">
@@ -207,7 +244,6 @@ Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
 </div>
 <p>Interviews can be conducted in German, English, Mandarin Chinese or Japanese. Qualified interpreting is available for other languages.</p>
 </div>
-
 <div class="study-section">
 <h2>What does participation involve?</h2>
 <ul>
@@ -217,13 +253,11 @@ Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
 <li>No tests, no medical exams, no questions about immigration status</li>
 </ul>
 </div>
-
 <div class="study-section">
 <h2>Voluntary and confidential</h2>
 <p>Participation is entirely voluntary. You may skip questions, take a break, or withdraw at any time without giving a reason and without any disadvantage.</p>
 <p>All data are pseudonymised and used solely for this research. The responsible institution is TU Dortmund University. The study was reviewed and approved by the TU Dortmund Ethics Committee.</p>
 </div>
-
 <div class="study-section">
 <h2>Interested?</h2>
 <div class="study-contact">
@@ -232,10 +266,338 @@ Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
 <p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
-
 <div class="study-ethics">
 <p>Ethics approval GEKTUDO_2026_90 · Joint Ethics Committee of TU Dortmund and FH Dortmund · Approved 25 Nov 2026<br>
 Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
+</div>
+</div>
+
+<!-- TURKISH -->
+<div lang="tr">
+<div class="study-section">
+<h2>Bu çalışma ne hakkında?</h2>
+<p>Sıcak hava dalgaları özellikle yaşlı insanlar için tehlikelidir. Göç geçmişi olan kişiler için dil engelleri, Alman sağlık sistemine yabancılık ve sınırlı yerel destek ağları, sıcaklığın getirdiği zorlukları daha da artırabilir.</p>
+<p>Bu pilot çalışma, Düsseldorf bölgesinde yaşayan göç deneyimine sahip yaşlı bireylerin günlük yaşamlarında sıcaklığı nasıl deneyimlediklerini, ne tür sosyal bağlantı ve desteklere sahip olduklarını ve sağlık ile bakım hizmetlerinden ne beklediklerini araştırmaktadır.</p>
+</div>
+<div class="study-section">
+<h2>Kimler katılabilir?</h2>
+<div class="study-card">
+<ul>
+<li>65 yaş ve üzeri</li>
+<li>Kişisel göç deneyimi</li>
+<li><strong>Düsseldorf bölgesinde</strong> ikamet (Düsseldorf ve çevre şehirler)</li>
+<li>Yüz yüze veya çevrimiçi görüşmeye katılma isteği</li>
+</ul>
+</div>
+<p>Görüşmeler Almanca, İngilizce, Çince (Mandarin) veya Japonca yapılabilir. Diğer diller için nitelikli tercümanlık hizmeti sağlanabilir.</p>
+</div>
+<div class="study-section">
+<h2>Katılım neyi içerir?</h2>
+<ul>
+<li>Yaklaşık 45–75 dakika süren bir görüşme, yüz yüze veya video ile</li>
+<li>Konular: sıcaklık deneyimleri, sosyal bağlantılar, sağlık ve bakım beklentileri</li>
+<li>Onayınızla görüşme ses kaydına alınır ve yazıya dökülür</li>
+<li>Test yok, tıbbi muayene yok, ikamet durumu hakkında soru yok</li>
+</ul>
+</div>
+<div class="study-section">
+<h2>Gönüllü ve gizli</h2>
+<p>Katılım tamamen gönüllüdür. Soruları atlayabilir, ara verebilir veya herhangi bir neden belirtmeksizin istediğiniz zaman çekilebilirsiniz. Bu durum hiçbir dezavantaja yol açmaz.</p>
+<p>Tüm veriler takma adla kaydedilir ve yalnızca bu araştırma için kullanılır. Sorumlu kurum TU Dortmund Üniversitesi'dir. Çalışma, TU Dortmund Etik Kurulu tarafından incelenmiş ve onaylanmıştır.</p>
+</div>
+<div class="study-section">
+<h2>İlgileniyor musunuz?</h2>
+<div class="study-contact">
+<p><strong>Dr. I-Chun Isabelle Chen</strong></p>
+<p>Misafir Araştırmacı<br>Sosyal Yapı ve Yaşlanan Toplumlar Sosyolojisi Kürsüsü<br>TU Dortmund Üniversitesi</p>
+<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+</div>
+</div>
+<div class="study-ethics">
+<p>Etik onay GEKTUDO_2026_90 · TU Dortmund ve FH Dortmund Ortak Etik Kurulu · 25 Kasım 2026 tarihinde onaylandı<br>
+Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
+</div>
+</div>
+
+<!-- ARABIC -->
+<div lang="ar" dir="rtl">
+<div class="study-section">
+<h2>ما موضوع هذه الدراسة؟</h2>
+<p>تُشكّل موجات الحر خطراً خاصاً على كبار السن. وبالنسبة للأشخاص ذوي الخلفية المهاجرة، قد تزيد حواجز اللغة وعدم الإلمام بنظام الرعاية الصحية الألماني ومحدودية شبكات الدعم المحلية من حدة هذه الأعباء.</p>
+<p>تستكشف هذه الدراسة التجريبية كيف يعيش كبار السن من ذوي الخبرة المهاجرة في منطقة دوسلدورف موجات الحر في حياتهم اليومية، وما هي العلاقات الاجتماعية والدعم المتاح لهم، وما يتوقعونه من خدمات الصحة والرعاية.</p>
+</div>
+<div class="study-section">
+<h2>من يمكنه المشاركة؟</h2>
+<div class="study-card">
+<ul>
+<li>٦٥ عاماً أو أكثر</li>
+<li>خبرة هجرة شخصية</li>
+<li>الإقامة في <strong>منطقة دوسلدورف</strong> (دوسلدورف والمدن المحيطة)</li>
+<li>الاستعداد لإجراء محادثة شخصياً أو عبر الإنترنت</li>
+</ul>
+</div>
+<p>يمكن إجراء المقابلات باللغة الألمانية أو الإنجليزية أو الصينية (الماندرين) أو اليابانية. تتوفر خدمة ترجمة مؤهلة للغات الأخرى.</p>
+</div>
+<div class="study-section">
+<h2>ماذا تتضمن المشاركة؟</h2>
+<ul>
+<li>محادثة مدتها حوالي ٤٥–٧٥ دقيقة، شخصياً أو عبر الفيديو</li>
+<li>المواضيع: تجارب الحر، العلاقات الاجتماعية، توقعات الصحة والرعاية</li>
+<li>بموافقتكم، يتم تسجيل المحادثة صوتياً ونسخها</li>
+<li>لا اختبارات، لا فحوصات طبية، لا أسئلة عن وضع الإقامة</li>
+</ul>
+</div>
+<div class="study-section">
+<h2>المشاركة طوعية وسرية</h2>
+<p>المشاركة طوعية تماماً. يمكنكم تخطي أي سؤال أو أخذ استراحة أو الانسحاب في أي وقت دون إبداء أسباب ودون أي ضرر.</p>
+<p>جميع البيانات مجهولة الهوية وتُستخدم فقط لأغراض هذا البحث. المؤسسة المسؤولة هي جامعة دورتموند التقنية. تمت مراجعة الدراسة والموافقة عليها من قبل لجنة الأخلاقيات في جامعة دورتموند التقنية.</p>
+</div>
+<div class="study-section">
+<h2>هل أنتم مهتمون؟</h2>
+<div class="study-contact">
+<p><strong>د. إي-تشون إيزابيل تشن</strong></p>
+<p>باحثة زائرة<br>كرسي البنية الاجتماعية وعلم اجتماع المجتمعات المسنّة<br>جامعة دورتموند التقنية</p>
+<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+</div>
+</div>
+<div class="study-ethics">
+<p>الموافقة الأخلاقية GEKTUDO_2026_90 · لجنة الأخلاقيات المشتركة لجامعة دورتموند التقنية وجامعة دورتموند للعلوم التطبيقية · تمت الموافقة في ٢٥ نوفمبر ٢٠٢٦<br>
+الإشراف الأكاديمي: أ.د. مارتينا براندت، جامعة دورتموند التقنية</p>
+</div>
+</div>
+
+<!-- UKRAINIAN -->
+<div lang="uk">
+<div class="study-section">
+<h2>Про що це дослідження?</h2>
+<p>Хвилі спеки становлять особливу небезпеку для людей похилого віку. Для осіб із міграційним досвідом мовні бар'єри, незнайомість із німецькою системою охорони здоров'я та обмежені місцеві мережі підтримки можуть додатково ускладнити ситуацію.</p>
+<p>Це пілотне дослідження вивчає, як люди похилого віку з міграційним досвідом у районі Дюссельдорфа переживають спеку в повсякденному житті, які соціальні контакти та підтримку вони мають, і чого очікують від медичних та соціальних послуг.</p>
+</div>
+<div class="study-section">
+<h2>Хто може взяти участь?</h2>
+<div class="study-card">
+<ul>
+<li>Вік 65 років або старше</li>
+<li>Особистий міграційний досвід</li>
+<li>Проживання в <strong>районі Дюссельдорфа</strong> (Дюссельдорф та навколишні міста)</li>
+<li>Готовність до бесіди особисто або онлайн</li>
+</ul>
+</div>
+<p>Інтерв'ю може проводитися німецькою, англійською, китайською (мандарин) або японською мовами. Для інших мов доступний кваліфікований переклад.</p>
+</div>
+<div class="study-section">
+<h2>Що передбачає участь?</h2>
+<ul>
+<li>Бесіда тривалістю приблизно 45–75 хвилин, особисто або через відеозв'язок</li>
+<li>Теми: досвід спеки, соціальні контакти, очікування щодо медичної допомоги та догляду</li>
+<li>За вашою згодою бесіда записується на аудіо та розшифровується</li>
+<li>Жодних тестів, медичних обстежень, питань щодо імміграційного статусу</li>
+</ul>
+</div>
+<div class="study-section">
+<h2>Добровільно та конфіденційно</h2>
+<p>Участь є повністю добровільною. Ви можете пропустити будь-яке запитання, зробити перерву або відмовитися від участі в будь-який момент без пояснення причин і без будь-яких негативних наслідків.</p>
+<p>Усі дані псевдонімізуються та використовуються виключно для цього дослідження. Відповідальна установа — Технічний університет Дортмунда (TU Dortmund). Дослідження було розглянуто та схвалено Етичним комітетом TU Dortmund.</p>
+</div>
+<div class="study-section">
+<h2>Зацікавлені?</h2>
+<div class="study-contact">
+<p><strong>Д-р І-Чунь Ізабель Чен</strong></p>
+<p>Запрошена дослідниця<br>Кафедра соціальної структури та соціології старіючих суспільств<br>Технічний університет Дортмунда</p>
+<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+</div>
+</div>
+<div class="study-ethics">
+<p>Етичне схвалення GEKTUDO_2026_90 · Спільний етичний комітет TU Dortmund та FH Dortmund · Схвалено 25 листопада 2026<br>
+Науковий керівник: проф. д-р Мартіна Брандт, Технічний університет Дортмунда</p>
+</div>
+</div>
+
+<!-- POLISH -->
+<div lang="pl">
+<div class="study-section">
+<h2>O czym jest to badanie?</h2>
+<p>Fale upałów stanowią szczególne zagrożenie dla osób starszych. Dla osób z doświadczeniem migracyjnym bariery językowe, nieznajomość niemieckiego systemu opieki zdrowotnej oraz ograniczone lokalne sieci wsparcia mogą dodatkowo pogłębić trudności.</p>
+<p>Niniejsze badanie pilotażowe bada, jak osoby starsze z doświadczeniem migracyjnym w regionie Düsseldorfu odczuwają upały w codziennym życiu, jakie mają kontakty społeczne i wsparcie oraz czego oczekują od usług zdrowotnych i opiekuńczych.</p>
+</div>
+<div class="study-section">
+<h2>Kto może wziąć udział?</h2>
+<div class="study-card">
+<ul>
+<li>Wiek 65 lat lub więcej</li>
+<li>Osobiste doświadczenie migracyjne</li>
+<li>Miejsce zamieszkania w <strong>regionie Düsseldorfu</strong> (Düsseldorf i okoliczne miasta)</li>
+<li>Gotowość do rozmowy osobiście lub online</li>
+</ul>
+</div>
+<p>Wywiady mogą być prowadzone w języku niemieckim, angielskim, chińskim (mandaryński) lub japońskim. Dla innych języków dostępne jest tłumaczenie przez wykwalifikowanego tłumacza.</p>
+</div>
+<div class="study-section">
+<h2>Co obejmuje udział?</h2>
+<ul>
+<li>Rozmowa trwająca ok. 45–75 minut, osobiście lub przez wideo</li>
+<li>Tematy: doświadczenia związane z upałami, kontakty społeczne, oczekiwania wobec opieki zdrowotnej</li>
+<li>Za Państwa zgodą rozmowa jest nagrywana i transkrybowana</li>
+<li>Bez testów, badań lekarskich, pytań o status pobytowy</li>
+</ul>
+</div>
+<div class="study-section">
+<h2>Dobrowolność i poufność</h2>
+<p>Udział jest całkowicie dobrowolny. Mogą Państwo pominąć pytania, zrobić przerwę lub wycofać się w dowolnym momencie bez podania przyczyny i bez żadnych negatywnych konsekwencji.</p>
+<p>Wszystkie dane są pseudonimizowane i wykorzystywane wyłącznie do celów niniejszego badania. Instytucją odpowiedzialną jest TU Dortmund. Badanie zostało sprawdzone i zatwierdzone przez Komisję Etyki TU Dortmund.</p>
+</div>
+<div class="study-section">
+<h2>Zainteresowani?</h2>
+<div class="study-contact">
+<p><strong>Dr I-Chun Isabelle Chen</strong></p>
+<p>Wizytująca badaczka<br>Katedra Struktury Społecznej i Socjologii Starzejących się Społeczeństw<br>TU Dortmund</p>
+<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+</div>
+</div>
+<div class="study-ethics">
+<p>Zgoda etyczna GEKTUDO_2026_90 · Wspólna Komisja Etyki TU Dortmund i FH Dortmund · Zatwierdzona 25 listopada 2026<br>
+Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
+</div>
+</div>
+
+<!-- GREEK -->
+<div lang="el">
+<div class="study-section">
+<h2>Τι αφορά αυτή η μελέτη;</h2>
+<p>Οι καύσωνες είναι ιδιαίτερα επικίνδυνοι για τους ηλικιωμένους. Για τα άτομα με μεταναστευτική εμπειρία, τα γλωσσικά εμπόδια, η άγνοια του γερμανικού συστήματος υγείας και τα περιορισμένα τοπικά δίκτυα υποστήριξης μπορούν να επιδεινώσουν την κατάσταση.</p>
+<p>Αυτή η πιλοτική μελέτη διερευνά πώς οι ηλικιωμένοι με μεταναστευτική εμπειρία στην περιοχή του Ντίσελντορφ βιώνουν τη ζέστη στην καθημερινή τους ζωή, ποιες κοινωνικές επαφές και υποστήριξη έχουν και τι προσδοκούν από τις υπηρεσίες υγείας και φροντίδας.</p>
+</div>
+<div class="study-section">
+<h2>Ποιοι μπορούν να συμμετάσχουν;</h2>
+<div class="study-card">
+<ul>
+<li>Ηλικία 65 ετών ή άνω</li>
+<li>Προσωπική μεταναστευτική εμπειρία</li>
+<li>Διαμονή στην <strong>περιοχή του Ντίσελντορφ</strong> (Ντίσελντορφ και γύρω πόλεις)</li>
+<li>Διάθεση για συνομιλία, δια ζώσης ή διαδικτυακά</li>
+</ul>
+</div>
+<p>Οι συνεντεύξεις μπορούν να πραγματοποιηθούν στα γερμανικά, αγγλικά, κινεζικά (μανδαρινικά) ή ιαπωνικά. Για άλλες γλώσσες, διατίθεται εξειδικευμένη διερμηνεία.</p>
+</div>
+<div class="study-section">
+<h2>Τι περιλαμβάνει η συμμετοχή;</h2>
+<ul>
+<li>Μια συνομιλία περίπου 45–75 λεπτών, δια ζώσης ή μέσω βίντεο</li>
+<li>Θέματα: εμπειρίες από καύσωνα, κοινωνικές επαφές, προσδοκίες υγείας και φροντίδας</li>
+<li>Με τη συγκατάθεσή σας, η συνομιλία ηχογραφείται και απομαγνητοφωνείται</li>
+<li>Χωρίς τεστ, ιατρικές εξετάσεις ή ερωτήσεις σχετικά με το καθεστώς παραμονής</li>
+</ul>
+</div>
+<div class="study-section">
+<h2>Εθελοντική και εμπιστευτική</h2>
+<p>Η συμμετοχή είναι εντελώς εθελοντική. Μπορείτε να παραλείψετε ερωτήσεις, να κάνετε διάλειμμα ή να αποσυρθείτε ανά πάσα στιγμή χωρίς αιτιολόγηση και χωρίς κανένα μειονέκτημα.</p>
+<p>Όλα τα δεδομένα ψευδωνυμοποιούνται και χρησιμοποιούνται αποκλειστικά για αυτή την έρευνα. Υπεύθυνο ίδρυμα είναι το Πανεπιστήμιο TU Dortmund. Η μελέτη εξετάστηκε και εγκρίθηκε από την Επιτροπή Δεοντολογίας του TU Dortmund.</p>
+</div>
+<div class="study-section">
+<h2>Ενδιαφέρεστε;</h2>
+<div class="study-contact">
+<p><strong>Δρ. I-Chun Isabelle Chen</strong></p>
+<p>Επισκέπτρια Ερευνήτρια<br>Έδρα Κοινωνικής Δομής και Κοινωνιολογίας Γηράσκουσων Κοινωνιών<br>Πανεπιστήμιο TU Dortmund</p>
+<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+</div>
+</div>
+<div class="study-ethics">
+<p>Έγκριση δεοντολογίας GEKTUDO_2026_90 · Κοινή Επιτροπή Δεοντολογίας TU Dortmund και FH Dortmund · Εγκρίθηκε 25 Νοεμβρίου 2026<br>
+Ακαδημαϊκή εποπτεία: Καθ. Δρ. Martina Brandt, Πανεπιστήμιο TU Dortmund</p>
+</div>
+</div>
+
+<!-- ITALIAN -->
+<div lang="it">
+<div class="study-section">
+<h2>Di cosa tratta questo studio?</h2>
+<p>Le ondate di calore sono particolarmente pericolose per le persone anziane. Per chi ha un'esperienza migratoria, le barriere linguistiche, la scarsa familiarità con il sistema sanitario tedesco e le reti locali di supporto limitate possono aggravare la situazione.</p>
+<p>Questo studio pilota esplora come le persone anziane con esperienza migratoria nella zona di Düsseldorf vivono il caldo nella vita quotidiana, quali contatti sociali e supporto hanno a disposizione e cosa si aspettano dai servizi sanitari e di assistenza.</p>
+</div>
+<div class="study-section">
+<h2>Chi può partecipare?</h2>
+<div class="study-card">
+<ul>
+<li>Età pari o superiore a 65 anni</li>
+<li>Esperienza migratoria personale</li>
+<li>Residenza nella <strong>zona di Düsseldorf</strong> (Düsseldorf e città circostanti)</li>
+<li>Disponibilità per un colloquio di persona o online</li>
+</ul>
+</div>
+<p>Le interviste possono essere condotte in tedesco, inglese, cinese mandarino o giapponese. Per altre lingue è disponibile un servizio di interpretariato qualificato.</p>
+</div>
+<div class="study-section">
+<h2>Cosa comporta la partecipazione?</h2>
+<ul>
+<li>Un colloquio di circa 45–75 minuti, di persona o in videochiamata</li>
+<li>Temi: esperienze con il caldo, contatti sociali, aspettative in materia di salute e assistenza</li>
+<li>Con il vostro consenso, il colloquio viene registrato e trascritto</li>
+<li>Nessun test, nessun esame medico, nessuna domanda sullo stato di soggiorno</li>
+</ul>
+</div>
+<div class="study-section">
+<h2>Volontaria e riservata</h2>
+<p>La partecipazione è interamente volontaria. Potete saltare domande, fare una pausa o ritirarvi in qualsiasi momento senza fornire motivazioni e senza alcuno svantaggio.</p>
+<p>Tutti i dati sono pseudonimizzati e utilizzati esclusivamente per questa ricerca. L'istituzione responsabile è la TU Dortmund. Lo studio è stato esaminato e approvato dal Comitato Etico della TU Dortmund.</p>
+</div>
+<div class="study-section">
+<h2>Interessati?</h2>
+<div class="study-contact">
+<p><strong>Dott.ssa I-Chun Isabelle Chen</strong></p>
+<p>Ricercatrice ospite<br>Cattedra di Struttura Sociale e Sociologia delle Società che Invecchiano<br>TU Dortmund</p>
+<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+</div>
+</div>
+<div class="study-ethics">
+<p>Approvazione etica GEKTUDO_2026_90 · Comitato Etico Congiunto della TU Dortmund e della FH Dortmund · Approvato il 25 novembre 2026<br>
+Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
+</div>
+</div>
+
+<!-- JAPANESE -->
+<div lang="ja">
+<div class="study-section">
+<h2>本研究について</h2>
+<p>猛暑は高齢者にとって特に危険です。移住経験のある方にとっては、言語の壁、ドイツの医療制度への不慣れ、地域の支援ネットワークの不足が、暑さによる負担をさらに大きくする可能性があります。</p>
+<p>本パイロット研究では、デュッセルドルフ地域に住む移住経験を持つ高齢者が、日常生活においてどのように暑さを体験しているか、どのような社会的つながりや支援があるか、そして医療・介護サービスに何を期待しているかを調査します。</p>
+</div>
+<div class="study-section">
+<h2>参加条件</h2>
+<div class="study-card">
+<ul>
+<li>65歳以上</li>
+<li>ご自身に移住経験がある方</li>
+<li><strong>デュッセルドルフ地域</strong>（デュッセルドルフおよび周辺都市）にお住まいの方</li>
+<li>対面またはオンラインでの面談にご協力いただける方</li>
+</ul>
+</div>
+<p>面談はドイツ語、英語、中国語（普通話）、日本語で実施可能です。その他の言語については、資格を持つ通訳を手配できます。</p>
+</div>
+<div class="study-section">
+<h2>参加内容</h2>
+<ul>
+<li>約45〜75分の面談（対面またはビデオ通話）</li>
+<li>テーマ：暑さの体験、社会的つながり、医療・介護への期待</li>
+<li>ご同意の上、面談を録音し文字起こしいたします</li>
+<li>テスト、医学的検査、在留資格に関する質問はありません</li>
+</ul>
+</div>
+<div class="study-section">
+<h2>自発的参加と守秘義務</h2>
+<p>参加は完全に任意です。質問をスキップしたり、休憩を取ったり、理由を述べずにいつでも辞退することができます。不利益は一切ありません。</p>
+<p>すべてのデータは仮名化され、本研究のみに使用されます。責任機関はドルトムント工科大学（TU Dortmund）です。本研究はTU Dortmund倫理委員会の審査を受け、承認されています。</p>
+</div>
+<div class="study-section">
+<h2>ご関心のある方へ</h2>
+<div class="study-contact">
+<p><strong>陳 怡君（チェン・イーチュン）博士</strong></p>
+<p>客員研究員<br>社会構造・高齢社会社会学講座<br>ドルトムント工科大学</p>
+<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+</div>
+</div>
+<div class="study-ethics">
+<p>倫理審査承認 GEKTUDO_2026_90 · TU Dortmund・FH Dortmund合同倫理委員会 · 2026年11月25日承認<br>
+学術指導：マルティナ・ブラント教授（Prof. Dr. Martina Brandt）、ドルトムント工科大学</p>
 </div>
 </div>
 
@@ -246,7 +608,6 @@ Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 <p>熱浪對年長者的健康影響尤為嚴重。對於具有遷移背景的長者，語言障礙、對德國醫療體系的不熟悉以及有限的在地支持網絡，可能使高溫帶來的壓力更加嚴峻。</p>
 <p>本先導研究旨在了解居住在杜塞道夫地區、具有遷移經驗的年長者如何在日常生活中經歷高溫，他們擁有哪些社會聯繫與支持，以及對健康與照護服務有什麼期待。</p>
 </div>
-
 <div class="study-section">
 <h2>誰可以參加？</h2>
 <div class="study-card">
@@ -259,7 +620,6 @@ Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 </div>
 <p>訪談可以德語、英語、中文（普通話）或日語進行。其他語言可安排合格的口譯人員。</p>
 </div>
-
 <div class="study-section">
 <h2>參與方式</h2>
 <ul>
@@ -269,13 +629,11 @@ Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 <li>沒有測驗、沒有醫學檢查、不詢問居留身分</li>
 </ul>
 </div>
-
 <div class="study-section">
 <h2>自願與保密</h2>
 <p>參與完全自願。您可以跳過任何問題、暫停或隨時退出，無需說明原因，不會有任何不利影響。</p>
 <p>所有資料經去識別化處理，僅用於本研究。負責機構為多特蒙德工業大學（TU Dortmund）。本研究已通過 TU Dortmund 倫理委員會審查核准。</p>
 </div>
-
 <div class="study-section">
 <h2>有興趣參加？</h2>
 <div class="study-contact">
@@ -284,7 +642,6 @@ Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 <p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
-
 <div class="study-ethics">
 <p>倫理審查核准 GEKTUDO_2026_90 · TU Dortmund 與 FH Dortmund 聯合倫理委員會 · 2026年11月25日核准<br>
 學術指導：Martina Brandt 教授，多特蒙德工業大學</p>
@@ -301,14 +658,14 @@ Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 
 <script>
 function switchLang(lang) {
-  document.querySelectorAll('[lang]').forEach(function(el) {
-    if (el.tagName === 'HTML') return;
+  document.querySelectorAll('.study-wrap [lang]').forEach(function(el) {
     el.classList.toggle('active-lang', el.getAttribute('lang') === lang);
   });
   document.querySelectorAll('.study-lang-toggle button').forEach(function(btn) {
     btn.classList.toggle('active', btn.id === 'btn-' + lang);
   });
   document.documentElement.lang = lang;
+  document.documentElement.setAttribute('data-lang', lang);
 }
 </script>
 </body>
