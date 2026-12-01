@@ -12,7 +12,7 @@
       "brand": "Dr. I-Chun Isabelle Chen",
 
       "nav.lab": "Lab",
-      "nav.about": "About", "nav.research": "Research", "nav.publications": "Publications",
+      "nav.about": "About", "nav.research": "Research", "nav.projects": "Projects", "nav.publications": "Publications",
       "nav.teaching": "Teaching", "nav.awards": "Awards", "nav.service": "Service",
       "nav.blog": "Blog", "nav.contact": "Contact", "nav.card": "Card",
 
@@ -173,7 +173,7 @@
       "brand": "陳怡君　博士",
 
       "nav.lab": "實驗室",
-      "nav.about": "關於", "nav.research": "研究", "nav.publications": "著作",
+      "nav.about": "關於", "nav.research": "研究", "nav.projects": "研究計畫", "nav.publications": "著作",
       "nav.teaching": "教學", "nav.awards": "獎助", "nav.service": "服務",
       "nav.blog": "動態", "nav.contact": "聯絡", "nav.card": "名片",
 
