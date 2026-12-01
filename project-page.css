@@ -1,0 +1,117 @@
+/* shared styles for project subpages */
+.ppage { max-width: 760px; margin: 0 auto; padding: 48px 0 72px; }
+
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 24px; }
+.back-link:hover { color: var(--pine); }
+.back-link svg { width: 14px; height: 14px; }
+
+.ppage-hero { margin-bottom: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.ppage-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold-ink); margin-bottom: 10px;
+}
+.ppage-label::before { content: ""; width: 20px; height: 2px; background: var(--gold); }
+
+.ppage-hero h1 {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25;
+  margin: 0 0 6px; text-wrap: balance;
+}
+.ppage-sub { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+
+.ppage-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.ppage-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; font-weight: 500; color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.ppage-pill.active { color: var(--pine); font-weight: 600; }
+.ppage-pill.done { color: var(--gold-ink); font-weight: 600; }
+
+/* hero photos */
+.ppage-photos-hero {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-bottom: 36px; border-radius: 12px; overflow: hidden;
+}
+.ppage-photos-hero img {
+  width: 100%; height: 220px; object-fit: cover; border-radius: 10px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 520px) {
+  .ppage-photos-hero { grid-template-columns: 1fr; }
+  .ppage-photos-hero img { height: 180px; }
+}
+
+/* content sections */
+.ppage-section { margin-bottom: 36px; }
+.ppage-section h2 {
+  font-family: var(--display); font-weight: 600; font-size: 1.2rem;
+  margin: 0 0 12px; padding-bottom: 6px;
+  border-bottom: 2px solid var(--gold); display: inline-block;
+}
+.ppage-section h3 {
+  font-family: var(--display); font-weight: 600; font-size: 1rem;
+  margin: 24px 0 10px; color: var(--pine);
+}
+.ppage-section p {
+  font-size: 15px; color: var(--ink); margin: 0 0 12px; line-height: 1.72;
+}
+.ppage-section ul, .ppage-section ol {
+  padding-left: 20px; margin: 0 0 12px;
+}
+.ppage-section li {
+  font-size: 15px; color: var(--ink); margin-bottom: 8px; line-height: 1.65;
+}
+.ppage-section li::marker { color: var(--gold); }
+.ppage-section li strong { color: var(--pine); }
+
+/* photo grids */
+.ppage-photos-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin: 18px 0; border-radius: 10px; overflow: hidden;
+}
+.ppage-photos-grid img {
+  width: 100%; height: 180px; object-fit: cover; border-radius: 8px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 520px) {
+  .ppage-photos-grid { grid-template-columns: 1fr; }
+  .ppage-photos-grid img { height: 160px; }
+}
+
+/* card box */
+.ppage-card {
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--pine);
+  border-radius: 12px; padding: 18px 22px; margin: 14px 0;
+}
+.ppage-card strong { color: var(--pine); }
+
+/* tags */
+.ppage-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ppage-tag {
+  font-size: 12.5px; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); padding: 4px 11px; border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+
+/* links */
+.ppage-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ppage-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13.5px; font-weight: 500; color: var(--pine); text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface);
+  padding: 7px 14px; border-radius: 999px; transition: border-color .15s;
+}
+.ppage-link:hover { border-color: var(--gold); color: var(--gold-ink); }
+.ppage-link svg { width: 13px; height: 13px; }
+
+/* highlight quote */
+.ppage-highlight {
+  background: linear-gradient(170deg, var(--panel), var(--surface) 72%);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line));
+  border-left: 3px solid var(--gold); border-radius: 12px;
+  padding: 20px 24px; margin: 20px 0;
+}
+.ppage-highlight p { margin: 0; font-size: 15px; line-height: 1.72; }
+.ppage-highlight strong { color: var(--gold-ink); }

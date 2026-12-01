@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pilot Study: Heat &amp; Ageing — Dr. I-Chun Chen</title>
+<meta name="description" content="Qualitative pilot study on ageing, migration and heat in the Düsseldorf area. TU Dortmund University.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261201">
+<style>
+.study-wrap { max-width: 680px; margin: 0 auto; padding: 48px 0 72px; }
+.study-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold-ink); margin-bottom: 10px;
+}
+.study-label::before { content: ""; width: 20px; height: 2px; background: var(--gold); }
+.study-hero { text-align: left; margin-bottom: 36px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.study-hero h1 {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25;
+  margin: 0 0 8px; text-wrap: balance;
+}
+.study-hero .sub { color: var(--muted); font-size: 15px; }
+
+.study-lang-toggle { display: flex; gap: 6px; margin-bottom: 36px; }
+.study-lang-toggle button {
+  padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--muted); cursor: pointer;
+  font-family: var(--body); font-size: 13px; font-weight: 500; transition: all .15s;
+}
+.study-lang-toggle button:hover { border-color: var(--gold); color: var(--ink); }
+.study-lang-toggle button.active {
+  background: var(--pine); color: #fff; border-color: var(--pine); font-weight: 600;
+}
+
+.study-section { margin-bottom: 32px; }
+.study-section h2 {
+  font-family: var(--display); font-weight: 600; font-size: 1.1rem;
+  margin: 0 0 10px; padding-bottom: 6px;
+  border-bottom: 2px solid var(--gold); display: inline-block;
+}
+.study-section p { font-size: 15px; color: var(--ink); margin: 0 0 10px; line-height: 1.72; }
+.study-section ul { padding-left: 18px; margin: 0 0 10px; }
+.study-section li { font-size: 15px; color: var(--ink); margin-bottom: 8px; line-height: 1.65; }
+.study-section li::marker { color: var(--gold); }
+
+.study-card {
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--pine);
+  border-radius: 12px; padding: 18px 22px; margin: 16px 0;
+}
+.study-card strong { color: var(--pine); }
+
+.study-contact {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 24px; text-align: center; margin-top: 24px;
+}
+.study-contact p { margin: 0 0 4px; color: var(--ink); font-size: 15px; }
+.study-contact strong { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.study-contact a { color: var(--pine); font-weight: 600; text-decoration: none; }
+.study-contact a:hover { text-decoration: underline; }
+
+.study-ethics {
+  font-size: 13px; color: var(--faint); margin-top: 28px;
+  padding-top: 18px; border-top: 1px solid var(--line); line-height: 1.6;
+}
+
+.study-footer { margin-top: 36px; text-align: center; font-size: 13px; color: var(--faint); }
+
+.study-wrap [lang]:not(.active-lang) { display: none; }
+.study-wrap .active-lang { display: block; }
+.study-wrap h1[lang], .study-wrap p.sub[lang], .study-wrap .study-label[lang] { display: none; }
+.study-wrap h1[lang].active-lang, .study-wrap p.sub[lang].active-lang, .study-wrap .study-label[lang].active-lang { display: inline-flex; }
+.study-wrap h1[lang].active-lang { display: block; }
+.study-wrap p.sub[lang].active-lang { display: block; }
+
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 24px; }
+.back-link:hover { color: var(--pine); }
+.back-link svg { width: 14px; height: 14px; }
+
+.study-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; border-radius: 12px; overflow: hidden; }
+.study-photos img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+@media (max-width: 520px) { .study-photos { grid-template-columns: 1fr; } .study-photos img { height: 180px; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><img class="monogram" src="lab-logo.png" alt="Climate Care Lab" width="30" height="30"><span>I-Chun Chen, PhD</span></div>
+    <div class="bar-right">
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="projects.html" style="color: var(--ink); font-weight: 600;">Projects</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="index.html#teaching">Teaching</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="card.html">Card</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+<div class="study-wrap">
+
+<a class="back-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to Projects</a>
+
+<div class="study-hero">
+  <div class="study-label" lang="de" class="active-lang">Qualitative Pilotstudie</div>
+  <div class="study-label" lang="en">Qualitative Pilot Study</div>
+  <div class="study-label" lang="zh-Hant">質性先導研究</div>
+
+  <h1 lang="de" class="active-lang">Altern, Migration und Hitze</h1>
+  <h1 lang="en">Ageing, Migration and Heat</h1>
+  <h1 lang="zh-Hant">老化、遷移與高溫</h1>
+
+  <p class="sub" lang="de" class="active-lang">Raum Düsseldorf · TU Dortmund</p>
+  <p class="sub" lang="en">Düsseldorf area · TU Dortmund University</p>
+  <p class="sub" lang="zh-Hant">杜塞道夫地區 · 多特蒙德工業大學</p>
+</div>
+
+<div class="study-photos">
+  <img src="img/projects/tu-dortmund-campus.webp" alt="TU Dortmund University campus">
+  <img src="img/projects/dortmund-colleagues.webp" alt="Research meeting with colleagues at TU Dortmund">
+</div>
+
+<div class="study-lang-toggle">
+  <button onclick="switchLang('de')" class="active" id="btn-de">Deutsch</button>
+  <button onclick="switchLang('en')" id="btn-en">English</button>
+  <button onclick="switchLang('zh-Hant')" id="btn-zh-Hant">中文</button>
+</div>
+
+<!-- GERMAN -->
+<div lang="de" class="active-lang">
+<div class="study-section">
+<h2>Worum geht es?</h2>
+<p>Hitzewellen treffen ältere Menschen besonders hart. Für Menschen mit Migrationsgeschichte können Sprachbarrieren, geringere Vertrautheit mit dem deutschen Gesundheitssystem und fehlende lokale Netzwerke die Belastung zusätzlich verstärken.</p>
+<p>In dieser Pilotstudie möchten wir erfahren, wie ältere Menschen mit Migrationsgeschichte im Raum Düsseldorf Hitze im Alltag erleben, welche sozialen Kontakte und Unterstützung ihnen zur Verfügung stehen und welche Erwartungen sie an Gesundheits- und Pflegeangebote haben.</p>
+</div>
+
+<div class="study-section">
+<h2>Wer kann teilnehmen?</h2>
+<div class="study-card">
+<ul>
+<li>65 Jahre oder älter</li>
+<li>Eigene Migrationsgeschichte</li>
+<li>Wohnsitz im <strong>Raum Düsseldorf</strong> (Düsseldorf und Umgebung)</li>
+<li>Bereitschaft zu einem Gespräch (persönlich oder online)</li>
+</ul>
+</div>
+<p>Das Interview kann auf Deutsch, Englisch, Chinesisch (Mandarin) oder Japanisch geführt werden. In weiteren Sprachen ist eine qualifizierte Sprachmittlung möglich.</p>
+</div>
+
+<div class="study-section">
+<h2>Was erwartet Sie?</h2>
+<ul>
+<li>Ein Gespräch von ca. 45–75 Minuten, wahlweise vor Ort oder per Video</li>
+<li>Themen: Hitzeerfahrungen, soziale Kontakte, Gesundheits- und Pflegeerwartungen</li>
+<li>Mit Ihrer Einwilligung wird das Gespräch aufgenommen und verschriftlicht</li>
+<li>Keine Tests, keine medizinischen Untersuchungen, keine Fragen zum Aufenthaltsstatus</li>
+</ul>
+</div>
+
+<div class="study-section">
+<h2>Freiwilligkeit und Datenschutz</h2>
+<p>Die Teilnahme ist freiwillig. Sie können jederzeit Fragen überspringen, pausieren oder ohne Angabe von Gründen abbrechen. Ein Rücktritt hat keine Nachteile.</p>
+<p>Alle Daten werden pseudonymisiert und ausschließlich für diese Forschung verwendet. Verantwortlich ist die TU Dortmund. Die Studie wurde von der Ethikkommission der TU Dortmund geprüft und genehmigt.</p>
+</div>
+
+<div class="study-section">
+<h2>Interesse?</h2>
+<div class="study-contact">
+<p><strong>Dr. I-Chun Isabelle Chen</strong></p>
+<p>Visiting Researcher<br>Lehrstuhl für Sozialstruktur und Soziologie alternder Gesellschaften<br>TU Dortmund</p>
+<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+</div>
+</div>
+
+<div class="study-ethics">
+<p>Ethikvotum GEKTUDO_2026_90 · Gemeinsame Ethikkommission der TU Dortmund und der FH Dortmund · Genehmigt 25.11.2026<br>
+Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
+</div>
+</div>
+
+<!-- ENGLISH -->
+<div lang="en">
+<div class="study-section">
+<h2>What is this study about?</h2>
+<p>Heat waves are especially dangerous for older adults. For people with a migration background, language barriers, unfamiliarity with the German health system, and limited local networks can make things harder.</p>
+<p>This pilot study explores how older adults with migration experience in the Düsseldorf area experience heat in daily life, what social contacts and support they have, and what they expect from health and care services.</p>
+</div>
+
+<div class="study-section">
+<h2>Who can take part?</h2>
+<div class="study-card">
+<ul>
+<li>Aged 65 or older</li>
+<li>Personal migration experience</li>
+<li>Living in the <strong>Düsseldorf area</strong> (Düsseldorf and surrounding cities)</li>
+<li>Willing to have a conversation in person or online</li>
+</ul>
+</div>
+<p>Interviews can be conducted in German, English, Mandarin Chinese or Japanese. Qualified interpreting is available for other languages.</p>
+</div>
+
+<div class="study-section">
+<h2>What does participation involve?</h2>
+<ul>
+<li>A conversation of about 45–75 minutes, in person or by video</li>
+<li>Topics: heat experiences, social contacts, health and care expectations</li>
+<li>With your consent, the conversation is audio-recorded and transcribed</li>
+<li>No tests, no medical exams, no questions about immigration status</li>
+</ul>
+</div>
+
+<div class="study-section">
+<h2>Voluntary and confidential</h2>
+<p>Participation is entirely voluntary. You may skip questions, take a break, or withdraw at any time without giving a reason and without any disadvantage.</p>
+<p>All data are pseudonymised and used solely for this research. The responsible institution is TU Dortmund University. The study was reviewed and approved by the TU Dortmund Ethics Committee.</p>
+</div>
+
+<div class="study-section">
+<h2>Interested?</h2>
+<div class="study-contact">
+<p><strong>Dr I-Chun Isabelle Chen</strong></p>
+<p>Visiting Researcher<br>Chair of Social Structure and Sociology of Ageing Societies<br>TU Dortmund University</p>
+<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+</div>
+</div>
+
+<div class="study-ethics">
+<p>Ethics approval GEKTUDO_2026_90 · Joint Ethics Committee of TU Dortmund and FH Dortmund · Approved 25 Nov 2026<br>
+Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
+</div>
+</div>
+
+<!-- CHINESE -->
+<div lang="zh-Hant">
+<div class="study-section">
+<h2>研究簡介</h2>
+<p>熱浪對年長者的健康影響尤為嚴重。對於具有遷移背景的長者，語言障礙、對德國醫療體系的不熟悉以及有限的在地支持網絡，可能使高溫帶來的壓力更加嚴峻。</p>
+<p>本先導研究旨在了解居住在杜塞道夫地區、具有遷移經驗的年長者如何在日常生活中經歷高溫，他們擁有哪些社會聯繫與支持，以及對健康與照護服務有什麼期待。</p>
+</div>
+
+<div class="study-section">
+<h2>誰可以參加？</h2>
+<div class="study-card">
+<ul>
+<li>65 歲以上</li>
+<li>具有個人遷移經歷</li>
+<li>居住在<strong>杜塞道夫地區</strong>（杜塞道夫及周邊城市）</li>
+<li>願意進行面對面或線上訪談</li>
+</ul>
+</div>
+<p>訪談可以德語、英語、中文（普通話）或日語進行。其他語言可安排合格的口譯人員。</p>
+</div>
+
+<div class="study-section">
+<h2>參與方式</h2>
+<ul>
+<li>一次約 45–75 分鐘的訪談，面對面或視訊進行</li>
+<li>主題：高溫經驗、社會聯繫、健康與照護期待</li>
+<li>經您同意後，訪談將錄音並轉錄</li>
+<li>沒有測驗、沒有醫學檢查、不詢問居留身分</li>
+</ul>
+</div>
+
+<div class="study-section">
+<h2>自願與保密</h2>
+<p>參與完全自願。您可以跳過任何問題、暫停或隨時退出，無需說明原因，不會有任何不利影響。</p>
+<p>所有資料經去識別化處理，僅用於本研究。負責機構為多特蒙德工業大學（TU Dortmund）。本研究已通過 TU Dortmund 倫理委員會審查核准。</p>
+</div>
+
+<div class="study-section">
+<h2>有興趣參加？</h2>
+<div class="study-contact">
+<p><strong>陳怡君 博士（Dr. I-Chun Isabelle Chen）</strong></p>
+<p>訪問研究員<br>社會結構與高齡社會社會學講座<br>多特蒙德工業大學</p>
+<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+</div>
+</div>
+
+<div class="study-ethics">
+<p>倫理審查核准 GEKTUDO_2026_90 · TU Dortmund 與 FH Dortmund 聯合倫理委員會 · 2026年11月25日核准<br>
+學術指導：Martina Brandt 教授，多特蒙德工業大學</p>
+</div>
+</div>
+
+<div class="study-footer">
+<p>© 2026 Dr. I-Chun Isabelle Chen · Climate Care Lab</p>
+</div>
+
+</div><!-- /study-wrap -->
+</div><!-- /wrap -->
+</main>
+
+<script>
+function switchLang(lang) {
+  document.querySelectorAll('[lang]').forEach(function(el) {
+    if (el.tagName === 'HTML') return;
+    el.classList.toggle('active-lang', el.getAttribute('lang') === lang);
+  });
+  document.querySelectorAll('.study-lang-toggle button').forEach(function(btn) {
+    btn.classList.toggle('active', btn.id === 'btn-' + lang);
+  });
+  document.documentElement.lang = lang;
+}
+</script>
+</body>
+</html>
