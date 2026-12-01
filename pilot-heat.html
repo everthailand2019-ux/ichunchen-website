@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261201b">
+<link rel="stylesheet" href="styles.css?v=20261201d">
 <style>
 .study-wrap { max-width: 680px; margin: 0 auto; padding: 48px 0 72px; }
 .study-label {
@@ -107,13 +107,12 @@
   <div class="wrap">
     <div class="brand"><img class="monogram" src="lab-logo.png" alt="Climate Care Lab" width="30" height="30"><span>I-Chun Chen, PhD</span></div>
     <div class="bar-right">
-      <nav class="links">
-        <a href="index.html">Home</a>
-        <a href="projects.html" style="color: var(--ink); font-weight: 600;">Projects</a>
-        <a href="index.html#publications">Publications</a>
-        <a href="index.html#teaching">Teaching</a>
-        <a href="index.html#contact">Contact</a>
-        <a href="card.html">Card</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <nav class="links" id="mainNav">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="projects.html" data-i18n="nav.projects" style="color: var(--ink); font-weight: 600;">Projects</a>
+        <a href="index.html#publications" data-i18n="nav.publications">Publications</a>
+        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
       </nav>
     </div>
   </div>
@@ -192,7 +191,7 @@
 <li>65 Jahre oder älter</li>
 <li>Eigene Migrationsgeschichte</li>
 <li>Wohnsitz im <strong>Raum Düsseldorf</strong> (Düsseldorf und Umgebung)</li>
-<li>Bereitschaft zu einem Gespräch (persönlich oder online)</li>
+<li>Bereitschaft zu einem Gespräch (persönlich oder online (optional))</li>
 </ul>
 </div>
 <p>Das Interview kann auf Deutsch, Englisch, Chinesisch (Mandarin) oder Japanisch geführt werden. In weiteren Sprachen ist eine qualifizierte Sprachmittlung möglich.</p>
@@ -200,7 +199,7 @@
 <div class="study-section">
 <h2>Was erwartet Sie?</h2>
 <ul>
-<li>Ein Gespräch von ca. 45–75 Minuten, wahlweise vor Ort oder per Video</li>
+<li>Ein Gespräch von ca. 60–90 Minuten, vor Ort oder per Video (optional)</li>
 <li>Themen: Hitzeerfahrungen, soziale Kontakte, Gesundheits- und Pflegeerwartungen</li>
 <li>Mit Ihrer Einwilligung wird das Gespräch aufgenommen und verschriftlicht</li>
 <li>Keine Tests, keine medizinischen Untersuchungen, keine Fragen zum Aufenthaltsstatus</li>
@@ -220,7 +219,7 @@
 </div>
 </div>
 <div class="study-ethics">
-<p>Ethikvotum GEKTUDO_2026_90 · Gemeinsame Ethikkommission der TU Dortmund und der FH Dortmund · Genehmigt 25.11.2026<br>
+<p>Ethikvotum GEKTUDO_2026_90 · Ethikkommission der TU Dortmund · Genehmigt 25.11.2026<br>
 Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
 </div>
 </div>
@@ -239,7 +238,7 @@ Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
 <li>Aged 65 or older</li>
 <li>Personal migration experience</li>
 <li>Living in the <strong>Düsseldorf area</strong> (Düsseldorf and surrounding cities)</li>
-<li>Willing to have a conversation in person or online</li>
+<li>Willing to have a conversation in person or online (optional)</li>
 </ul>
 </div>
 <p>Interviews can be conducted in German, English, Mandarin Chinese or Japanese. Qualified interpreting is available for other languages.</p>
@@ -247,7 +246,7 @@ Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
 <div class="study-section">
 <h2>What does participation involve?</h2>
 <ul>
-<li>A conversation of about 45–75 minutes, in person or by video</li>
+<li>A conversation of about 60–90 minutes, in person or by video (optional)</li>
 <li>Topics: heat experiences, social contacts, health and care expectations</li>
 <li>With your consent, the conversation is audio-recorded and transcribed</li>
 <li>No tests, no medical exams, no questions about immigration status</li>
@@ -267,7 +266,7 @@ Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
 </div>
 </div>
 <div class="study-ethics">
-<p>Ethics approval GEKTUDO_2026_90 · Joint Ethics Committee of TU Dortmund and FH Dortmund · Approved 25 Nov 2026<br>
+<p>Ethics approval GEKTUDO_2026_90 · Ethics Committee of TU Dortmund · Approved 25 Nov 2026<br>
 Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 </div>
 </div>
@@ -286,7 +285,7 @@ Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 <li>65 yaş ve üzeri</li>
 <li>Kişisel göç deneyimi</li>
 <li><strong>Düsseldorf bölgesinde</strong> ikamet (Düsseldorf ve çevre şehirler)</li>
-<li>Yüz yüze veya çevrimiçi görüşmeye katılma isteği</li>
+<li>Yüz yüze veya çevrimiçi (isteğe bağlı) görüşmeye katılma isteği</li>
 </ul>
 </div>
 <p>Görüşmeler Almanca, İngilizce, Çince (Mandarin) veya Japonca yapılabilir. Diğer diller için nitelikli tercümanlık hizmeti sağlanabilir.</p>
@@ -294,7 +293,7 @@ Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 <div class="study-section">
 <h2>Katılım neyi içerir?</h2>
 <ul>
-<li>Yaklaşık 45–75 dakika süren bir görüşme, yüz yüze veya video ile</li>
+<li>Yaklaşık 60–90 dakika süren bir görüşme, yüz yüze veya video ile (isteğe bağlı)</li>
 <li>Konular: sıcaklık deneyimleri, sosyal bağlantılar, sağlık ve bakım beklentileri</li>
 <li>Onayınızla görüşme ses kaydına alınır ve yazıya dökülür</li>
 <li>Test yok, tıbbi muayene yok, ikamet durumu hakkında soru yok</li>
@@ -314,7 +313,7 @@ Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 </div>
 </div>
 <div class="study-ethics">
-<p>Etik onay GEKTUDO_2026_90 · TU Dortmund ve FH Dortmund Ortak Etik Kurulu · 25 Kasım 2026 tarihinde onaylandı<br>
+<p>Etik onay GEKTUDO_2026_90 · TU Dortmund Etik Kurulu · 25 Kasım 2026 tarihinde onaylandı<br>
 Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 </div>
 </div>
@@ -333,7 +332,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 <li>٦٥ عاماً أو أكثر</li>
 <li>خبرة هجرة شخصية</li>
 <li>الإقامة في <strong>منطقة دوسلدورف</strong> (دوسلدورف والمدن المحيطة)</li>
-<li>الاستعداد لإجراء محادثة شخصياً أو عبر الإنترنت</li>
+<li>الاستعداد لإجراء محادثة شخصياً أو عبر الإنترنت (اختياري)</li>
 </ul>
 </div>
 <p>يمكن إجراء المقابلات باللغة الألمانية أو الإنجليزية أو الصينية (الماندرين) أو اليابانية. تتوفر خدمة ترجمة مؤهلة للغات الأخرى.</p>
@@ -341,7 +340,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 <div class="study-section">
 <h2>ماذا تتضمن المشاركة؟</h2>
 <ul>
-<li>محادثة مدتها حوالي ٤٥–٧٥ دقيقة، شخصياً أو عبر الفيديو</li>
+<li>محادثة مدتها حوالي ٦٠–٩٠ دقيقة، شخصياً أو عبر الفيديو (اختياري)</li>
 <li>المواضيع: تجارب الحر، العلاقات الاجتماعية، توقعات الصحة والرعاية</li>
 <li>بموافقتكم، يتم تسجيل المحادثة صوتياً ونسخها</li>
 <li>لا اختبارات، لا فحوصات طبية، لا أسئلة عن وضع الإقامة</li>
@@ -361,7 +360,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 </div>
 </div>
 <div class="study-ethics">
-<p>الموافقة الأخلاقية GEKTUDO_2026_90 · لجنة الأخلاقيات المشتركة لجامعة دورتموند التقنية وجامعة دورتموند للعلوم التطبيقية · تمت الموافقة في ٢٥ نوفمبر ٢٠٢٦<br>
+<p>الموافقة الأخلاقية GEKTUDO_2026_90 · لجنة الأخلاقيات لجامعة دورتموند التقنية · تمت الموافقة في ٢٥ نوفمبر ٢٠٢٦<br>
 الإشراف الأكاديمي: أ.د. مارتينا براندت، جامعة دورتموند التقنية</p>
 </div>
 </div>
@@ -380,7 +379,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 <li>Вік 65 років або старше</li>
 <li>Особистий міграційний досвід</li>
 <li>Проживання в <strong>районі Дюссельдорфа</strong> (Дюссельдорф та навколишні міста)</li>
-<li>Готовність до бесіди особисто або онлайн</li>
+<li>Готовність до бесіди особисто або онлайн (за бажанням)</li>
 </ul>
 </div>
 <p>Інтерв'ю може проводитися німецькою, англійською, китайською (мандарин) або японською мовами. Для інших мов доступний кваліфікований переклад.</p>
@@ -388,7 +387,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 <div class="study-section">
 <h2>Що передбачає участь?</h2>
 <ul>
-<li>Бесіда тривалістю приблизно 45–75 хвилин, особисто або через відеозв'язок</li>
+<li>Бесіда тривалістю приблизно 60–90 хвилин, особисто або через відеозв'язок (за бажанням)</li>
 <li>Теми: досвід спеки, соціальні контакти, очікування щодо медичної допомоги та догляду</li>
 <li>За вашою згодою бесіда записується на аудіо та розшифровується</li>
 <li>Жодних тестів, медичних обстежень, питань щодо імміграційного статусу</li>
@@ -408,7 +407,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 </div>
 </div>
 <div class="study-ethics">
-<p>Етичне схвалення GEKTUDO_2026_90 · Спільний етичний комітет TU Dortmund та FH Dortmund · Схвалено 25 листопада 2026<br>
+<p>Етичне схвалення GEKTUDO_2026_90 · Етичний комітет TU Dortmund · Схвалено 25 листопада 2026<br>
 Науковий керівник: проф. д-р Мартіна Брандт, Технічний університет Дортмунда</p>
 </div>
 </div>
@@ -427,7 +426,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 <li>Wiek 65 lat lub więcej</li>
 <li>Osobiste doświadczenie migracyjne</li>
 <li>Miejsce zamieszkania w <strong>regionie Düsseldorfu</strong> (Düsseldorf i okoliczne miasta)</li>
-<li>Gotowość do rozmowy osobiście lub online</li>
+<li>Gotowość do rozmowy osobiście lub online (opcjonalnie)</li>
 </ul>
 </div>
 <p>Wywiady mogą być prowadzone w języku niemieckim, angielskim, chińskim (mandaryński) lub japońskim. Dla innych języków dostępne jest tłumaczenie przez wykwalifikowanego tłumacza.</p>
@@ -435,7 +434,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 <div class="study-section">
 <h2>Co obejmuje udział?</h2>
 <ul>
-<li>Rozmowa trwająca ok. 45–75 minut, osobiście lub przez wideo</li>
+<li>Rozmowa trwająca ok. 60–90 minut, osobiście lub przez wideo (opcjonalnie)</li>
 <li>Tematy: doświadczenia związane z upałami, kontakty społeczne, oczekiwania wobec opieki zdrowotnej</li>
 <li>Za Państwa zgodą rozmowa jest nagrywana i transkrybowana</li>
 <li>Bez testów, badań lekarskich, pytań o status pobytowy</li>
@@ -455,7 +454,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 </div>
 </div>
 <div class="study-ethics">
-<p>Zgoda etyczna GEKTUDO_2026_90 · Wspólna Komisja Etyki TU Dortmund i FH Dortmund · Zatwierdzona 25 listopada 2026<br>
+<p>Zgoda etyczna GEKTUDO_2026_90 · Komisja Etyki TU Dortmund · Zatwierdzona 25 listopada 2026<br>
 Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 </div>
 </div>
@@ -474,7 +473,7 @@ Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 <li>Ηλικία 65 ετών ή άνω</li>
 <li>Προσωπική μεταναστευτική εμπειρία</li>
 <li>Διαμονή στην <strong>περιοχή του Ντίσελντορφ</strong> (Ντίσελντορφ και γύρω πόλεις)</li>
-<li>Διάθεση για συνομιλία, δια ζώσης ή διαδικτυακά</li>
+<li>Διάθεση για συνομιλία, δια ζώσης ή διαδικτυακά (προαιρετικά)</li>
 </ul>
 </div>
 <p>Οι συνεντεύξεις μπορούν να πραγματοποιηθούν στα γερμανικά, αγγλικά, κινεζικά (μανδαρινικά) ή ιαπωνικά. Για άλλες γλώσσες, διατίθεται εξειδικευμένη διερμηνεία.</p>
@@ -482,7 +481,7 @@ Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 <div class="study-section">
 <h2>Τι περιλαμβάνει η συμμετοχή;</h2>
 <ul>
-<li>Μια συνομιλία περίπου 45–75 λεπτών, δια ζώσης ή μέσω βίντεο</li>
+<li>Μια συνομιλία περίπου 60–90 λεπτών, δια ζώσης ή μέσω βίντεο (προαιρετικά)</li>
 <li>Θέματα: εμπειρίες από καύσωνα, κοινωνικές επαφές, προσδοκίες υγείας και φροντίδας</li>
 <li>Με τη συγκατάθεσή σας, η συνομιλία ηχογραφείται και απομαγνητοφωνείται</li>
 <li>Χωρίς τεστ, ιατρικές εξετάσεις ή ερωτήσεις σχετικά με το καθεστώς παραμονής</li>
@@ -502,7 +501,7 @@ Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 </div>
 </div>
 <div class="study-ethics">
-<p>Έγκριση δεοντολογίας GEKTUDO_2026_90 · Κοινή Επιτροπή Δεοντολογίας TU Dortmund και FH Dortmund · Εγκρίθηκε 25 Νοεμβρίου 2026<br>
+<p>Έγκριση δεοντολογίας GEKTUDO_2026_90 · Επιτροπή Δεοντολογίας TU Dortmund · Εγκρίθηκε 25 Νοεμβρίου 2026<br>
 Ακαδημαϊκή εποπτεία: Καθ. Δρ. Martina Brandt, Πανεπιστήμιο TU Dortmund</p>
 </div>
 </div>
@@ -521,7 +520,7 @@ Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 <li>Età pari o superiore a 65 anni</li>
 <li>Esperienza migratoria personale</li>
 <li>Residenza nella <strong>zona di Düsseldorf</strong> (Düsseldorf e città circostanti)</li>
-<li>Disponibilità per un colloquio di persona o online</li>
+<li>Disponibilità per un colloquio di persona o online (facoltativo)</li>
 </ul>
 </div>
 <p>Le interviste possono essere condotte in tedesco, inglese, cinese mandarino o giapponese. Per altre lingue è disponibile un servizio di interpretariato qualificato.</p>
@@ -529,7 +528,7 @@ Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 <div class="study-section">
 <h2>Cosa comporta la partecipazione?</h2>
 <ul>
-<li>Un colloquio di circa 45–75 minuti, di persona o in videochiamata</li>
+<li>Un colloquio di circa 60–90 minuti, di persona o in videochiamata (facoltativo)</li>
 <li>Temi: esperienze con il caldo, contatti sociali, aspettative in materia di salute e assistenza</li>
 <li>Con il vostro consenso, il colloquio viene registrato e trascritto</li>
 <li>Nessun test, nessun esame medico, nessuna domanda sullo stato di soggiorno</li>
@@ -549,7 +548,7 @@ Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 </div>
 </div>
 <div class="study-ethics">
-<p>Approvazione etica GEKTUDO_2026_90 · Comitato Etico Congiunto della TU Dortmund e della FH Dortmund · Approvato il 25 novembre 2026<br>
+<p>Approvazione etica GEKTUDO_2026_90 · Comitato Etico della TU Dortmund · Approvato il 25 novembre 2026<br>
 Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 </div>
 </div>
@@ -568,7 +567,7 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 <li>65歳以上</li>
 <li>ご自身に移住経験がある方</li>
 <li><strong>デュッセルドルフ地域</strong>（デュッセルドルフおよび周辺都市）にお住まいの方</li>
-<li>対面またはオンラインでの面談にご協力いただける方</li>
+<li>対面またはオンライン（任意）での面談にご協力いただける方</li>
 </ul>
 </div>
 <p>面談はドイツ語、英語、中国語（普通話）、日本語で実施可能です。その他の言語については、資格を持つ通訳を手配できます。</p>
@@ -576,7 +575,7 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 <div class="study-section">
 <h2>参加内容</h2>
 <ul>
-<li>約45〜75分の面談（対面またはビデオ通話）</li>
+<li>約60〜90分の面談（対面またはビデオ通話（任意））</li>
 <li>テーマ：暑さの体験、社会的つながり、医療・介護への期待</li>
 <li>ご同意の上、面談を録音し文字起こしいたします</li>
 <li>テスト、医学的検査、在留資格に関する質問はありません</li>
@@ -596,7 +595,7 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 </div>
 </div>
 <div class="study-ethics">
-<p>倫理審査承認 GEKTUDO_2026_90 · TU Dortmund・FH Dortmund合同倫理委員会 · 2026年11月25日承認<br>
+<p>倫理審査承認 GEKTUDO_2026_90 · TU Dortmund 倫理委員会 · 2026年11月25日承認<br>
 学術指導：マルティナ・ブラント教授（Prof. Dr. Martina Brandt）、ドルトムント工科大学</p>
 </div>
 </div>
@@ -615,7 +614,7 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 <li>65 歲以上</li>
 <li>具有個人遷移經歷</li>
 <li>居住在<strong>杜塞道夫地區</strong>（杜塞道夫及周邊城市）</li>
-<li>願意進行面對面或線上訪談</li>
+<li>願意進行面對面或線上（選擇性）訪談</li>
 </ul>
 </div>
 <p>訪談可以德語、英語、中文（普通話）或日語進行。其他語言可安排合格的口譯人員。</p>
@@ -623,7 +622,7 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 <div class="study-section">
 <h2>參與方式</h2>
 <ul>
-<li>一次約 45–75 分鐘的訪談，面對面或視訊進行</li>
+<li>一次約 60–90 分鐘的訪談，面對面或視訊（選擇性）進行</li>
 <li>主題：高溫經驗、社會聯繫、健康與照護期待</li>
 <li>經您同意後，訪談將錄音並轉錄</li>
 <li>沒有測驗、沒有醫學檢查、不詢問居留身分</li>
@@ -643,7 +642,7 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 </div>
 </div>
 <div class="study-ethics">
-<p>倫理審查核准 GEKTUDO_2026_90 · TU Dortmund 與 FH Dortmund 聯合倫理委員會 · 2026年11月25日核准<br>
+<p>倫理審查核准 GEKTUDO_2026_90 · TU Dortmund 倫理委員會 · 2026年11月25日核准<br>
 學術指導：Martina Brandt 教授，多特蒙德工業大學</p>
 </div>
 </div>
@@ -667,6 +666,7 @@ function switchLang(lang) {
   document.documentElement.lang = lang;
   document.documentElement.setAttribute('data-lang', lang);
 }
+(function(){var b=document.getElementById("menuBtn"),n=document.getElementById("mainNav");if(!b||!n)return;b.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})})();
 </script>
 </body>
 </html>

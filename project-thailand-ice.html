@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261201">
-<link rel="stylesheet" href="project-page.css?v=20261201">
+<link rel="stylesheet" href="styles.css?v=20261201d">
+<link rel="stylesheet" href="project-page.css?v=20261201d">
 </head>
 <body>
 
@@ -18,13 +18,12 @@
   <div class="wrap">
     <div class="brand"><img class="monogram" src="lab-logo.png" alt="Climate Care Lab" width="30" height="30"><span data-i18n="brand">I-Chun Chen, PhD</span></div>
     <div class="bar-right">
-      <nav class="links">
-        <a href="index.html">Home</a>
-        <a href="projects.html" style="color: var(--ink); font-weight: 600;">Projects</a>
-        <a href="index.html#publications">Publications</a>
-        <a href="index.html#teaching">Teaching</a>
-        <a href="index.html#contact">Contact</a>
-        <a href="card.html">Card</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <nav class="links" id="mainNav">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="projects.html" data-i18n="nav.projects" style="color: var(--ink); font-weight: 600;">Projects</a>
+        <a href="index.html#publications" data-i18n="nav.publications">Publications</a>
+        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <button class="lang-btn" id="langToggle" type="button" aria-label="切換為中文">中文</button>
     </div>
@@ -138,6 +137,7 @@
   var DICT = {
     en: {
       "brand": "Dr. I-Chun Isabelle Chen",
+      "nav.home": "Home", "nav.projects": "Projects", "nav.publications": "Publications", "nav.contact": "Contact",
       "title": "Resilient Ageing under Climate Stress",
       "subtitle": "ICE Climate Emotions and the Department of Older Persons (Thailand)",
       "s1h": "Overview", "s2h": "DOP National Training: Climate-Care Resilience Governance",
@@ -150,6 +150,7 @@
     },
     zh: {
       "brand": "陳怡君　博士",
+      "nav.home": "首頁", "nav.projects": "研究計畫", "nav.publications": "著作", "nav.contact": "聯絡",
       "title": "氣候壓力下的韌性老化",
       "subtitle": "ICE 氣候情緒量表與泰國老人司",
       "s1h": "概述",
@@ -196,6 +197,7 @@
     apply(next); try { localStorage.setItem("lang", next); } catch (e) {}
   });
 })();
+(function(){var b=document.getElementById("menuBtn"),n=document.getElementById("mainNav");if(!b||!n)return;b.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})})();
 </script>
 </body>
 </html>

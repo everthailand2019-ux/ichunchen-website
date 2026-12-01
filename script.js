@@ -11,10 +11,8 @@
       "doc.title": "Dr. I-Chun Isabelle Chen",
       "brand": "Dr. I-Chun Isabelle Chen",
 
-      "nav.lab": "Lab",
-      "nav.about": "About", "nav.research": "Research", "nav.projects": "Projects", "nav.publications": "Publications",
-      "nav.teaching": "Teaching", "nav.awards": "Awards", "nav.service": "Service",
-      "nav.blog": "Blog", "nav.contact": "Contact", "nav.card": "Card",
+      "nav.research": "Research", "nav.projects": "Projects", "nav.publications": "Publications",
+      "nav.teaching": "Teaching", "nav.contact": "Contact",
 
       "hero.eyebrow": "The Climate–Care Nexus in Ageing Societies",
       "hero.name": "I-Chun Isabelle Chen",
@@ -172,10 +170,8 @@
       "doc.title": "陳怡君",
       "brand": "陳怡君　博士",
 
-      "nav.lab": "實驗室",
-      "nav.about": "關於", "nav.research": "研究", "nav.projects": "研究計畫", "nav.publications": "著作",
-      "nav.teaching": "教學", "nav.awards": "獎助", "nav.service": "服務",
-      "nav.blog": "動態", "nav.contact": "聯絡", "nav.card": "名片",
+      "nav.research": "研究", "nav.projects": "研究計畫", "nav.publications": "著作",
+      "nav.teaching": "教學", "nav.contact": "聯絡",
 
       "hero.eyebrow": "高齡社會中的氣候—照護交會",
       "hero.name": "陳怡君",
@@ -360,5 +356,16 @@
     lang = lang === "zh" ? "en" : "zh";
     apply(lang);
     try { localStorage.setItem("icc-lang", lang); } catch (e2) {}
+  });
+})();
+
+/* hamburger menu toggle */
+(function () {
+  var btn = document.getElementById("menuBtn");
+  var nav = document.getElementById("mainNav");
+  if (!btn || !nav) return;
+  btn.addEventListener("click", function () { nav.classList.toggle("open"); });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") nav.classList.remove("open");
   });
 })();

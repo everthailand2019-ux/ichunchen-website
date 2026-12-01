@@ -58,7 +58,32 @@ nav.links a:hover { color: var(--ink); }
   border-radius: 999px; padding: 7px 15px; font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
 }
 .lang-btn:hover { border-color: var(--gold); color: var(--gold-ink); }
-@media (max-width: 920px){ nav.links { display: none; } }
+/* mobile menu button */
+.menu-btn {
+  display: none; flex: none; cursor: pointer; border: none; background: none;
+  padding: 6px; color: var(--ink); -webkit-tap-highlight-color: transparent;
+}
+.menu-btn svg { width: 22px; height: 22px; }
+
+@media (max-width: 920px) {
+  .menu-btn { display: flex; align-items: center; }
+  header.bar .wrap { position: relative; }
+  .brand { min-width: 0; }
+  .brand span { overflow: hidden; text-overflow: ellipsis; }
+  .bar-right { flex-shrink: 0; }
+  nav.links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+    flex-direction: column; padding: 8px 24px 14px; gap: 0;
+    box-shadow: 0 8px 24px -8px rgba(31,41,55,.12);
+  }
+  nav.links.open { display: flex; }
+  nav.links a {
+    display: block; padding: 12px 0; font-size: 15px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav.links a:last-child { border-bottom: none; }
+}
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
