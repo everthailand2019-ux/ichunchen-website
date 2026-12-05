@@ -113,6 +113,24 @@ html[data-lang="zh"] .lede { font-style: normal; font-family: var(--display); }
 .link svg { width: 15px; height: 15px; }
 .link:hover { border-color: var(--gold); transform: translateY(-1px); }
 
+/* ---------- mission statement ---------- */
+.mission { background: var(--panel); border-bottom: 1px solid var(--line); padding: 52px 0; }
+.mission-lead {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(1.3rem, 3vw, 1.65rem); line-height: 1.35;
+  color: var(--pine); margin: 0 0 20px; max-width: 48ch; text-wrap: balance;
+}
+.mission-body { color: var(--muted); font-size: 15.5px; line-height: 1.78; max-width: 62ch; margin: 0 0 14px; }
+.mission-body:last-of-type { margin-bottom: 24px; }
+.mission-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.mission-links a {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13.5px; font-weight: 500; color: var(--pine); text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface);
+  padding: 8px 16px; border-radius: 999px; transition: border-color .15s, transform .15s;
+}
+.mission-links a:hover { border-color: var(--gold); color: var(--gold-ink); transform: translateY(-1px); }
+
 /* ---------- section scaffolding ---------- */
 section { padding: 60px 0; border-bottom: 1px solid var(--line); }
 .sec-head { margin: 0 0 32px; }

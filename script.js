@@ -12,7 +12,12 @@
       "brand": "Dr. I-Chun Isabelle Chen",
 
       "nav.research": "Research", "nav.projects": "Projects", "nav.publications": "Publications",
-      "nav.teaching": "Teaching", "nav.contact": "Contact",
+      "nav.teaching": "Teaching", "nav.contact": "Contact", "nav.community": "Community & Impact",
+
+      "mission.lead": "A climate-resilient society must also be a caring society.",
+      "mission.p1": "I study how climate risks affect older people’s access to care and how communities and institutions can protect continuity of care during disasters. My work connects gerontology, public health, community knowledge and disaster risk reduction, with a focus on Taiwan and Southeast Asia and comparative perspectives from Europe.",
+      "mission.p2": "Through Climate Care Lab, an independent research initiative, I work with researchers, communities, humanitarian practitioners and public institutions to advance equitable and climate-resilient care systems.",
+      "mission.link1": "Explore research", "mission.link2": "Community & Impact", "mission.link3": "Get in touch",
 
       "hero.eyebrow": "The Climate–Care Nexus in Ageing Societies",
       "hero.name": "I-Chun Isabelle Chen",
@@ -171,7 +176,12 @@
       "brand": "陳怡君　博士",
 
       "nav.research": "研究", "nav.projects": "研究計畫", "nav.publications": "著作",
-      "nav.teaching": "教學", "nav.contact": "聯絡",
+      "nav.teaching": "教學", "nav.contact": "聯絡", "nav.community": "社區實踐與影響力",
+
+      "mission.lead": "一個具有氣候韌性的社會，也必須是一個懂得照護的社會。",
+      "mission.p1": "我的研究關注氣候風險如何影響高齡者取得照護的機會，以及社區與制度如何在災害中維持必要的照護服務。我結合老年學、公共衛生、社區知識與災害風險降低，以臺灣及東南亞為主要研究場域，並納入歐洲的比較視角。",
+      "mission.p2": "透過獨立研究倡議 Climate Care Lab，我與研究者、社區、人道實務工作者及公共機構合作，探索更公平且具有氣候韌性的照護體系。",
+      "mission.link1": "探索研究", "mission.link2": "社區實踐與影響力", "mission.link3": "與我聯絡",
 
       "hero.eyebrow": "高齡社會中的氣候—照護交會",
       "hero.name": "陳怡君",
