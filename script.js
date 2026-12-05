@@ -81,6 +81,8 @@
       "te.th1": "Climate change, extreme heat & older adults' health", "te.th2": "Comparative long-term-care policy",
       "te.th3": "Community resilience & disaster response", "te.th4": "Composite indicator construction",
       "te.th5": "Cross-cultural scale validation", "te.th6": "Research design for cross-national ageing studies",
+      "te.celH": "Community-engaged learning",
+      "te.celP": "I seek to connect classroom learning with the realities of community life. In Ayutthaya, undergraduate students were trained to support individual interviews with residents, creating opportunities to learn through direct engagement with older people. In future teaching, I hope to develop further opportunities for students to work alongside communities, practitioners and public institutions on ageing, care equity and climate resilience.",
       "te.supH": "Supervision", "te.supWhere": "",
       "te.supP": "Welcoming master's and doctoral students interested in the climate–care nexus, long-term-care policy, disaster resilience and psychometric instrument development. Possible thesis directions:",
       "te.b1": "Extreme heat exposure and long-term-care service interruption",
@@ -165,7 +167,7 @@
       "fd.r1": "Taiwan", "fd.r2": "Thailand", "fd.r3": "Japan", "fd.r4": "Germany", "fd.r5": "United Kingdom", "fd.r6": "United States", "fd.r7": "ASEAN",
 
       "ft.h": "Let's build climate-resilient care",
-      "ft.lead": "Open to collaboration across long-term-care policy, climate-emotion measurement, and age-inclusive community design in Asia and Europe. Prospective graduate students are welcome to get in touch.",
+      "ft.lead": "If you work in community care, disaster preparedness, ageing policy, humanitarian service or climate adaptation, I welcome opportunities to explore collaborative research and community-engaged action. Prospective graduate students are also welcome to get in touch.",
       "ft.emailLabel": "Email · ",
       "ft.c1": "© 2026 Dr. I-Chun Isabelle Chen",
       "ft.c2": "Climate Care Lab · Research & Policy for Ageing Societies under Climate Stress"
@@ -245,6 +247,8 @@
       "te.th1": "氣候變遷、極端高溫與高齡者健康", "te.th2": "長期照護政策比較",
       "te.th3": "社區韌性與災害應變", "te.th4": "綜合指標建構",
       "te.th5": "跨文化量表驗證", "te.th6": "跨國高齡研究設計",
+      "te.celH": "社區參與式學習",
+      "te.celP": "我希望將課堂學習與社區生活連結。在大城府的研究中，團隊培訓大學生協助居民進行一對一訪談，使學生有機會透過與高齡者的直接交流學習。未來在教學中，我希望創造更多學生與社區、實務工作者及公共機構合作的機會，共同探索高齡化、照護公平及氣候韌性。",
       "te.supH": "指導招生", "te.supWhere": "",
       "te.supP": "歡迎對氣候—照護交會、長照政策、災害韌性與心理計量工具發展有興趣的碩、博士生。可能的論文方向：",
       "te.b1": "極端高溫暴露與長照服務中斷",
@@ -329,7 +333,7 @@
       "fd.r1": "台灣", "fd.r2": "泰國", "fd.r3": "日本", "fd.r4": "德國", "fd.r5": "英國", "fd.r6": "美國", "fd.r7": "東協",
 
       "ft.h": "一起打造具氣候韌性的照護",
-      "ft.lead": "歡迎在長照政策、氣候情緒測量，以及亞洲與歐洲的全齡友善社區設計上合作。有意申請的研究生也歡迎來信。",
+      "ft.lead": "歡迎社區照護、防災整備、高齡政策、人道服務及氣候調適領域的夥伴，探索合作研究與社區參與行動的可能。有意申請的研究生也歡迎來信。",
       "ft.emailLabel": "電子郵件 · ",
       "ft.c1": "© 2026 陳怡君 · I-Chun Isabelle Chen",
       "ft.c2": "Climate Care Lab · 氣候壓力下高齡社會的研究與政策"
