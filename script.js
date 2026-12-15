@@ -31,7 +31,7 @@
       "link.email": "Email",
 
       "about.kicker": "關於我", "about.title": "About",
-      "about.intro": "Dr. I-Chun Isabelle Chen studies the climate–care nexus in ageing societies. She develops the CVCVI and ICE measurement instruments, builds disaster–long-term-care evidence across Asia, and translates it for European and ASEAN policy.",
+      "about.intro": "Dr. I-Chun Isabelle Chen studies the climate–care nexus in ageing societies. She develops the CCCVI and ICE measurement instruments, builds disaster–long-term-care evidence across Asia, and translates it for European and ASEAN policy.",
       "about.colAppt": "Appointments", "about.colEdu": "Education",
 
       "appt.curPill": "Current · 2026–", "appt.curTitle": "Postdoctoral Fellow",
@@ -53,7 +53,7 @@
 
       "bio.title": "Biography",
       "bio.p1": "Chen studies how extreme heat and disasters sever the continuity of care for older adults, and develops cross-culturally comparable instruments and policy-evaluation frameworks. Her fieldwork spans Taiwan, Thailand, Japan, Germany and the United Kingdom, in long-term collaboration with community organisations, faith-based charity networks and long-term-care systems.",
-      "bio.p2": "She builds the CVCVI (Climate–Care Capacity and Vulnerability Index) and the ICE family of climate-emotion scales, drawing on Taiwan's National Health Insurance Research Database and four waves of Thailand's HART national ageing panel to trace how disasters interrupt long-term-care services and shape older adults' health.",
+      "bio.p2": "She builds the CCCVI (Climate–Care Composite Vulnerability Index) and the ICE family of climate-emotion scales, drawing on Taiwan's National Health Insurance Research Database and four waves of Thailand's HART national ageing panel to trace how disasters interrupt long-term-care services and shape older adults' health.",
 
       "lang.kicker": "語言與區域經驗", "lang.title": "Languages",
       "lang1.n": "Mandarin Chinese", "lang1.v": "NATIVE", "lang1.u": "Taiwan fieldwork, NHIRD analysis, scale translation",
@@ -66,7 +66,7 @@
       "ri.t1": "Climate–care nexus", "ri.t2": "Gerontology", "ri.t3": "Disaster resilience",
       "ri.t4": "Long-term-care policy", "ri.t5": "Composite indicators", "ri.t6": "Cross-cultural psychometrics",
       "pl.kicker": "研究四大主軸", "pl.title": "Four Research Pillars",
-      "pl1.n": "01 — Instruments", "pl1.h": "Measuring vulnerability", "pl1.p": "<span class='code'>CVCVI</span> — the Climate–Care Capacity and Vulnerability Index — integrates climate vulnerability, long-term-care adequacy and community resilience to OECD / JRC composite-indicator standards.",
+      "pl1.n": "01 — Instruments", "pl1.h": "Measuring vulnerability", "pl1.p": "<span class='code'>CCCVI</span> — the Climate–Care Composite Vulnerability Index — integrates climate vulnerability, long-term-care adequacy and community resilience to OECD / JRC composite-indicator standards.",
       "pl2.n": "02 — Climate emotions", "pl2.h": "Mind in a warming world", "pl2.p": "The <span class='code'>ICE</span> instrument family measures climate-related emotions and mental health in later life, validated across Chinese, Thai and English.",
       "pl3.n": "03 — Longitudinal evidence", "pl3.h": "Cohorts & panels", "pl3.p": "Disaster–long-term-care cohorts linked to Taiwan's NHIRD (Typhoon Morakot, Chi-Chi earthquake), 368 townships, a four-city Asian proof-of-concept, and four waves of Thailand's HART ageing panel.",
       "pl4.n": "04 — Governance & translation", "pl4.h": "Care as infrastructure", "pl4.p": "Community and faith-based networks — including the Tzu Chi Foundation — as resilience infrastructure, translated for German long-term-care reform and the ASEAN agenda.",
@@ -197,7 +197,7 @@
       "link.email": "電子郵件",
 
       "about.kicker": "About", "about.title": "關於",
-      "about.intro": "陳怡君，公共衛生與高齡研究學者，研究主題為「氣候—照護」交會處。她發展 CVCVI 與 ICE 測量工具，建立橫跨亞洲的災害—長照證據，並將其轉譯為歐洲與東協的政策語言。",
+      "about.intro": "陳怡君，公共衛生與高齡研究學者，研究主題為「氣候—照護」交會處。她發展 CCCVI 與 ICE 測量工具，建立橫跨亞洲的災害—長照證據，並將其轉譯為歐洲與東協的政策語言。",
       "about.colAppt": "現職與聘任", "about.colEdu": "學歷",
 
       "appt.curPill": "現職 · 2026–", "appt.curTitle": "博士後研究員",
@@ -219,7 +219,7 @@
 
       "bio.title": "學術簡介",
       "bio.p1": "陳怡君關注極端高溫與災害如何切斷高齡者的照護連續性，並發展可跨文化比較的測量工具與政策評估架構。研究場域橫跨台灣、泰國、日本、德國與英國，長期與社區組織、宗教慈善網絡及長照體系合作。",
-      "bio.p2": "她建立 CVCVI 氣候—照護能力與脆弱度指標，以及 ICE 氣候情緒量表家族，並以台灣全民健保資料庫、泰國 HART 全國高齡追蹤調查等長期資料，檢視災害後長照服務中斷與高齡者健康結果之關聯。",
+      "bio.p2": "她建立 CCCVI 氣候—照護綜合脆弱度指標，以及 ICE 氣候情緒量表家族，並以台灣全民健保資料庫、泰國 HART 全國高齡追蹤調查等長期資料，檢視災害後長照服務中斷與高齡者健康結果之關聯。",
 
       "lang.kicker": "Languages", "lang.title": "語言與區域經驗",
       "lang1.n": "中文（華語）", "lang1.v": "母語", "lang1.u": "台灣田野、健保資料分析、量表翻譯",
@@ -232,7 +232,7 @@
       "ri.t1": "氣候—照護交會", "ri.t2": "高齡學", "ri.t3": "災害韌性",
       "ri.t4": "長期照護政策", "ri.t5": "綜合指標", "ri.t6": "跨文化心理計量",
       "pl.kicker": "Four Research Pillars", "pl.title": "研究四大主軸",
-      "pl1.n": "01 — 測量工具", "pl1.h": "量度脆弱度", "pl1.p": "<span class='code'>CVCVI</span>（氣候—照護能力與脆弱度指標）整合氣候脆弱度、長照充足性與社區韌性，依 OECD／JRC 綜合指標標準建構。",
+      "pl1.n": "01 — 測量工具", "pl1.h": "量度脆弱度", "pl1.p": "<span class='code'>CCCVI</span>（氣候—照護綜合脆弱度指標）整合氣候脆弱度、長照充足性與社區韌性，依 OECD／JRC 綜合指標標準建構。",
       "pl2.n": "02 — 氣候情緒", "pl2.h": "暖化世界中的心理", "pl2.p": "<span class='code'>ICE</span> 量表家族測量高齡者的氣候相關情緒與心理健康，並在中文、泰文與英文中完成驗證。",
       "pl3.n": "03 — 長期證據", "pl3.h": "世代與追蹤", "pl3.p": "連結台灣健保資料庫的災害—長照世代（莫拉克颱風、921 地震）、368 鄉鎮、四城市亞洲概念驗證，以及泰國 HART 高齡追蹤四波資料。",
       "pl4.n": "04 — 治理與轉譯", "pl4.h": "照護即基礎設施", "pl4.p": "社區與宗教慈善網絡（包含慈濟基金會）作為韌性基礎設施，並轉譯至德國長照改革與東協議程。",
