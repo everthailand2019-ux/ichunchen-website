@@ -31,7 +31,7 @@
       "link.email": "Email",
 
       "about.kicker": "關於我", "about.title": "About",
-      "about.intro": "Dr. I-Chun Isabelle Chen studies the climate–care nexus in ageing societies. She develops the CCCVI and ICE measurement instruments, builds disaster–long-term-care evidence across Asia, and translates it for European and ASEAN policy.",
+      "about.intro": "Dr. I-Chun Isabelle Chen examines how ageing societies can sustain equitable care amid climate and institutional change. She develops three interconnected research directions — climate–care measurement, community-based care continuity and accountable care governance — connecting academic research with community action across Asia and Europe.",
       "about.colAppt": "Appointments", "about.colEdu": "Education",
 
       "appt.curPill": "Current · 2026–", "appt.curTitle": "Postdoctoral Fellow",
@@ -54,6 +54,7 @@
       "bio.title": "Biography",
       "bio.p1": "Chen studies how extreme heat and disasters sever the continuity of care for older adults, and develops cross-culturally comparable instruments and policy-evaluation frameworks. Her fieldwork spans Taiwan, Thailand, Japan, Germany and the United Kingdom, in long-term collaboration with community organisations, faith-based charity networks and long-term-care systems.",
       "bio.p2": "She builds the CCCVI (Climate–Care Composite Vulnerability Index) and the ICE family of climate-emotion scales, drawing on Taiwan's National Health Insurance Research Database and four waves of Thailand's HART national ageing panel to trace how disasters interrupt long-term-care services and shape older adults' health.",
+      "bio.p3": "Her community engagement includes coordinating collaboration between Thailand's Department of Older Persons and humanitarian practitioners on national disaster preparedness training, community-based research with older residents in flood-affected Ayutthaya, and research on trusted risk communication and care continuity in Hualien, Taiwan.",
 
       "lang.kicker": "語言與區域經驗", "lang.title": "Languages",
       "lang1.n": "Mandarin Chinese", "lang1.v": "NATIVE", "lang1.u": "Taiwan fieldwork, NHIRD analysis, scale translation",
@@ -197,7 +198,7 @@
       "link.email": "電子郵件",
 
       "about.kicker": "About", "about.title": "關於",
-      "about.intro": "陳怡君，公共衛生與高齡研究學者，研究主題為「氣候—照護」交會處。她發展 CCCVI 與 ICE 測量工具，建立橫跨亞洲的災害—長照證據，並將其轉譯為歐洲與東協的政策語言。",
+      "about.intro": "陳怡君關注高齡社會如何在氣候與制度變遷之中維持公平、可持續的照護。她發展三條相互連結的研究方向——氣候與照護量測、照護連續性與社區韌性、以及可問責的照護治理——連結學術研究與亞洲及歐洲的社區行動。",
       "about.colAppt": "現職與聘任", "about.colEdu": "學歷",
 
       "appt.curPill": "現職 · 2026–", "appt.curTitle": "博士後研究員",
@@ -220,6 +221,7 @@
       "bio.title": "學術簡介",
       "bio.p1": "陳怡君關注極端高溫與災害如何切斷高齡者的照護連續性，並發展可跨文化比較的測量工具與政策評估架構。研究場域橫跨台灣、泰國、日本、德國與英國，長期與社區組織、宗教慈善網絡及長照體系合作。",
       "bio.p2": "她建立 CCCVI 氣候—照護綜合脆弱度指標，以及 ICE 氣候情緒量表家族，並以台灣全民健保資料庫、泰國 HART 全國高齡追蹤調查等長期資料，檢視災害後長照服務中斷與高齡者健康結果之關聯。",
+      "bio.p3": "社區實踐方面，她協助泰國老人事務廳與人道實務工作者合作開展全國高齡防災培訓，在曾受洪水影響的大城府社區進行社區參與式研究，並在台灣花蓮開展可信任風險溝通與照護連續性研究。",
 
       "lang.kicker": "Languages", "lang.title": "語言與區域經驗",
       "lang1.n": "中文（華語）", "lang1.v": "母語", "lang1.u": "台灣田野、健保資料分析、量表翻譯",
