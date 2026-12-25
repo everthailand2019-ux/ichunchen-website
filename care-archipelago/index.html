@@ -604,6 +604,11 @@ html.big .ovl { font-size: 1.1875rem; }
 .mseg button span { white-space: nowrap; }
 @media (max-height: 760px) and (max-width: 640px) { #pjstage { padding: 14px 18px 20px; } #pjstage .jprog ~ .jsay img, #pjstage .jsay img[width="56"] { display: none; } #pjstage .jsay { padding: 6px 14px; margin-bottom: 8px; } #pjstage h2 { margin: 6px 0; } #pubj .ovtop { margin-bottom: 4px; } }
 .ovl [data-pj="next"] { scroll-margin-bottom: 14px; }
+#srcdlg a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; } #srcdlg .btn.quiet { background: #fff; color: #0F5EA6; border: 2px solid #0F5EA6; }
+#srcdlg.doc { max-width: 900px; width: calc(100% - 16px); max-height: calc(100dvh - 16px); padding: 0 14px 18px; }
+#srcdlg .dtop { position: sticky; top: 0; z-index: 1; background: #fff; padding: 10px 0; } #srcdlg .dtop .btn { margin: 0; }
+#srcdlg .dpages { overflow-x: auto; margin-top: 12px; border: 1px solid #C9BFA9; border-radius: 8px; } #srcdlg .dpages img { display: block; width: 100%; height: auto; min-height: 60px; border-bottom: 1px solid #C9BFA9; }
+#srcdlg .dpages.wide img { min-width: 760px; } #srcdlg .dpages.zoom img { width: 200%; } #srcdlg .dpages.wide.zoom img { min-width: 1240px; }
 @media print {
   body.ov-appeal #shell, body.ov-appeal .ovl { display: none !important; }
   body.ov-appeal #appeal { display: block !important; position: static; overflow: visible; }
@@ -3769,14 +3774,88 @@ document.addEventListener("click", e => {
 });
 let rzT = 0; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (document.body.classList.contains("ov-tnmap")) { rcRender(); mapRender(); } }, 150); });
 
+
+/* ===== 手機「返回」與離開再回來：每換一個畫面記一筆瀏覽紀錄，回來時停在原本的位置 ===== */
+const NAVON = () => !!CFG.serviceWorker; /* 只在正式網站開；單檔版在 claude.ai 裡不動瀏覽紀錄 */
+const ovCur = () => OVS.find(m => document.body.classList.contains("ov-" + m)) || "course";
+const ovBox = m => m === "course" ? document.scrollingElement : document.getElementById(m);
+function navView() { const m = ovCur(); return { ov: m, lt: m === "ltc" ? LT.slice() : [], k: m === "pubj" ? PJ.k : "", sh: m === "pubj" && !!(PJ.shared || PJ.legacy), st: MP.st, mv: MP.view, y: Math.round((ovBox(m) || {}).scrollTop || 0) }; }
+const navKey = v => v && v.ov ? [v.ov, v.lt.join("/"), v.k, v.sh].join("|") : "";
+const dlgOn = () => { const d = document.getElementById("srcdlg"); return !!(d && d.open); };
+const navPut = (fn, v) => { try { history[fn](v, "", location.href); } catch (e) {} };
+/* 點下去之前先記捲動位置；處理完如果換了畫面，就加一筆 */
+document.addEventListener("click", () => { if (NAVON() && DATA && !dlgOn()) navPut("replaceState", navView()); }, true);
+document.addEventListener("click", () => {
+  if (!NAVON() || !DATA) return; const v = navView(), h = history.state || {};
+  if (navKey(v) !== navKey(h)) navPut("pushState", v); else if (dlgOn() && !h.dlg) navPut("pushState", Object.assign(v, { dlg: 1 }));
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && NAVON() && DATA && !dlgOn()) navPut("replaceState", navView()); });
+window.addEventListener("popstate", () => { if (!NAVON() || !DATA) return; const d = document.getElementById("srcdlg"); if (dlgOn()) d.close(); const v = history.state; if (navKey(v) !== navKey(navView())) navShow(v); });
+function navShow(v) {
+  if (!v || !v.ov) { if (!sharedOpen()) setOv("landing"); return; }
+  spkStop();
+  if (v.ov === "course") setOv("course");
+  else if (v.ov === "pubj") {
+    if (v.sh && sharedOpen()) { /* 分享連結的結果 */ }
+    else {
+      const a = Object.keys(PJ.a).length ? PJ.a : (PUB.draft && PUB.draft.a) || (PUB.last && PUB.last.a2) || {}, f = pjFlow(a), miss = f.find(k => a[k] === undefined);
+      PJ = { a: Object.assign({}, a), k: v.k === "end" ? (miss || "end") : f.includes(v.k) && (!miss || f.indexOf(v.k) <= f.indexOf(miss)) ? v.k : (miss || "end") };
+      showOv("pubj"); pjRender();
+    }
+  }
+  else if (v.ov === "ltc") { LT = v.lt.slice(); showOv("ltc"); ltcRender(); }
+  else if (v.ov === "tnmap") { MP.st = v.st; MP.view = v.mv; setOv("tnmap"); }
+  else setOv(v.ov);
+  if (holdOff) holdOff();
+  const b = ovBox(v.ov); if (b) { b.scrollTop = v.y; requestAnimationFrame(() => { b.scrollTop = v.y; }); }
+}
+function sharedOpen() {
+  const m = /[#?]j=([A-Za-z0-9+/=]+)/.exec(location.hash || location.search || ""); if (!m) return false;
+  try { PJ = Object.assign({ a: {}, k: "end", shared: true }, pjDecode(m[1])); } catch (e) { return false; }
+  showOv("pubj"); pjRender(); return true;
+}
+
+/* ===== 資料來源：法規附表直接在頁內看；其他網站先說一聲再離開 ===== */
+const DOCP = (f, a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(f + "-" + i); return r; };
+const DOCS = {
+  "0000398330": { p: ["t2-1"], wide: 1 }, "0000398333": { p: ["t5-1"], wide: 1 }, "0000398334": { p: ["t3-1"], gap: 1 },
+  "0000398331": { by: { home: DOCP("t4", 7, 18), day: DOCP("t4", 19, 22), respite: DOCP("t4", 30, 31), multi: DOCP("t4", 30, 31) }, n: 1 },
+  "Registered_Doc_01": { p: DOCP("bus", 1, 6) }
+};
+function srcOpen(a) {
+  const url = a.href, name = a.textContent, d = document.getElementById("srcdlg"), key = Object.keys(DOCS).find(k => url.includes(k)), doc = CFG.docs && key ? DOCS[key] : null;
+  const pg = doc ? doc.p || doc.by[LT[LT.length - 1]] : null, pdf = /LawGetFile|\/dl-|\.pdf/.test(url), law = /law\.moj/.test(url);
+  const out = (cls, t) => '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + t + "</a>";
+  d.lang = S.lang === "zh" ? "zh-Hant" : "en"; d.classList.toggle("doc", !!pg);
+  if (pg) d.innerHTML = '<div class="dtop"><button class="btn" data-dlgclose autofocus>' + $t("✕ Close, back to the card", "✕ 關閉，回到說明卡") + '</button></div><h2 id="srcttl">' + esc(name) + "</h2>" +
+    (doc.n ? "<p>" + $t("Only the pages for this card. The two columns on the right are prices in NT$: general areas, then indigenous areas or outlying islands.", "這裡只放和這張卡有關的幾頁。右邊兩欄是價格（元）：左邊是一般地區，右邊是原民區或離島。") + "</p>" : "") +
+    (doc.wide ? "<p>" + $t("Swipe the table sideways to see the rest.", "表格比較寬，可以用手指左右滑。") + "</p>" : "") + (doc.gap ? "<p>" + $t("The “□” in the first cell is a character missing in the original file.", "第一格的「□」是原檔缺字。") + "</p>" : "") +
+    '<button class="btn quiet" data-zoom aria-pressed="false">' + $t("🔍 Larger", "🔍 放大") + '</button><div class="dpages' + (doc.wide ? " wide" : "") + '" tabindex="0" role="group" aria-labelledby="srcttl">' +
+    pg.map((f, i) => '<img src="docs/' + f + '.webp" loading="' + (i ? "lazy" : "eager") + '" alt="' + esc(name) + $t(", page image ", "，圖片第 ") + (i + 1) + $t("", " 頁") + '">').join("") + "</div>" +
+    "<p>" + $t("Images of the official document. The card has the plain summary.", "以上是官方文件的圖片，白話重點在說明卡上。") + "</p>" + out("", $t("Official PDF file (may not open on some phones)", "政府網站的 PDF 原檔（有些手機打不開）"));
+  else d.innerHTML = '<h2 id="srcttl">' + (pdf ? $t("This is a PDF file", "這是一個 PDF 檔") : $t("This opens another website", "會打開別的網站")) + "</h2><p><b>" + esc(name) + "</b></p><p>" +
+    (pdf ? $t("Some phones show a blank page. If that happens, press Back on the phone to return to this card.", "有些手機打開會是一片空白。遇到時，按手機的「返回」，就會回到這張卡。") : $t("When you finish, press Back on the phone or close that page to return to this card.", "看完按手機的「返回」，或關掉那一頁，就會回到這張卡。")) +
+    (law && !pdf ? $t(" The attachments on that page are PDF files and may not open on some phones.", "那一頁裡的「附表」是 PDF 檔，有些手機打不開。") : "") + "</p>" +
+    '<button class="btn" data-dlgclose autofocus>' + $t("Stay here", "留在這裡") + "</button>" + out("btn quiet", pdf ? $t("Open the PDF", "打開 PDF") : $t("Open the website", "打開網站"));
+  if (d.showModal) d.showModal(); else d.setAttribute("open", ""); d.scrollTop = 0;
+}
+document.addEventListener("click", e => {
+  const s = e.target.closest(".lsrc a"), z = e.target.closest("[data-zoom]"), o = e.target.closest("#srcdlg a[target]");
+  if (s && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); srcOpen(s); return; }
+  if (z) { const on = z.getAttribute("aria-pressed") !== "true"; z.setAttribute("aria-pressed", String(on)); z.textContent = on ? $t("🔍 Smaller", "🔍 縮小") : $t("🔍 Larger", "🔍 放大"); document.querySelector("#srcdlg .dpages").classList.toggle("zoom", on); return; }
+  /* 真的要離開：先收起視窗，回來時直接看到原本的卡 */
+  if (o) { if (NAVON()) { const h = Object.assign({}, history.state); delete h.dlg; navPut("replaceState", h); } document.getElementById("srcdlg").close(); }
+}, true);
+document.getElementById("srcdlg").addEventListener("close", e => { e.target.classList.remove("doc"); if (NAVON() && (history.state || {}).dlg) history.back(); });
+
 document.body.classList.add("ov", "ov-landing");
 (async function () {
   document.querySelectorAll(".ovl").forEach(addSpeak);
   ovLang();
   try { await loadContent(); } catch (e) { DATA = null; document.getElementById("lastwrap").innerHTML = '<p class="heatbn"><b>' + $t("Content could not load. Check the connection and reload.", "內容載入不完整，請確認網路後重新整理。") + "</b></p>"; return; }
-  const m = /[#?]j=([A-Za-z0-9+/=]+)/.exec(location.hash || location.search || "");
-  if (m) { try { const d = pjDecode(m[1]); PJ = Object.assign({ a: {}, k: "end", shared: true }, d); showOv("pubj"); } catch (e) {} }
-  ovLang(); cwaFetch();
+  const back = NAVON() && history.state && history.state.ov ? history.state : null;
+  if (!back) sharedOpen();
+  ovLang(); if (back) navShow(back); if (NAVON()) navPut("replaceState", Object.assign(navView(), back ? { y: back.y } : {})); cwaFetch();
   if (CFG.serviceWorker && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>

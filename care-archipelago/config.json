@@ -5,5 +5,6 @@
   "weather": "https://nydejjnthzhisylslfsu.supabase.co/functions/v1/cwa-weather",
   "analyticsEndpoint": null,
   "streetTiles": true,
-  "serviceWorker": true
+  "serviceWorker": true,
+  "docs": true
 }
