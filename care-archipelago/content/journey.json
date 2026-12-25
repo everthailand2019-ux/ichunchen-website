@@ -1,0 +1,346 @@
+{
+ "steps": {
+  "who": {
+   "t": [
+    "誰要去？",
+    "Who is going?"
+   ],
+   "o": [
+    {
+     "i": "🙂",
+     "t": [
+      "我自己要去",
+      "I am going myself"
+     ],
+     "r": [
+      "好，我陪你走。",
+      "Good. I will walk with you."
+     ]
+    },
+    {
+     "i": "👫",
+     "t": [
+      "我陪家人去",
+      "I am going with a family member"
+     ],
+     "r": [
+      "兩個人走，比較安心。",
+      "It is safer with two."
+     ]
+    },
+    {
+     "i": "📱",
+     "t": [
+      "我幫家人先看看",
+      "I am planning for a family member"
+     ],
+     "r": [
+      "好，你幫忙看，題目裡的「長輩」就是你的家人。",
+      "Good. In the questions, “your elder” is your family member."
+     ]
+    }
+   ]
+  },
+  "where": {
+   "t": [
+    "今天要去哪裡？",
+    "Where are you going today?"
+   ],
+   "tp": [
+    "長輩今天要去哪裡？",
+    "Where is your elder going today?"
+   ],
+   "o": [
+    {
+     "i": "🍱",
+     "t": [
+      "白天有人陪、吃午餐",
+      "Company and lunch in the daytime"
+     ],
+     "s": [
+      "YMCA東門日間照顧中心・日間照顧",
+      "YMCA Dongmen day care"
+     ],
+     "st": 5
+    },
+    {
+     "i": "🤸",
+     "t": [
+      "去據點運動、共餐",
+      "Exercise and a shared meal nearby"
+     ],
+     "s": [
+      "德光愛心會社區照顧關懷據點・巷弄站",
+      "Deguang community care station"
+     ],
+     "st": 7
+    },
+    {
+     "i": "🧠",
+     "t": [
+      "問失智照顧的事",
+      "Ask about dementia care"
+     ],
+     "s": [
+      "成大醫院社區健康照護中心・失智共照",
+      "NCKU Hospital community care centre, dementia care"
+     ],
+     "st": 1
+    }
+   ],
+   "r": [
+    "記下來了，就去這裡。",
+    "Noted. That is where we go."
+   ]
+  },
+  "time": {
+   "t": [
+    "幾點出門？",
+    "What time will you leave?"
+   ],
+   "tp": [
+    "長輩幾點出門？",
+    "What time will your elder leave?"
+   ],
+   "o": [
+    {
+     "i": "🌤️",
+     "v": 8,
+     "t": [
+      "早上 8 點",
+      "8 in the morning"
+     ]
+    },
+    {
+     "i": "☀️",
+     "v": 10,
+     "t": [
+      "早上 10 點",
+      "10 in the morning"
+     ]
+    },
+    {
+     "i": "🥵",
+     "v": 12,
+     "t": [
+      "中午 12 點",
+      "12 noon"
+     ]
+    }
+   ]
+  },
+  "heat": {
+   "t": [
+    "今天很熱，怎麼辦？",
+    "It is very hot today. What now?"
+   ],
+   "p": [
+    "情境：氣象署發布高溫橙色燈號，表示氣溫到 38 度，或連續三天到 36 度。",
+    "Scenario: an orange high-temperature signal. Air temperature reaches 38°C, or 36°C for three days."
+   ],
+   "o": [
+    {
+     "i": "⏰",
+     "t": [
+      "提早一小時出門",
+      "Leave one hour earlier"
+     ],
+     "r": [
+      "提早走，樹蔭比較多。",
+      "Leaving early means more shade."
+     ]
+    },
+    {
+     "i": "🚶",
+     "t": [
+      "照原來的時間去",
+      "Go at the planned time"
+     ],
+     "r": [
+      "那我們多喝水，慢慢走。",
+      "Then drink water and walk slowly."
+     ]
+    },
+    {
+     "i": "🏠",
+     "t": [
+      "今天先不去",
+      "Stay home today"
+     ],
+     "r": [
+      "不去沒關係，但要先約好下一次。",
+      "That is fine. Let us set the next date now."
+     ]
+    }
+   ]
+  },
+  "re": {
+   "t": [
+    "下次什麼時候去？",
+    "When will you go next?"
+   ],
+   "tp": [
+    "長輩下次什麼時候去？",
+    "When will your elder go next?"
+   ],
+   "p": [
+    "照顧停越久，越難接回來。",
+    "The longer care stops, the harder it is to restart."
+   ],
+   "o": [
+    {
+     "i": "📞",
+     "t": [
+      "打電話，改明天去",
+      "Call and go tomorrow"
+     ],
+     "r": [
+      "太好了，只停一天。",
+      "Great. Only one day missed."
+     ]
+    },
+    {
+     "i": "📅",
+     "t": [
+      "下星期同一天再去",
+      "Same day next week"
+     ],
+     "r": [
+      "這樣會停七天，可以請人先打電話關心。",
+      "That is seven days. Ask someone to phone and check in."
+     ]
+    },
+    {
+     "i": "🤷",
+     "t": [
+      "還沒決定",
+      "Not decided yet"
+     ],
+     "r": [
+      "沒有日期，照顧就停在這裡了。",
+      "With no date, care stops here."
+     ]
+    }
+   ]
+  },
+  "ride": {
+   "t": [
+    "接駁車還要等 40 分鐘",
+    "The shuttle is 40 minutes away"
+   ],
+   "p": [
+    "情境：站牌沒有樹蔭。",
+    "Scenario: there is no shade at the stop."
+   ],
+   "o": [
+    {
+     "i": "🌳",
+     "t": [
+      "到騎樓或樹下等",
+      "Wait under an arcade or a tree"
+     ],
+     "r": [
+      "先找陰涼處，坐著等。",
+      "Find shade first and sit down."
+     ]
+    },
+    {
+     "i": "🚗",
+     "t": [
+      "請家人或鄰居載",
+      "Ask family or a neighbour for a ride"
+     ],
+     "r": [
+      "開口請人幫忙，很好。",
+      "Asking for help is a good move."
+     ]
+    },
+    {
+     "i": "👣",
+     "t": [
+      "走陰涼的路過去",
+      "Walk there on the shaded route"
+     ],
+     "r": [
+      "多走 12 分鐘，但比較不曬。",
+      "Twelve minutes more, but less sun."
+     ]
+    }
+   ]
+  },
+  "paper": {
+   "t": [
+    "櫃檯說：還少一份資料",
+    "The desk says one paper is missing"
+   ],
+   "p": [
+    "情境設定，實際做法依各單位為準。",
+    "A scenario. Real practice depends on each unit."
+   ],
+   "o": [
+    {
+     "i": "🤝",
+     "t": [
+      "請 A 單位個管員幫忙",
+      "Ask the A-unit case manager to help"
+     ],
+     "r": [
+      "個管員陪你補，今天照樣進去。",
+      "The case manager helps, and you go in today."
+     ]
+    },
+    {
+     "i": "☎️",
+     "t": [
+      "打 1966 問清楚",
+      "Call 1966 and ask"
+     ],
+     "r": [
+      "問清楚了，明天帶來就好。",
+      "Now you know. Bring it tomorrow."
+     ]
+    },
+    {
+     "i": "🏠",
+     "t": [
+      "先回家，下次再說",
+      "Go home and try another time"
+     ],
+     "r": [
+      "又要等下星期了，好可惜。",
+      "That means waiting until next week. What a pity."
+     ]
+    }
+   ]
+  },
+  "hard": {
+   "t": [
+    "這趟路，哪裡最難？",
+    "What was hardest on this trip?"
+   ],
+   "o": [
+    {
+     "i": "☀️",
+     "t": [
+      "太熱，沒有樹蔭",
+      "Too hot, no shade"
+     ]
+    },
+    {
+     "i": "🚌",
+     "t": [
+      "等車、交通不方便",
+      "Waiting and transport"
+     ]
+    },
+    {
+     "i": "📄",
+     "t": [
+      "手續複雜，不知道問誰",
+      "Paperwork, and not knowing who to ask"
+     ]
+    }
+   ]
+  }
+ }
+}

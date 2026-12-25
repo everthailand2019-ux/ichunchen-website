@@ -1,0 +1,9 @@
+{
+  "canonical": "https://ichunchen.org/care-archipelago/",
+  "siteLive": true,
+  "shareUrl": "https://ichunchen.org/care-archipelago/",
+  "weather": "https://nydejjnthzhisylslfsu.supabase.co/functions/v1/cwa-weather",
+  "analyticsEndpoint": null,
+  "streetTiles": true,
+  "serviceWorker": true
+}
