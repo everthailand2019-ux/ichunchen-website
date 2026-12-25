@@ -29,6 +29,7 @@
 <link rel="preload" as="fetch" crossorigin href="content/ltc.json">
 <link rel="preload" as="fetch" crossorigin href="content/stations.json">
 <link rel="preload" as="fetch" crossorigin href="content/districts.json">
+<link rel="preload" as="fetch" crossorigin href="content/res.json">
 <style>
 /* Layout concept: a transit-style care route map on the left, a policy index on the right. Paper white, indigo, marigold. */
 :root {
@@ -376,7 +377,7 @@ svg.shadeon .shadelayer { opacity: .45; }
 /* ===== 公眾層：landing / 公眾旅程 / 台南真實地圖 ===== */
 body.ov #shell { display: none; }
 .ovl { display: none; position: fixed; inset: 0; overflow-y: auto; background: var(--sea); z-index: 50; -webkit-overflow-scrolling: touch; }
-body.ov-ltc #ltc, body.ov-privacy #privacy, body.ov-landing #landing, body.ov-pubj #pubj, body.ov-tnmap #tnmap, body.ov-plan #plan, body.ov-appeal #appeal, body.ov-inst #inst, body.ov-gov #gov { display: block; }
+body.ov-find #find, body.ov-ltc #ltc, body.ov-privacy #privacy, body.ov-landing #landing, body.ov-pubj #pubj, body.ov-tnmap #tnmap, body.ov-plan #plan, body.ov-appeal #appeal, body.ov-inst #inst, body.ov-gov #gov { display: block; }
 .ovwrap { max-width: 780px; margin: 0 auto; padding: 26px 20px 48px; }
 .ovwrap.wide { max-width: 1120px; }
 .ovtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
@@ -604,6 +605,35 @@ html.big .ovl { font-size: 1.1875rem; }
 .mseg button span { white-space: nowrap; }
 @media (max-height: 760px) and (max-width: 640px) { #pjstage { padding: 14px 18px 20px; } #pjstage .jprog ~ .jsay img, #pjstage .jsay img[width="56"] { display: none; } #pjstage .jsay { padding: 6px 14px; margin-bottom: 8px; } #pjstage h2 { margin: 6px 0; } #pubj .ovtop { margin-bottom: 4px; } }
 .ovl [data-pj="next"] { scroll-margin-bottom: 14px; }
+
+/* 找附近的幫忙 */
+.ovl .wide { width: 100%; margin-top: 12px; } .ovl .btn[data-need], .ovl a.btn { text-align: center; }
+#landing .bigbtn { background: #125FA8; } .playh { margin: 28px 0 0; }
+.fh1 { font-size: clamp(1.6rem, 4vw, 2.2rem) !important; }
+.dsel { display: grid; gap: 6px; margin-top: 12px; font-weight: 700; color: #191919; }
+.ovl .dsel select, .ovl .dsel input { width: 100%; min-height: 64px; font: 700 1.3rem/1.4 var(--sans); border: 2px solid #7A746A; border-radius: 16px; background: #fff; color: #191919; padding: 8px 14px; }
+.step1 { border-left: 8px solid #125FA8; background: #F4F9FF; border-radius: 0 18px 18px 0; padding: 12px 16px; margin-top: 14px; } .step1 p { margin: 0; color: #191919; } .ovl .step1 .stepn { font-weight: 800; color: #0F5EA6; }
+.saybox .q { font-size: 1.3rem !important; font-weight: 700; color: #191919; background: #F0F6EE; border-radius: 18px; padding: 12px 16px; margin: 6px 0; } .saybox ul { margin: 4px 0; padding-left: 1.3em; }
+.rlist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 14px; } .rcard { border: 2px solid var(--rule); border-radius: 20px; background: #fff; padding: 14px 16px; }
+.rcard h3 { font-size: 1.35rem; line-height: 1.4; margin: 2px 0; } .rcard .type { color: #0F5EA6; font-weight: 700; } .rcard p { margin: 2px 0; color: #191919; overflow-wrap: anywhere; } .rcard .full { color: #4A4640; }
+.rcard .telbtn { font-size: 1.35rem; min-height: 64px; color: #fff; } .ract { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; } .ract .btn { text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 10px 8px; } .ract .btn:only-child { grid-column: 1 / -1; }
+.ract [aria-pressed="true"] { border-color: #7A4A05 !important; color: #7A4A05 !important; background: #FDEBC2 !important; }
+.hottip { display: flex; gap: 12px; background: #FDEBC2; border-radius: 18px; padding: 12px 16px; margin-top: 16px; } .hottip p { margin: 0; color: #191919; } .helpbox { margin-top: 20px; } .helpbox p { color: #191919; }
+#findstage a.btn { text-decoration: none; display: flex; align-items: center; justify-content: center; } #findstage a.btn:not(.quiet) { color: #fff; }
+.printonly { display: none; }
+@media print {
+  body.ov-find #shell, body.ov-find .ovl { display: none !important; } body.ov-find #find { display: block !important; position: static; overflow: visible; background: #fff; }
+  body.ov-find .ovtop, body.ov-find .noprint, body.ov-find .ract { display: none !important; } body.ov-find .printonly { display: block; font-weight: 700; } body.ov-find .printonly hr { margin: 44px 0 0; border: 0; border-top: 2px solid #191919; }
+  body.ov-find .rcard { break-inside: avoid; border-color: #191919; } body.ov-find .telbtn { background: none !important; color: #191919 !important; font-size: 1.9rem !important; justify-content: flex-start !important; padding: 0; min-height: 0 !important; margin: 4px 0; }
+}
+#findstage h2 { margin-top: 22px; } #findstage .step1 .dsel { margin-top: 2px; } .ovl .ovtop { flex-wrap: wrap; } @media (max-width: 480px) { .ovl .tool { padding: 10px 13px; } }
+.ovtools { flex-wrap: wrap; } .ovl select { max-width: 100%; } .chkd { margin: 8px 0 0; } .ovl .rep { display: inline-flex; align-items: center; min-height: 56px; } @media (max-width: 340px) { .ovl .tool { padding: 8px 9px; } }
+#about { margin-top: 24px; }
+.ovl .ovtools { display: flex; flex-wrap: wrap; max-width: 100%; min-width: 0; } .ovl .rcwrap *, .ovl .rcwrap { min-width: 0; } .ovl .rcwrap select { width: 100%; max-width: 100%; }
+.ovl h1, .ovl h2, .ovl .btn, .ovl .tool, .ovl p, .ovl span, .ovl summary { overflow-wrap: break-word; min-width: 0; } .ovl .ovhero > * { min-width: 0; } .ovl .ovh1 { overflow-wrap: anywhere; }
+#mapcard .seg button, #mapcard p, #mapcard .figb, #mapcard .mleg span, #mapcard summary, #mapcard > .btn { overflow-wrap: anywhere; min-width: 0; } .ovstat { overflow-wrap: anywhere; }
+.ovl .ovlink { max-width: 100%; overflow-wrap: anywhere; white-space: normal; box-sizing: border-box; }
+.ovl .rcrow { flex-wrap: wrap; } .ovl .rcleg { flex: 1 1 100%; max-width: 100%; overflow-wrap: anywhere; } .ovl .rcleg * { white-space: normal; overflow-wrap: anywhere; } #mapcard .seg { grid-template-columns: 1fr 1fr; } @media (min-width: 641px) { .ovl .rcleg { flex: 1 1 240px; } }
 .srcb { background: none; border: 0; font: inherit; text-align: left; text-decoration: underline; cursor: pointer; color: var(--link); font-weight: 700; padding: 12px 0; min-height: 48px; overflow-wrap: anywhere; }
 #srcdlg a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; } #srcdlg .btn.quiet { background: #fff; color: #0F5EA6; border: 2px solid #0F5EA6; }
 #srcdlg.doc { max-width: 900px; width: calc(100% - 16px); max-height: calc(100dvh - 16px); padding: 0 14px 18px; }
@@ -639,19 +669,23 @@ html.big .ovl { font-size: 1.1875rem; }
   <div class="ovhero">
    <div>
     <h1 class="ovh1">阿榕陪你走<br><span class="hl">不斷線</span>的路</h1>
-    <p class="ovlede">天氣熱、要等車、要辦手續，照顧還接得上嗎？回答幾個問題，走一趟看看。</p>
+    <p class="ovlede">吃飯、看病、有人顧，該打給誰？選你住的區，電話就在這裡。</p>
    </div>
    <div class="ovmasc"><img src="mascot-sm.webp" width="360" height="450" alt="阿榕，會走路的老榕樹吉祥物 Banyan" fetchpriority="high"><p class="masccap">阿榕 Banyan — The Shade Tree</p></div>
   </div>
-  <div id="lastwrap"></div>
-  <button class="btn bigbtn" data-ov="pubj" id="startbtn">開始旅程</button>
+  <button class="btn bigbtn" data-ov="find" id="findbtn"><span aria-hidden="true">📍 </span><span>找附近的幫忙</span></button>
   <div class="two">
    <button class="btn quiet" data-ov="ltc"><span aria-hidden="true">📋 </span><span>長照怎麼申請</span></button>
    <button class="btn quiet" data-ov="tnmap"><span aria-hidden="true">🗺️ </span><span>台南照護站地圖</span></button>
   </div>
   <div class="heatbn" id="heatbn"></div>
+  <h2 class="playh">想先走一趟看看？</h2>
+  <p>天氣熱、要等車、少帶資料，照顧會斷在哪裡？跟阿榕走一趟，大約 3 分鐘。</p>
+  <div id="lastwrap"></div>
+  <button class="btn quiet wide" data-ov="pubj" id="startbtn">開始旅程，走走看</button>
   <p class="ovslogan">走得慢，也能走得涼。</p>
   <div class="ovstats">
+   <div class="ovstat"><button class="figb" data-fig="resn">1,496 筆</button><span>臺南有電話的照顧資源</span></div>
    <div class="ovstat"><button class="figb" data-fig="min3">約 3 分鐘</button><span>一趟照護旅程</span></div>
    <div class="ovstat"><button class="figb" data-fig="st11">11 站</button><span>台南真實照護站</span></div>
    <div class="ovstat"><button class="figb" data-fig="line4">4 條</button><span>國際照護制度線</span></div>
@@ -666,7 +700,13 @@ html.big .ovl { font-size: 1.1875rem; }
     <button data-ov="gov">CCCVI 儀表板（預覽）</button>
    </nav>
   </details>
-  <p class="ovfoot">你的選擇只留在這台裝置，不收集姓名。<button class="linkbtn" data-ov="privacy">資料怎麼用</button><br>點有 ⓘ 的數字，可以看來源和年份。© 2026 Climate Care Lab</p>
+  <p class="ovfoot">你的選擇只留在這台裝置，不收集姓名。<button class="linkbtn" data-ov="privacy">資料怎麼用、關於本站</button><br>點有 ⓘ 的數字，可以看來源和年份。© 2026 Climate Care Lab</p>
+ </div>
+</div>
+<div class="ovl" id="find" lang="zh-Hant">
+ <div class="ovwrap">
+  <div class="ovtop"><button class="tool" data-ov="landing">⌂ 首頁</button></div>
+  <div id="findstage"></div>
  </div>
 </div>
 <div class="ovl" id="pubj" lang="zh-Hant">
@@ -697,10 +737,11 @@ html.big .ovl { font-size: 1.1875rem; }
   <h2 style="margin-top:28px">站點名單</h2>
   <div class="ovchips" id="tnchips"></div>
   <div class="ovgrid" id="tngrid"></div>
+  <details class="more" id="rcdet"><summary>路線比較（示意，不是真的路線）</summary>
   <div class="ovcard rcwrap">
     <span class="ovtag">路線比較 · 示意模型</span>
     <h2 style="font:800 1.3rem/1.3 var(--sans);margin:4px 0 2px">哪條路照護得到人？</h2>
-    <p style="color:var(--ink-soft);margin:2px 0 0">選出發地與目的站，比較最短路線與陰涼路線。正式版部署後以 OSM 路網與實測樹蔭計算；目前分鐘數與樹蔭覆蓋為示意。</p>
+    <p style="color:var(--ink-soft);margin:2px 0 0">選出發地與目的站，比較最短路線與陰涼路線。分鐘數和樹蔭都是示意，用來說明走法不同、曬的程度也不同，不能拿來帶路。</p>
     <div class="rcsel">
       <label>出發地（行政區）<select id="rcfrom"><option value="東區">東區</option><option value="中西區">中西區</option><option value="南區">南區</option><option value="安平區">安平區</option></select></label>
       <label>目的站<select id="rcto"></select></label>
@@ -709,21 +750,9 @@ html.big .ovl { font-size: 1.1875rem; }
     <svg class="rcsvg" id="rcsvg" viewBox="0 0 720 250" role="img" aria-label="最短路線與陰涼路線比較圖（示意）"></svg>
     <div class="rcrow" id="rcleg"></div>
   </div>
-  <details class="more"><summary>四種路線（規劃中）</summary>
-  <div class="ovcard" style="margin-top:14px">
-    <span class="ovtag">路線分級 · 正式版規劃</span>
-    <h2 style="margin:6px 0 4px">四種路線，照顧不同的走法</h2>
-    <p style="color:var(--ink-soft);font-size:.92rem;margin-bottom:10px">正式版部署後，地圖將以四色路線分級標示。目前為品牌規劃，尚未上線。</p>
-    <div style="display:grid;gap:8px">
-      <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:34px;height:8px;border-radius:99px;background:#1B7ACD"></span><b>藍線</b> 陰涼路線 <span style="color:var(--ink-soft)">Shade Route</span></div>
-      <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:34px;height:8px;border-radius:99px;background:#8BB58A"></span><b>綠線</b> 公園綠道 <span style="color:var(--ink-soft)">Park Route</span></div>
-      <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:34px;height:8px;border-radius:99px;background:#E8724A"></span><b>桃線</b> 社區照護線 <span style="color:var(--ink-soft)">Community Care</span></div>
-      <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:34px;height:8px;border-radius:99px;background:#D9A441"></span><b>金線</b> 無障礙優先 <span style="color:var(--ink-soft)">Barrier-free Priority</span></div>
-    </div>
-  </div>
   </details>
 
-  <p class="ovfoot">資料來源：臺南市政府衛生局長期照護科 A 單位與失智照護服務名單、臺南市政府社會局日間照顧聯絡資訊、政府資料開放平臺據點名冊。站點為課程場域候選，合作聯繫尚未開始。</p>
+  <p class="ovfoot">資料來源：臺南市政府衛生局長期照護科 A 單位與失智照護服務名單、臺南市政府社會局日間照顧聯絡資訊、政府資料開放平臺據點名冊。名單只提供查詢，這些單位和本站沒有合作關係。</p>
  </div>
 </div>
 <dialog id="srcdlg" aria-labelledby="srcttl"></dialog>
@@ -732,7 +761,7 @@ html.big .ovl { font-size: 1.1875rem; }
  <div class="ovwrap wide">
   <div class="ovtop"><button class="tool" data-ov="landing">⌂ 首頁</button><span class="ovtag">方案 · 定價驗證中</span></div>
   <h1 class="ovh1" style="font-size:clamp(1.6rem,4vw,2.3rem)">免費走旅程，進階給家人</h1>
-  <p class="ovlede">公眾旅程與站點地圖永久免費。進階功能將於部署 ichunchen.org 後開放；目前為預覽，無任何付款功能，候選定價待家屬與機構訪談驗證後定版。</p>
+  <p class="ovlede">公眾旅程與站點地圖永久免費。進階功能還沒開放；目前為預覽，無任何付款功能，候選定價待家屬與機構訪談驗證後定版。</p>
   <div class="plangrid">
    <div class="plancard"><span class="tagx">現在可用</span><h3>免費</h3><div class="price">NT$0</div>
     <ul><li>3 分鐘公眾照護旅程</li><li>台南 11 站真實地圖</li><li>樹蔭示意圖層與路線比較</li><li>分享卡</li></ul>
@@ -780,7 +809,7 @@ html.big .ovl { font-size: 1.1875rem; }
    </div>
   </div>
   <div class="ovrow noprint"><button class="btn" data-ov="print">列印清單</button><button class="btn quiet" data-ov="plan">回方案頁</button></div>
-  <div class="lockcard noprint"><b>🔒 家屬方案將加上：</b><p>進度追蹤、補件提醒、家人共享此清單。部署 ichunchen.org 後開放，現為預覽。</p></div>
+  <div class="lockcard noprint"><b>🔒 家屬方案將加上：</b><p>進度追蹤、補件提醒、家人共享此清單。還沒開放，現為預覽。</p></div>
  </div>
 </template>
 <div class="ovl" id="inst" lang="zh-Hant"></div>
@@ -788,11 +817,11 @@ html.big .ovl { font-size: 1.1875rem; }
  <div class="ovwrap">
   <div class="ovtop"><button class="tool" data-ov="landing">⌂ 首頁</button><span class="ovtag">機構版 · 預覽</span></div>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h1 class="ovh1" style="font-size:clamp(1.5rem,4vw,2.1rem);margin-right:auto">據點頁預覽</h1><button class="figb samplewm" data-fig="sample">範例資料 · 非實際營運數字</button></div>
-  <p class="ovlede">以台南YMCA東區整合服務中心為版型示範。站點名稱與地址為查證資料；活動與參與數字全為範例。</p>
+  <p class="ovlede">以虛構的「示範據點」說明版型，名稱、活動與數字全為範例。</p>
   <div class="ovcard">
    <span class="ovtag">站點頁</span>
-   <h2>台南YMCA東區整合服務中心</h2>
-   <p>A單位・社區關懷據點 · 臺南市東區林森路二段500號A棟1樓 · 06-2352800</p>
+   <h2>示範據點（虛構）</h2>
+   <p>社區關懷據點 · 地址與電話省略</p>
    <p style="margin-top:8px"><button class="figb samplewm" data-fig="sample">範例</button> 本週活動</p>
    <div class="ckl" style="margin-top:8px">
     <div class="actrow"><span>共餐與健康促進（週三 11:00）</span><button class="btn quiet" disabled>報名（示意）</button></div>
@@ -808,7 +837,7 @@ html.big .ovl { font-size: 1.1875rem; }
    </div>
    <p>只顯示總數，不顯示個人；少於 10 人的組別不顯示。保存期限依審查通過的計畫書，目前未定。</p><p style="color:var(--ink-soft);margin-top:10px">正式版：報名名單、QR 立牌掃碼人次、熱浪日出席變化。</p>
   </div>
-  <div class="lockcard"><b>🔒 機構版（候選 NT$1,990 起／月，待驗證）</b><p>據點頁、活動報名、參與分析、阿榕 QR 立牌、訪視調度。部署後開放試用，現為預覽。</p></div>
+  <div class="lockcard"><b>🔒 機構版（候選 NT$1,990 起／月，待驗證）</b><p>據點頁、活動報名、參與分析、阿榕 QR 立牌、訪視調度。還沒開放，現為預覽。</p></div>
   <div class="ovrow"><button class="btn quiet" data-ov="plan">回方案頁</button></div>
  </div>
 </template>
@@ -3012,6 +3041,19 @@ const OV_EN = {
 "站點名單": "Station list",
 "四種路線（規劃中）": "Four route types (planned)",
 "只顯示總數，不顯示個人；少於 10 人的組別不顯示。保存期限依審查通過的計畫書，目前未定。": "Totals only, never individuals; groups under 10 are hidden. Retention will follow the approved protocol and is not set yet.",
+"吃飯、看病、有人顧，該打給誰？選你住的區，電話就在這裡。": "Meals, rides, someone to help: who do you phone? Choose your district and the numbers are here.",
+"找附近的幫忙": "Find help nearby",
+"想先走一趟看看？": "Want to walk it first?",
+"天氣熱、要等車、少帶資料，照顧會斷在哪裡？跟阿榕走一趟，大約 3 分鐘。": "Heat, waiting for a ride, a missing paper: where does care break? Walk it with Banyan, about 3 minutes.",
+"臺南有電話的照顧資源": "care contacts in Tainan with a phone number",
+"資料怎麼用、關於本站": "How data is used, about this site",
+"路線比較（示意，不是真的路線）": "Route comparison (illustrative, not real directions)",
+"選出發地與目的站，比較最短路線與陰涼路線。分鐘數和樹蔭都是示意，用來說明走法不同、曬的程度也不同，不能拿來帶路。": "Compare the shortest route with a shadier one. Minutes and shade are illustrative, to show how the choice changes sun exposure. Do not use them for directions.",
+"資料來源：臺南市政府衛生局長期照護科 A 單位與失智照護服務名單、臺南市政府社會局日間照顧聯絡資訊、政府資料開放平臺據點名冊。名單只提供查詢，這些單位和本站沒有合作關係。": "Sources: Tainan City public health and social affairs bureaus; government open data. The list is for reference only. These providers are not partners of this site.",
+"以虛構的「示範據點」說明版型，名稱、活動與數字全為範例。": "A fictional site shows the layout. Its name, activities and numbers are all samples.",
+"示範據點（虛構）": "Sample station (fictional)",
+"社區關懷據點 · 地址與電話省略": "Community care station · address and phone omitted",
+"1,496 筆": "1,496",
 "社會實驗": "Social experiment",
 "照護路徑": "",
 "阿榕陪你走": "Walk with Banyan on",
@@ -3228,12 +3270,18 @@ const QR_SVG = '<svg viewBox="0 0 37 37" role="img" aria-label="QR code: ichunch
 const inlineJson = id => { const e = document.getElementById(id); try { return e && e.textContent.trim() ? JSON.parse(e.textContent) : null; } catch (x) { return null; } };
 let CFG = { canonical: "https://ichunchen.org/care-archipelago/", siteLive: true, shareUrl: "https://claude.ai/artifact/Rg7uWzCcNfDXgRrQb9vkTA", weather: "https://nydejjnthzhisylslfsu.supabase.co/functions/v1/cwa-weather", analyticsEndpoint: null, streetTiles: true, serviceWorker: false, nav: true, docs: true };
 let DATA = null;
+let LOADERR = false;
+const zhl = () => S.lang === "zh" ? "" : ' lang="zh-Hant"'; /* 英文版裡的中文站名：讓報讀軟體用中文念 */
+const loadMsg = () => LOADERR ? "<p><b>" + $t("The content did not load. Check the connection and try again.", "內容沒有載入。請看一下網路，再試一次。") + '</b></p><button class="btn" onclick="location.reload()">' + $t("Try again", "再試一次") + '</button><p>' + $t("In a hurry? Phone the care line:", "很急的話，直接打長照專線：") + '</p><a class="btn telbtn" href="tel:1966">☎️ ' + $t("Call 1966", "打 1966") + "</a>" : "<p>" + $t("Loading…", "載入中，請等一下…") + "</p>";
+/* 更正管道：連到主網站的聯絡區，不在這裡收任何資料 */
+const REPORT = big => '<a class="' + (big ? "btn quiet telbtn" : "ovlink rep") + '" target="_blank" rel="noopener" href="https://ichunchen.org/#contact">' + $t("Something wrong or a dead number? Tell us", "資料有錯、電話打不通？告訴我們") + "</a>";
 async function loadContent() {
   const c = inlineJson("ccr-config"); if (c) Object.assign(CFG, c);
   const d = inlineJson("ccr-content"); if (d) { DATA = d; return; }
-  const names = ["journey", "ltc", "stations", "districts"];
-  const get = n => fetch("content/" + n + ".json").then(r => { if (!r.ok) throw new Error(n); return r.json(); });
-  const [cfg, ...parts] = await Promise.all([fetch("config.json").then(r => r.ok ? r.json() : {}).catch(() => ({})), ...names.map(get)]);
+  const tmo = () => (window.AbortSignal && AbortSignal.timeout) ? { signal: AbortSignal.timeout(15000) } : {}; /* 卡住 15 秒就放棄，給重試按鈕 */
+  const names = ["journey", "ltc", "stations", "districts", "res"];
+  const get = n => fetch("content/" + n + ".json", tmo()).then(r => { if (!r.ok) throw new Error(n); return r.json(); });
+  const [cfg, ...parts] = await Promise.all([fetch("config.json", tmo()).then(r => r.ok ? r.json() : {}).catch(() => ({})), ...names.map(get)]);
   Object.assign(CFG, cfg); DATA = Object.fromEntries(names.map((n, i) => [n, parts[i]]));
 }
 const T = a => Array.isArray(a) ? (S.lang === "zh" ? a[0] : (a[1] || a[0])) : (a || "");
@@ -3248,6 +3296,7 @@ function track(name, props) {
 /* ===== 數字來源：點數字看出處、年份、狀態 ===== */
 const FIGS = {
   min3: { s: "smp", t: ["約 3 分鐘", "About 3 minutes"], b: ["團隊估計的時間，還沒有用真實使用者計時。", "A team estimate. Not yet timed with real users."], n: ["Climate Care Lab 估計", "Climate Care Lab estimate"], y: 2026 },
+  resn: { s: "ok", t: ["1,496 筆照顧資源", "1,496 care contacts"], b: ["臺南市政府 16 份公開名冊裡，有電話的單位。同一個單位做兩種服務，會算兩筆。整理日 2026-12-25；名額和電話會變，請打電話確認。", "Units with a phone number in 16 public registers of Tainan City Government. A unit offering two services counts twice. Compiled 2026-12-25; numbers and vacancies change, so please phone."], n: ["臺南市政府衛生局長期照護科名冊、政府資料開放平臺", "Tainan Health Bureau registers; data.gov.tw"], y: 2026, u: "https://ltc.tainan.gov.tw/" },
   st11: { s: "ok", t: ["11 個站點", "11 stations"], b: ["名稱、地址、電話依政府名單與機構官網查證，查證日 2026-12-24。", "Names, addresses and phones checked against government lists and official sites on 2026-12-24."], n: ["臺南市政府衛生局、社會局名單；機構官網", "Tainan City Health and Social Affairs Bureau lists; official sites"], y: 2026 },
   line4: { s: "ok", t: ["4 條線", "4 lines"], b: ["這是本頁課程內容的數量：台灣、日本、法國三條制度線，加上台南場域線。", "A count of this page's own course content: Taiwan, Japan and France, plus the Tainan field line."], n: ["本頁課程內容", "This page's course content"], y: 2026 },
   shade: { s: "smp", t: ["樹蔭比例", "Shade share"], b: ["示意模型：早上和傍晚樹蔭多，中午少。不是實地測量，不能當成某條路的真實數字。", "An illustrative model: more shade early and late, least at noon. Not measured on any real street."], n: ["Climate Care Lab 示意模型", "Climate Care Lab illustrative model"], y: 2026 },
@@ -3298,12 +3347,12 @@ function ovSweep() {
 function ovLang() {
   spkStop(); document.documentElement.lang = S.lang === "zh" ? "zh-Hant" : "en"; landingRender(); lastWrap(); heatBanner();
   const on = m => document.body.classList.contains("ov-" + m);
-  if (on("tnmap")) tnAll(); if (on("pubj")) pjRender(true); if (on("ltc")) ltcRender(true); if (on("privacy")) privRender();
+  if (on("tnmap")) tnAll(); if (on("pubj")) pjRender(true); if (on("ltc")) ltcRender(true); if (on("find")) findRender(true); if (on("privacy")) privRender();
   ovSweep();
 }
 /* 預覽頁延後建立：第一次打開才從 template 放進頁面 */
 function hydrate(m) { const t = document.getElementById("tpl-" + m), el = document.getElementById(m); if (t && el) { el.appendChild(t.content.cloneNode(true)); t.remove(); addSpeak(el); ovSweep(); } }
-function addSpeak(el) { const top = el.querySelector(".ovtop"); if (!top || top.querySelector("[data-speak]")) return; const b = document.createElement("button"); b.className = "tool"; b.dataset.speak = "1"; b.textContent = spkLabel(); (top.querySelector(".ovtools") || top).appendChild(b); }
+function addSpeak(el) { const top = el.querySelector(".ovtop"); if (!top || top.querySelector("[data-speak]")) return; const b = document.createElement("button"); b.className = "tool"; b.dataset.speak = "1"; b.textContent = spkLabel(); if (!top.querySelector('[data-ov="big"]')) { const a = document.createElement("button"); a.className = "tool"; a.dataset.ov = "big"; a.textContent = "A+"; a.setAttribute("aria-label", "放大字級"); a.setAttribute("aria-pressed", String(!!S.big)); top.appendChild(a); } (top.querySelector(".ovtools") || top).appendChild(b); }
 
 /* ===== 公眾層 ===== */
 const PJ_SHADE = { 7: 72, 8: 66, 9: 58, 10: 52, 11: 46, 12: 42, 13: 42, 14: 48, 15: 58, 16: 70 };
@@ -3318,14 +3367,23 @@ function holdTop(el) {
   const t = setTimeout(off, 1500);
   el.addEventListener("scroll", fix); evs.forEach(k => window.addEventListener(k, off, true)); holdOff = off;
 }
-const OVS = ["landing", "pubj", "ltc", "privacy", "tnmap", "plan", "appeal", "inst", "gov"];
+const OVS = ["landing", "find", "pubj", "ltc", "privacy", "tnmap", "plan", "appeal", "inst", "gov"];
+/* 分頁標題跟著畫面走 */
+const TITLE0 = document.title;
+function titleSet() {
+  const m = ovCur(); let t = "";
+  if (DATA && m === "ltc") { const id = LT[LT.length - 1], c = DATA.ltc.cards[id]; t = c ? T(c.t) : $t("Long-term care", "長照怎麼申請"); }
+  else if (DATA && m === "find") t = FD.n && FD.n !== "mine" ? T(needOf(FD.n).t) : FD.n ? $t("My list", "我的名單") : $t("Find help nearby", "找附近的幫忙");
+  else t = { tnmap: $t("Tainan care map", "台南照護站地圖"), privacy: $t("How your data is used", "你的資料怎麼用"), pubj: $t("Care journey", "照護旅程") }[m] || "";
+  document.title = t ? t + "｜" + $t("Climate Care Routes", "照護路徑") : TITLE0;
+}
 function showOv(m) {
   document.body.classList.remove(...OVS.map(x => "ov-" + x));
-  document.body.classList.add("ov", "ov-" + m); hydrate(m);
+  document.body.classList.add("ov", "ov-" + m); hydrate(m); setTimeout(titleSet);
   const el = document.getElementById(m); if (el) holdTop(el); return el;
 }
 function setOv(m) {
-  if (m === "big") { S.big = !S.big; applyPrefs(); save(); const bb = document.querySelector('[data-ov="big"]'); if (bb) bb.setAttribute("aria-pressed", String(!!S.big)); return; }
+  if (m === "big") { S.big = !S.big; applyPrefs(); save(); document.querySelectorAll('[data-ov="big"]').forEach(bb => bb.setAttribute("aria-pressed", String(!!S.big))); return; }
   if (m === "lang") { S.lang = S.lang === "zh" ? "en" : "zh"; langStore(S.lang); save(); setLang(S.lang); renderPanel(true); ovLang(); return; }
   spkStop();
   if (m === "print") { window.print(); return; }
@@ -3336,6 +3394,7 @@ function setOv(m) {
   if (m === "pubj") { PJ = { a: {}, k: "who" }; track("journey_start"); pjRender(); }
   if (m === "tnmap") { tnAll(); }
   if (m === "ltc") { LT = []; ltcRender(); }
+  if (m === "find") { FD = { n: null, d: null, q: "", more: 1 }; findRender(); }
   if (m === "privacy") privRender();
   if (m === "landing") { landingRender(); lastWrap(); }
   const h = el && el.querySelector("h1"); if (h && m !== "landing") { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -3345,11 +3404,11 @@ function landingRender() {
   const has = !!(S && (S.caseId || S.group));
   if (cb) cb.textContent = has ? $t("Continue course", "繼續課程進度") : $t("Course mode (for teachers)", "課程模式（教師入口）");
   if (cr) { cr.hidden = !has; cr.textContent = $t("Clear course progress", "清除課程進度"); cr.dataset.armed = ""; }
-  if (sb) sb.textContent = PUB.draft ? $t("Start again", "從頭開始") : $t("Start", "開始旅程");
+  if (sb) sb.textContent = PUB.draft ? $t("Start the journey again", "旅程從頭開始") : $t("Start the journey (3 min)", "開始旅程，走走看");
 }
 function lastWrap() {
   const w = document.getElementById("lastwrap"); if (!w) return;
-  if (PUB.draft && PUB.draft.k !== "who") w.innerHTML = '<button class="btn bigbtn" data-ov="resume">' + $t("Continue where you stopped", "接著上次繼續") + "</button>";
+  if (PUB.draft && PUB.draft.k !== "who") w.innerHTML = '<button class="btn quiet wide" data-ov="resume">' + $t("Continue where you stopped", "接著上次繼續") + "</button>";
   else if (PUB.last) w.innerHTML = '<button class="btn quiet" style="width:100%;margin-top:14px" data-ov="last">' + $t("See my last trip", "看我上次的結果") + "</button>";
   else w.innerHTML = "";
 }
@@ -3383,7 +3442,7 @@ function pjSayLine() {
 function pjDraft() { PUB.draft = { a: PJ.a, k: PJ.k }; pubStore(); }
 function pjRender(keep) {
   const st = document.getElementById("pjstage"); if (!st) return;
-  if (!DATA) { st.innerHTML = "<p>" + $t("Loading…", "載入中，請等一下…") + "</p>"; return; }
+  if (!DATA) { st.innerHTML = loadMsg(); return; }
   if (PJ.legacy) return pjLegacy(st);
   if (PJ.k === "end") return pjResult(keep);
   const f = pjFlow(PJ.a), i = f.indexOf(PJ.k), s = JS()[PJ.k], proxy = PJ.a.who === 2, left = f.length - i - 1;
@@ -3444,7 +3503,7 @@ function pjResult(keep) {
   h += '<div class="sharebox"><div class="row1"><div class="qr">' + QR_SVG + "</div><p id=\"pjsharetext\" style=\"flex:1 1 220px;margin:0\">" + txt + '</p></div><p style="margin:10px 0 0">' + (CFG.siteLive ? $t("Scan to open the site.", "掃描 QR 打開網站。") : $t("QR for the official site ichunchen.org/care-archipelago. The site is not open yet; use the buttons below for now.", "QR 是正式網站 ichunchen.org/care-archipelago，還沒開站。現在請用下面的按鈕分享。")) + "</p>" +
     '<div class="sharebtns"><a class="btn" id="shline" data-share="line" target="_blank" rel="noopener" href="https://line.me/R/share?text=' + encodeURIComponent(txt + "\n" + url) + '">' + $t("Send on LINE", "用 LINE 傳給家人") + '</a><a class="btn quiet" id="shthreads" data-share="threads" target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text=' + encodeURIComponent(txt + "\n" + url) + '">' + $t("Post on Threads", "貼到 Threads") + '</a><button class="btn quiet" data-pj="copylink">' + $t("Copy link", "複製連結") + "</button></div></div>";
   h += '<details class="more" id="jchg"><summary>' + $t("See or change my answers", "看我的答案，或改一題") + '</summary><ul class="jlist">' + f.map(k => "<li><span><b>" + lab[k] + "</b>" + optTxt(k, a[k]) + '</span><button class="btn quiet" data-pj="edit:' + k + '" aria-label="' + $t("Change: ", "改這一題：") + lab[k] + '">' + $t("Change", "改") + "</button></li>").join("") + "</ul></details>";
-  h += '<div class="jnav"><button class="btn quiet" data-ov="ltc">' + $t("How to apply for care", "看長照怎麼申請") + '</button><button class="btn quiet" data-ov="pubj">' + $t("Walk again", "再走一趟") + "</button></div>";
+  h += '<div class="jnav"><button class="btn go" data-ov="find">' + $t("Find real help nearby", "找附近真的幫忙") + '</button><button class="btn quiet" data-ov="ltc">' + $t("How to apply for care", "看長照怎麼申請") + '</button><button class="btn quiet" data-ov="pubj">' + $t("Walk again", "再走一趟") + "</button></div>";
   st.innerHTML = h; if (!keep) pjShow(st);
 }
 /* 舊版（v11 以前）存檔與分享連結：只顯示原本的選擇，不套新規則 */
@@ -3521,21 +3580,21 @@ function mapSvg() {
   allPins().filter(p => (wide ? p.id[0] === "b" || p.id[0] === "c" || p.id === MP.st : true) && !(p.id === "b0")).sort((a, c) => (a.id === MP.st) - (c.id === MP.st)).forEach(p => {
     if (tnF !== "全部" && p.id[0] === "s" && p.s.type.indexOf(tnF) < 0 && p.id !== MP.st) return;
     const q = gxy(p.s.lon, p.s.lat), r = (p.id === MP.st ? 17 : p.k === "K" ? (wide ? 5 : 11) : 14) * u, y = PT[p.k];
-    h += '<g class="pin" data-pin="' + p.id + '" tabindex="' + (p.k === "K" ? -1 : 0) + '" role="button" aria-label="' + esc(p.s.name) + '"><circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (p.k === "K" ? 12 : 24) * u + '" fill="transparent"/>' + (p.k === "M" || p.k === "D" ? '<rect class="pd" x="' + (q[0] - r) + '" y="' + (q[1] - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" rx="' + (p.k === "D" ? 5 * u : 0) + '" fill="' + y.c + '" stroke="#fff" stroke-width="' + 2.5 * u + '"/>' : '<circle class="pd" cx="' + q[0] + '" cy="' + q[1] + '" r="' + r + '" fill="' + y.c + '" stroke="#fff" stroke-width="' + 2.5 * u + '"/>') + '<text x="' + q[0] + '" y="' + (q[1] + 5.5 * u) + '" text-anchor="middle" font-size="' + 15 * u + '" font-weight="800" fill="#fff" pointer-events="none">' + (p.k === "K" && wide ? "" : y.l) + "</text></g>";
+    h += '<g class="pin" data-pin="' + p.id + '" tabindex="' + (p.k === "K" || q[0] < b[0] || q[0] > b[0] + b[2] || q[1] < b[1] || q[1] > b[1] + b[3] ? -1 : 0) + '" role="button" aria-label="' + esc(p.s.name) + '"><circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (p.k === "K" ? 12 : 24) * u + '" fill="transparent"/>' + (p.k === "M" || p.k === "D" ? '<rect class="pd" x="' + (q[0] - r) + '" y="' + (q[1] - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" rx="' + (p.k === "D" ? 5 * u : 0) + '" fill="' + y.c + '" stroke="#fff" stroke-width="' + 2.5 * u + '"/>' : '<circle class="pd" cx="' + q[0] + '" cy="' + q[1] + '" r="' + r + '" fill="' + y.c + '" stroke="#fff" stroke-width="' + 2.5 * u + '"/>') + '<text x="' + q[0] + '" y="' + (q[1] + 5.5 * u) + '" text-anchor="middle" font-size="' + 15 * u + '" font-weight="800" fill="#fff" pointer-events="none">' + (p.k === "K" && wide ? "" : y.l) + "</text></g>";
   });
   if (sel) { const q = gxy(sel.s.lon, sel.s.lat); h += [[75, 15], [50, 10], [25, 5]].map(r => '<text x="' + q[0] + '" y="' + (q[1] - r[0] - 5 * u) + '" text-anchor="middle" font-size="' + 17 * u + '" font-weight="800" fill="#0B3F70" stroke="#fff" stroke-width="' + 4 * u + '" paint-order="stroke" pointer-events="none">' + r[1] + $t(" min", " 分") + "</text>").join(""); }
   return h + "</svg>";
 }
 function mapRender() {
   const m = document.getElementById("mapcard"); if (!m) return;
-  if (!DATA) { m.innerHTML = "<p>" + $t("Loading…", "載入中，請等一下…") + "</p>"; return; }
+  if (!DATA) { m.innerHTML = loadMsg(); return; }
   tileProbe();
   const sg = (g, v, t) => '<button data-map="' + g + ":" + v + '" aria-pressed="' + String(MP[g] === v && (g !== "view" || !MP.st)) + '">' + t + "</button>", i = $t;
   const cnt = DATA.districts.count, names = Object.keys(DATA.districts.d);
   let info = "";
   if (MP.st) {
     const p = allPins().find(x => x.id === MP.st), s = p.s;
-    info = '<div class="mapinfo" id="mapinfo" role="status"><p><b style="font-size:1.3rem">' + s.name + "</b></p><p>" + T(PT[p.k].t) + "</p><p>" + s.addr + (s.hours ? "<br>" + s.hours : "") + '</p>' + (s.tel ? '<a class="btn telbtn" href="tel:' + s.tel.split(/[；、]/)[0].replace(/\D/g, "") + '">' + i("Call ", "打電話 ") + s.tel.split(/[；、]/)[0] + '</a>' : "<p>" + fig("cool", i("Check it is open before you go", "出發前先確認有開")) + "</p>") + '<a class="btn quiet telbtn" target="_blank" rel="noopener" href="' + gmap(s) + '">' + i("Directions in Google Maps", "用 Google 地圖帶路") + "</a><p>" + fig("rings", i("Rings: 5, 10, 15 minutes on foot (assumed)", "圓圈是走路 5、10、15 分鐘（假設）")) + (s.approx ? "<br>" + i("The dot marks the street, not the exact door.", "圓點只標到那條街，門牌請看地址。") : "") + "</p></div>";
+    info = '<div class="mapinfo" id="mapinfo" role="status"><p><b style="font-size:1.3rem"' + zhl() + ">" + s.name + "</b></p><p>" + T(PT[p.k].t) + "</p><p" + zhl() + ">" + s.addr + (s.hours ? "<br>" + hoursT(s.hours) : "") + '</p>' + (s.tel ? '<a class="btn telbtn" href="tel:' + s.tel.split(/[；、]/)[0].replace(/\D/g, "") + '">' + i("Call ", "打電話 ") + s.tel.split(/[；、]/)[0] + '</a>' : "<p>" + fig("cool", i("Check it is open before you go", "出發前先確認有開")) + "</p>") + '<a class="btn quiet telbtn" target="_blank" rel="noopener" href="' + gmap(s) + '">' + i("Directions in Google Maps", "用 Google 地圖帶路") + "</a><p>" + fig("rings", i("Rings: 5, 10, 15 minutes on foot (assumed)", "圓圈是走路 5、10、15 分鐘（假設）")) + (s.approx ? "<br>" + i("The dot marks the street, not the exact door.", "圓點只標到那條街，門牌請看地址。") : "") + "</p></div>";
   } else if (MP.dist) {
     const n = MP.dist, k = names.indexOf(n), nm = S.lang === "zh" ? n : DATA.districts.en[n];
     info = '<div class="mapinfo" id="mapinfo" role="status"><p><b style="font-size:1.3rem">' + nm + "</b></p><p>" + (MP.layer === "cccvi" ? fig("cccvi", i("Sample level: ", "範例等級：") + T(SMPT[smpLv(k)])) : fig("st416", i(cnt[n][0] + " care stations, " + cnt[n][1] + " of them neighbourhood stations (2026)", cnt[n][0] + " 個關懷據點，其中 " + cnt[n][1] + " 個是巷弄站（2026 年）"))) + "</p>" + (MP.layer === "cccvi" ? "" : "<p>" + fig("pop65", i("Aged 65+: " + cnt[n][5].toFixed(1) + "%", "65 歲以上占 " + cnt[n][5].toFixed(1) + "%")) + "</p>") + "</div>";
@@ -3543,20 +3602,22 @@ function mapRender() {
   const pins = '<div class="mleg">' + Object.values(PT).filter(p => p.l !== "涼" || MP.cool).map(p => '<span><i style="background:' + p.c + ';border-radius:' + (p.l === "日" ? "6px" : p.l === "管" ? "0" : "50%") + '">' + p.l + "</i>" + T(p.t) + "</span>").join("") + "</div>";
   const lg = MP.layer === "cccvi" ? '<div class="mleg">' + SMPC.map((c, n) => '<span><i class="sq" style="background:' + c + '"></i>' + T(SMPT[n]) + "</span>").join("") + fig("cccvi", i("Sample values", "範例值")) + "</div>" : MP.layer === "count" ? '<div class="mleg">' + CNTC.map((c, n) => '<span><i class="sq" style="background:' + c + '"></i>' + (n === 3 ? i("21 or more", "21 個以上") : CNTB[n].join("–") + i("", " 個")) + "</span>").join("") + fig("st416", i("Source, 2026", "來源・2026 年")) + "</div>" : "";
   m.innerHTML = '<div class="seg v2" role="group" aria-label="' + i("Area", "看哪裡") + '">' + sg("view", "city", i("City centre", "市區")) + sg("view", "all", i("All Tainan", "全臺南")) + "</div>" +
-    '<div class="tmap" id="tmap">' + mapSvg() + (MP.layer === "cccvi" ? '<span class="wm">' + i("Sample, not real", "範例，不是真實資料") + "</span>" : "") + "</div>" + pins + info + '<button class="btn quiet" style="width:100%;margin-top:14px" data-cool="1" aria-pressed="' + String(MP.cool) + '">' + (MP.cool ? i("Hide cool places", "收起涼爽地點") : i("Show cool places to rest", "哪裡可以吹冷氣休息？")) + "</button>" + (MP.cool ? "<p>" + fig("cool", i(DATA.stations.cool.length + " public indoor places", DATA.stations.cool.length + " 個公家室內地點")) + "</p>" + '<details class="more"><summary>' + i("List of cool places", "看涼爽地點名單") + "</summary><ul>" + DATA.stations.cool.slice().sort((a, b) => a.addr.localeCompare(b.addr, "zh-Hant")).map(s => "<li><b>" + esc(s.name) + "</b><br>" + esc(s.addr) + "</li>").join("") + "</ul></details>" : "") +
-    '<p style="margin:16px 0 0"><b>' + i("Colour the districts", "把各區塗上顏色") + '</b></p><div class="seg" role="group" aria-label="' + i("District colours", "行政區顏色") + '">' + sg("layer", "none", i("None", "不塗")) + sg("layer", "count", i("Stations", "據點多少")) + sg("layer", "cccvi", i("CCCVI sample", "脆弱度<br>（範例）")) + "</div>" + lg +
+    '<div class="tmap" id="tmap">' + mapSvg() + (MP.layer === "cccvi" ? '<span class="wm">' + i("Sample, not real", "範例，不是真實資料") + "</span>" : "") + "</div>" + pins + info + '<button class="btn quiet" style="width:100%;margin-top:14px" data-cool="1" aria-pressed="' + String(MP.cool) + '">' + (MP.cool ? i("Hide cool places", "收起涼爽地點") : i("Show cool places to rest", "哪裡可以吹冷氣休息？")) + "</button>" + (MP.cool ? "<p>" + fig("cool", i(DATA.stations.cool.length + " public indoor places", DATA.stations.cool.length + " 個公家室內地點")) + "</p>" + '<button class="btn" style="width:100%" data-need="cool">' + i("List by district", "看我這一區有哪些") + "</button>" : "") +
+    '<p style="margin:16px 0 0"><b>' + i("Colour the districts", "把各區塗上顏色") + '</b></p><div class="seg" role="group" aria-label="' + i("District colours", "行政區顏色") + '">' + sg("layer", "none", i("None", "不塗")) + sg("layer", "count", i("Stations", "據點多少")) + "</div>" + lg +
     '<details class="more"><summary>' + i("See every district\'s numbers", "看各區的數字") + '</summary><p>' + fig("dcount", i("Where the service counts come from", "服務數量的來源")) + "<br>" + fig("pop65", i("Where the 65+ share comes from", "65 歲以上占比的來源")) + '</p><div style="overflow-x:auto" tabindex="0" role="region" aria-label="' + i("District table", "各區表格") + '"><table class="dtab"><thead><tr>' + [i("District", "行政區"), i("65+", "65 歲以上"), i("Stations", "關懷據點"), i("A-unit", "A 單位"), i("C-level", "C 級"), i("Day care", "日照")].map(x => "<th>" + x + "</th>").join("") + "</tr></thead><tbody>" + names.map(n => "<tr><td>" + (S.lang === "zh" ? n : DATA.districts.en[n]) + "</td>" + [cnt[n][5].toFixed(1) + "%", cnt[n][0], cnt[n][2], cnt[n][3], cnt[n][4]].map(x => "<td>" + x + "</td>").join("") + "</tr>").join("") + "</tbody></table></div></details>" +
-    '<p class="ovnote">' + (MP.tiles === "ok" ? "© <a class=\"ovlink\" href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap contributors</a>　" : "") + i("District borders: Ministry of the Interior via taiwan-atlas (2021 release), simplified.", "行政區界：內政部國土測繪資料，經 taiwan-atlas（2021 年版）簡化。") + "</p>";
+    '<p class="ovnote">' + (MP.tiles === "ok" ? "© <a class=\"ovlink\" href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap contributors</a><br>" : "") + i("District borders: Ministry of the Interior via taiwan-atlas (2021 release), simplified.", "行政區界：內政部國土測繪資料，經 taiwan-atlas（2021 年版）簡化。") + "</p>";
 }
 const gmap = s => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.name + " " + s.addr);
-function mapPick(id, scroll) { MP.st = MP.st === id && !scroll ? null : id; MP.dist = null; mapRender(); if (scroll) { const c = document.getElementById("mapcard"); c.scrollIntoView({ block: "start" }); } const g = document.querySelector('[data-pin="' + id + '"]'); if (g) g.focus({ preventScroll: true }); }
+function mapPick(id, scroll) { MP.st = MP.st === id && !scroll ? null : id; MP.dist = null; mapRender(); if (scroll) { const c = document.getElementById("mapcard"); c.scrollIntoView({ block: "start" }); } else if (MP.st) { const f = document.getElementById("mapinfo"); if (f && f.getBoundingClientRect().bottom > innerHeight) f.scrollIntoView({ block: "end" }); } const g = document.querySelector('[data-pin="' + id + '"]'); if (g) g.focus({ preventScroll: true }); }
 function tnRender(f) {
   tnF = f;
   const chips = document.getElementById("tnchips"), grid = document.getElementById("tngrid"); if (!chips) return;
   chips.innerHTML = ["全部", "A單位", "日間照顧", "C級巷弄站", "照管中心"].map(t => '<button class="ovchip" data-tnf="' + t + '" aria-pressed="' + String(t === f) + '">' + tr(t) + "</button>").join("");
   if (!DATA) return;
   const favs = PUB.favs || [];
-  grid.innerHTML = stations().map((s, i) => f !== "全部" && s.type.indexOf(f) < 0 ? "" : '<div class="tnc"><span class="type">' + tr(s.type) + "</span><h3>" + s.name + "</h3><p>" + s.addr + '</p><a class="btn telbtn" style="color:#fff;text-decoration:none" href="tel:' + s.tel.replace(/\D/g, "") + '">' + $t("Call ", "打電話 ") + s.tel + '</a><button class="btn quiet" style="width:100%;margin-top:10px" data-show="s' + i + '">' + $t("Show on the map", "在地圖上看") + '</button><button class="favbtn" style="margin-top:10px" data-fav="' + s.name + '" aria-pressed="' + String(favs.indexOf(s.name) >= 0) + '">' + (favs.indexOf(s.name) >= 0 ? $t("★ Saved", "★ 已存常用") : $t("☆ Save", "☆ 存成常用")) + "</button></div>").join("");
+  if (f === "照管中心") { grid.innerHTML = DATA.stations.branches.map((s, i) => '<div class="tnc"><h3' + zhl() + ">" + s.name + "</h3><p" + zhl() + ">" + s.addr + "<br>" + $t("Serves: ", "負責：") + s.area + '</p><a class="btn telbtn" style="color:#fff;text-decoration:none" href="tel:' + telDial(s.tel.split("、")[0]) + '">' + $t("Call ", "打電話 ") + s.tel.split("、")[0] + '</a><button class="btn quiet" style="width:100%;margin-top:10px" data-show="b' + i + '">' + $t("Show on the map", "在地圖上看") + "</button></div>").join(""); return; }
+  const dayN = f === "日間照顧" ? '<div class="ovcard"><p>' + $t("The map shows a few stations only. For the full day-care list, choose your district.", "地圖只放了幾站。全部的日照中心，請選你住的區來看。") + '</p><button class="btn" data-need="day">' + $t("Full day-care list", "看全部日照中心") + "</button></div>" : "";
+  grid.innerHTML = dayN + stations().map((s, i) => f !== "全部" && s.type.indexOf(f) < 0 ? "" : '<div class="tnc"><span class="type">' + tr(s.type) + "</span><h3" + zhl() + ">" + s.name + "</h3><p" + zhl() + ">" + s.addr + '</p><a class="btn telbtn" style="color:#fff;text-decoration:none" href="tel:' + s.tel.replace(/\D/g, "") + '">' + $t("Call ", "打電話 ") + s.tel + '</a><button class="btn quiet" style="width:100%;margin-top:10px" data-show="s' + i + '">' + $t("Show on the map", "在地圖上看") + '</button><button class="favbtn" style="margin-top:10px" data-fav="' + s.name + '" aria-pressed="' + String(favs.indexOf(s.name) >= 0) + '">' + (favs.indexOf(s.name) >= 0 ? $t("★ Saved", "★ 已存常用") : $t("☆ Save", "☆ 存成常用")) + "</button></div>").join("");
 }
 
 /* ===== 長照資料卡：一次最多三個選項 ===== */
@@ -3564,11 +3625,11 @@ let LT = [], ltAll = false;
 function ltcNode() { let n = { o: DATA.ltc.cats }; LT.forEach(id => { n = (n.o || []).find(x => x.id === id) || {}; if (!n.o) n = { card: id }; }); return n; }
 function ltcRender(keep) {
   const st = document.getElementById("ltcstage"); if (!st) return;
-  if (!DATA) { st.innerHTML = "<p>" + $t("Loading…", "載入中，請等一下…") + "</p>"; return; }
+  if (!DATA) { st.innerHTML = loadMsg(); return; }
   const n = ltcNode(), back = LT.length ? '<button class="btn quiet" style="width:100%;margin-top:16px" data-lt="back">' + $t("Back", "回上一頁") + "</button>" : "";
-  if (n.card || !n.o) st.innerHTML = ltcCard(DATA.ltc.cards[n.card]) + back;
+  if (n.card || !n.o) st.innerHTML = ltcCard(DATA.ltc.cards[n.card]) + (CARDNEED[n.card] ? '<button class="btn wide" data-need="' + CARDNEED[n.card] + '">📍 ' + $t("Who can I phone in my district?", "我這一區可以打給誰？") + "</button>" : "") + back;
   else {
-    const show = ltAll ? n.o : n.o.slice(0, 3), rest = n.o.length - show.length;
+    const show = ltAll || n.o.length < 5 ? n.o : n.o.slice(0, 3), rest = n.o.length - show.length;
     st.innerHTML = '<h1 class="ovh1" style="font-size:clamp(1.6rem,4vw,2.2rem)" tabindex="-1">' + (n.q ? T(n.q) : $t("What do you need?", "你想知道什麼？")) + '</h1><div class="lopts">' + show.map(o => '<button class="lopt" data-lt="' + o.id + '"><span class="ic" aria-hidden="true">' + (o.i || DATA.ltc.cards[o.id].i) + "</span><span>" + T(o.t || DATA.ltc.cards[o.id].t) + "<small>" + T(o.s || DATA.ltc.cards[o.id].s) + "</small></span></button>").join("") + "</div>" +
       (rest ? '<button class="btn quiet" style="width:100%;margin-top:12px" data-lt="more">' + $t("Show " + rest + " more", "還有 " + rest + " 項，再看看") + "</button>" : "") + back +
       (LT.length ? "" : '<a class="btn telbtn" style="margin-top:16px;min-height:64px;font-size:1.35rem" href="tel:1966">☎️ ' + $t("Not sure? Call 1966", "不知道選哪個？直接打 1966") + '</a><p class="ovnote">' + $t("Checked " + DATA.ltc.checked + ". Rules can change; confirm by calling 1966.", "資料查閱日 " + DATA.ltc.checked + "。規定會改，請打 1966 確認。") + "</p>");
@@ -3580,19 +3641,20 @@ function ltcCard(c) {
   return '<div class="ovcard lcard"><h1 tabindex="-1" style="font:800 1.7rem/1.35 var(--sans);margin:0 0 6px">' + (c.i ? '<span aria-hidden="true">' + c.i + " </span>" : "") + T(c.t) + '</h1><p class="say">' + T(c.say) + "</p><dl>" + row(c.lab && c.lab[0] ? T(c.lab[0]) : $t("Who can use it", "誰可以用"), c.who) + row(c.lab ? T(c.lab[1]) : $t("How to apply", "怎麼申請"), c.how) + row($t("Cost", "要多少錢"), c.cost) + row($t("Good to know", "提醒"), c.note) + "</dl>" +
     (c.tel || []).map(t => '<a class="btn telbtn" href="tel:' + t[1] + '">☎️ ' + T(t[0]) + "</a>").join("") +
     (c.chk ? '<p style="margin-top:14px">' + stt("chk") + " " + T(c.chk) + "</p>" : "") +
-    '<div class="lsrc"><p style="margin:0"><b>' + $t("Sources", "資料來源") + "</b> " + (c.src.length ? stt("ok") : stt("chk")) + "</p>" + c.src.map(s => '<button class="srcb" data-src="' + esc(s[2]) + '">' + esc(T(s[0])) + "（" + s[1] + "）</button>").join("<br>") + "</div></div>";
+    '<div class="lsrc"><p style="margin:0"><b>' + $t("Sources", "資料來源") + "</b> " + (c.src.length ? stt("ok") : stt("chk")) + "</p>" + c.src.map(s => '<button class="srcb" data-src="' + esc(s[2]) + '">' + esc(T(s[0])) + "（" + s[1] + "）</button>").join("<br>") + '<p class="chkd">' + $t("Checked on ", "查閱日期：") + DATA.ltc.checked + "</p>" + REPORT() + '</div></div><a class="btn quiet wide telbtn" target="_blank" rel="noopener" href="https://line.me/R/share?text=' + encodeURIComponent(T(c.t) + $t(": ", "：") + T(c.say) + "\n" + shareUrl() + "#ltc=" + LT[LT.length - 1]) + '">' + $t("Send this page to family on LINE", "把這一頁用 LINE 傳給家人") + "</a>";
 }
 
 /* ===== 資料怎麼用：分層說明 ===== */
 function privRender() {
   const st = document.getElementById("privstage"); if (!st) return;
+  const about = '<div class="ovcard" id="about"><h2>' + $t("About this site", "關於這個網站") + "</h2><p>" + $t("Made by Climate Care Lab for people in Tainan who need care, and their families. This is not a government site.", "Climate Care Lab 製作，給臺南需要照顧的人和家人用。這不是政府網站。") + "</p><p>" + $t("Rules, amounts and phone numbers change. Go by what 1966 or the provider tells you. Each page shows its source and the date we checked.", "規定、金額和電話會變，請以 1966 或單位的回覆為準。每一頁都寫了資料來源和查閱日期。") + "</p><p>" + $t("This site gives general information, not medical or legal advice. In an emergency call 119.", "這裡是一般資訊，不能代替醫師或法律意見。緊急時請打 119。") + "</p>" + REPORT(1) + "</div>";
   const d = (a, b) => '<details class="ovcard"><summary>' + a + "</summary>" + b + "</details>", li = x => "<ul>" + x.map(y => "<li>" + y + "</li>").join("") + "</ul>";
   st.innerHTML = '<h1 class="ovh1" style="font-size:clamp(1.6rem,4vw,2.2rem)" tabindex="-1">' + $t("How your data is used", "你的資料怎麼用") + "</h1>" +
     '<div class="ovcard"><h2>' + $t("In short", "一句話") + '</h2><p style="font-size:1.3rem;color:#191919"><b>' + $t("Your choices stay on this device. We do not collect names, phone numbers or location.", "你的選擇只留在這台裝置。我們不收姓名、電話，也不看你在哪裡。") + "</b></p></div>" +
-    d($t("What is kept on this device", "這台裝置會記住什麼"), li([$t("Your last trip and any unfinished trip", "上次的旅程、還沒走完的旅程"), $t("Saved stations, language and text size", "常用站點、語言、字的大小"), $t("Course mode progress, if used", "課程模式進度（有用才有）")]) + "<p>" + $t("Kept until you clear it here or in the browser.", "一直留到你按下面的「清除」，或清掉瀏覽器資料。") + "</p>") +
+    d($t("What is kept on this device", "這台裝置會記住什麼"), li([$t("Your last trip and any unfinished trip", "上次的旅程、還沒走完的旅程"), $t("Saved stations and places, the district you chose, language and text size", "常用站點、我的名單、選過的區、語言、字的大小"), $t("Course mode progress, if used", "課程模式進度（有用才有）")]) + "<p>" + $t("Kept until you clear it here or in the browser.", "一直留到你按下面的「清除」，或清掉瀏覽器資料。") + "</p>") +
     d($t("What connects to other sites", "什麼時候會連到別的網站"), li([$t("Weather: asks our relay for Central Weather Administration data. Your choices are not sent.", "天氣：向我們的轉接站拿中央氣象署資料，不會送出你的選擇。"), $t("Street map: pictures come from OpenStreetMap when the map opens.", "街道底圖：打開地圖時，圖片來自 OpenStreetMap。"), $t("Google Maps, LINE and Threads: only when you press those buttons.", "Google 地圖、LINE、Threads：你按了才會連過去。")]) + "<p>" + $t("Like any website, those services can see your IP address.", "和一般上網一樣，這些服務看得到你的網路位址（IP）。") + "</p>") +
     d($t("Statistics and research", "統計和研究"), "<p><b>" + (CFG.analyticsEndpoint ? $t("Usage statistics are off unless you agree.", "使用統計要你同意才會開。") : $t("Right now nothing is collected.", "現在沒有收集任何統計。")) + "</b></p>" + li([$t("Planned: totals only, such as how many people cancel on hot days. Groups under 10 are not shown.", "未來規劃：只看總數，例如熱天有多少人取消。少於 10 人的組別不顯示。"), $t("Research takes part only after ethics approval and a separate consent form. Saying no does not affect using this site.", "要做研究，會先通過倫理審查，另外請你簽同意。不同意也能照常使用。"), $t("Retention period: to be set in the approved protocol. Not decided yet.", "保存多久：由審查通過的計畫書決定，目前還沒定。")]) + (CFG.analyticsEndpoint ? '<button class="btn quiet" data-priv="stats" aria-pressed="' + String(PUB.statsOk === true) + '">' + (PUB.statsOk ? $t("Statistics: on. Turn off", "統計：已同意，按這裡關閉") : $t("Agree to anonymous statistics", "我同意提供不具名統計")) + "</button>" : "")) +
-    '<button class="btn quiet" style="width:100%;margin-top:18px" data-priv="clear" id="privclear">' + $t("Clear my trips and saved stations", "清除我的旅程和常用站點") + '</button><p id="privmsg" role="status"></p>';
+    '<button class="btn quiet" style="width:100%;margin-top:18px" data-priv="clear" id="privclear">' + $t("Clear everything kept on this device", "清除這台裝置記住的所有資料") + '</button><p id="privmsg" role="status"></p>' + about;
 }
 
 /* ===== 語音朗讀：每次播放有自己的 token，舊播放的事件不會動到新狀態 ===== */
@@ -3617,8 +3679,8 @@ function spkVoice() {
 /* 唸目前這個畫面：標題、說明、選項；電話號碼逐字唸 */
 function spkText() {
   const el = document.querySelector(".ovl#" + (OVS.find(m => document.body.classList.contains("ov-" + m)) || "landing"));
-  const q = "h1,h2,h3,p,dt,dd,li,label.pjopt,.lopt,.jcard,.heatbn", dg = "零一二三四五六七八九";
-  const say = t => { t = t.replace(/\p{Extended_Pictographic}|\uFE0F|[ⓘ🔒★☆]/gu, " ").replace(/→/g, $t(" to ", "，變成")).replace(/\s+/g, " ").trim(); return S.lang === "zh" ? t.replace(/1966|\d{2,4}-\d{5,8}/g, n => n.replace(/-/g, "").replace(/\d/g, d => dg[d] + " ")) : t.replace(/1966/g, "1 9 6 6"); };
+  const q = "h1,h2,h3,p,dt,dd,li,label.pjopt,.dsel span,.lopt,.jcard,.heatbn", dg = "零一二三四五六七八九";
+  const say = t => { t = t.replace(/\p{Extended_Pictographic}|\uFE0F|[ⓘ🔒★☆]/gu, " ").replace(/→/g, $t(" to ", "，變成")).replace(/\s+/g, " ").trim(); return S.lang === "zh" ? t.replace(/1966|0\d{1,3}(?:-\d{3,8}){1,2}/g, n => n.replace(/-/g, "").replace(/\d/g, d => dg[d] + " ")) : t.replace(/1966/g, "1 9 6 6"); };
   return [...el.querySelectorAll(q)].filter(x => x.offsetParent !== null && !x.closest(".ovfoot,#tngrid,.jerr,.ovnote,.masccap") && !(x.parentElement.closest(q) && el.contains(x.parentElement.closest(q)))).slice(0, 26).map(x => say(x.innerText)).filter(Boolean).flatMap(t => t.split(/(?<=[。！？])/)).filter(x => x.trim());
 }
 function spkStart(btn) {
@@ -3660,7 +3722,7 @@ function cwaParse(d) {
 }
 const CWA_LINK = "https://www.cwa.gov.tw/V8/C/P/Warning/W29.html";
 function cwaStatus() {
-  if (!CWA) return null;
+  if (!CWA || !(Date.now() - new Date(CWA.at) < 3 * 36e5)) return null; /* 超過 3 小時就不當成「目前」 */
   const at = '<span class="tagx">' + $t("CWA, " + cwaFmt(CWA.at) + " Taiwan time", "中央氣象署・台灣時間 " + cwaFmt(CWA.at)) + "</span>", nx = CWA.next, W = { "注意": "Caution", "警戒": "Warning", "危險": "Danger", "極危險": "Extreme danger" }, lv = x => esc(S.lang === "zh" ? x : W[x] || x);
   const n24 = nx.length ? $t("Next 24 hours, heat-injury alert: ", "未來 24 小時有熱傷害警示：") + nx.map(x => lv(x.level) + $t(" (" + x.towns.length + " districts)", "（" + x.towns.length + " 區）")).join($t(", ", "、")) + $t(".", "。") : $t("Next 24 hours: no heat-injury alert.", "未來 24 小時沒有熱傷害警示。");
   const lt = CWA.later.length ? $t(" Forecast later: ", " 之後預報：") + CWA.later.map(x => esc(x.first.slice(5, 10)) + " " + lv(x.level)).join($t(", ", "、")) + $t(".", "。") : "";
@@ -3672,7 +3734,11 @@ function heatBanner() {
   const live = cwaStatus();
   ["heatbn", "heatbn2"].forEach(id => { const el = document.getElementById(id); if (el) { el.className = "heatbn" + (live ? " " + live.cls : ""); el.innerHTML = live ? live.html : sample; } });
 }
+let cwaAt = 0;
+document.addEventListener("visibilitychange", () => { if (!document.hidden && DATA) { heatBanner(); if (Date.now() - cwaAt > 18e5) cwaFetch(); } });
+setInterval(() => { if (DATA && !document.hidden) { heatBanner(); if (Date.now() - cwaAt > 18e5) cwaFetch(); } }, 3e5);
 async function cwaFetch() {
+  cwaAt = Date.now();
   try {
     const opt = (window.AbortSignal && AbortSignal.timeout) ? { signal: AbortSignal.timeout(8000) } : {};
     const r = await fetch(CFG.weather, opt); if (!r.ok) return;
@@ -3750,7 +3816,13 @@ document.addEventListener("click", e => {
   if (x.share) { track("journey_share", { via: x.share }); return; }
   if (x.lt) { spkStop(); if (x.lt === "more") { ltAll = true; ltcRender(true); const b = document.querySelectorAll(".lopt")[3]; if (b) b.focus(); return; } ltAll = false; if (x.lt === "back") LT.pop(); else LT.push(x.lt); ltcRender(); return; }
   if (x.priv === "stats") { PUB.statsOk = !PUB.statsOk; pubStore(); privRender(); return; }
-  if (x.priv === "clear") { if (!x.armed) { x.armed = "1"; t.textContent = $t("Press again to clear", "確定要清除？再按一次"); return; } PUB = {}; try { localStorage.removeItem(PUBKEY); } catch (err) {} privRender(); document.getElementById("privmsg").textContent = $t("Cleared.", "已經清除了。"); return; }
+  if (x.priv === "clear") {
+    if (!x.armed) { x.armed = "1"; t.textContent = $t("Press again to clear", "確定要清除？再按一次"); return; }
+    /* 說到做到：旅程、名單、課程進度、語言、字級全部清掉，連記憶體裡的也重設 */
+    PUB = {}; PJ = { a: {}, k: "who" }; FD = { n: null, d: null, q: "", more: 1 }; S = Object.assign(fresh(), { lang: S.lang }); applyPrefs(); renderPanel();
+    try { [PUBKEY, KEY, BKEY, "ccr-lang"].forEach(k => localStorage.removeItem(k)); } catch (err) {}
+    document.querySelectorAll('[data-ov="big"]').forEach(b => b.setAttribute("aria-pressed", "false")); landingRender(); lastWrap(); privRender(); document.getElementById("privmsg").textContent = $t("Cleared.", "已經清除了。"); return;
+  }
   if (x.ov) {
     if (x.ov === "reset") {
       if (x.armed) { try { localStorage.removeItem(KEY); } catch (err) {} S = Object.assign(fresh(), { lang: S.lang, big: S.big }); renderPanel(); landingRender(); }
@@ -3775,13 +3847,204 @@ document.addEventListener("click", e => {
 });
 let rzT = 0; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (document.body.classList.contains("ov-tnmap")) { rcRender(); mapRender(); } }, 150); });
 
+/* ===== 找附近的幫忙：官方名冊 → 選一區、選需要 → 打電話、怎麼說、帶著走 ===== */
+/* src=名冊代號；pre=1 要先打 1966 評估、0 可以直接打；card=說明卡；say=開場白；ask=要問的事 */
+const ASKT = ["Do you have a place now? If not, how long is the wait?", "What do I pay myself? Any extra charges?", "Is there a ride there and back?"], ASKZ = ["現在還有名額嗎？沒有的話，要等多久？", "我自己要付多少？有沒有另外收的錢？", "有沒有車來接、送回家？"];
+const NEEDS = [
+  { id: "eat", i: "🍚", k: ["c", "k"], pre: 0, card: "abc", t: ["附近有伴、有活動、一起吃飯", "Company, activities and meals nearby"], s: ["巷弄長照站、關懷據點", "Neighbourhood care stations"],
+    how: ["不用先評估，直接打電話問就可以。", "No assessment needed. Just phone and ask."], say: ["您好，長輩住在{d}，想問你們的據點，長輩可以去參加嗎？", "Hello, I am calling for an older person in {d} District. Can they join your station?"],
+    ask: [["星期幾、幾點有開？", "有沒有一起吃午餐？要不要錢？", "天氣很熱的時候，會不會停或改時間？"], ["Which days and hours are you open?", "Is there lunch together? Is there a charge?", "On very hot days, do you close or change hours?"]] },
+  { id: "home", i: "🏠", k: ["home"], pre: 1, card: "home", t: ["請人到家裡幫忙", "Someone to help at home"], s: ["洗澡、吃飯、打掃、陪看病", "Bathing, meals, cleaning, going to the doctor"],
+    how: ["先打 1966，會有人到家裡評估，2 級以上才有補助。下面的單位也可以先打去問名額。\n家裡有外籍看護：平常沒有補助，直接找單位可能要付全額，先打 1966 問。", "Call 1966 first; someone will visit to assess. Support starts at care level 2. You can also phone the places below about staff.\nWith a foreign live-in caregiver there is normally no support and you may pay in full. Ask 1966 first."],
+    say: ["您好，我家長輩住在{d}，需要人到家裡幫忙，想問你們有沒有人力？", "Hello, An older family member in {d} District needs help at home. Do you have staff available?"], ask: [["最快什麼時候可以開始？", "我自己要付多少？", "照服員請假的時候，有人代班嗎？"], ["How soon could you start?", "What do I pay myself?", "Is there cover when the care worker is away?"]] },
+  { id: "day", i: "☀️", k: ["day", "multi"], pre: 1, card: "day", t: ["白天有人照顧，晚上回家", "Day care, home at night"], s: ["日間照顧中心", "Day care centres"],
+    say: ["您好，我家長輩住在{d}，想問日間照顧，可以先去看看嗎？", "Hello, I am asking about day care for an older family member in {d} District. May we visit first?"], ask: [ASKZ, ASKT] },
+  { id: "ride", i: "🚐", k: ["trans"], pre: 1, card: "trans", t: ["看病、復健有車接送", "A ride to the doctor or rehab"], s: ["長照交通接送", "Long-term care transport"],
+    how: ["第一次用：先打 1966 評估，等級 2 級以上才有補助。\n已經評估過：用車前 7 天，直接打給下面的車行。", "First time: call 1966. Support starts at care level 2.\nAlready assessed: phone a company below 7 days before the trip."], say: ["您好，長輩住在{d}，已經有長照資格，想預約看病的車。", "Hello, I am calling for an older person in {d} District who already qualifies for long-term care. I would like to book a ride to the doctor."],
+    ask: [["那一天、那個時間有車嗎？", "輪椅可以上車嗎？", "我自己要付多少？"], ["Is a car free on that day and time?", "Can a wheelchair get on?", "What do I pay myself?"]] },
+  { id: "meal", i: "🍱", k: ["meal"], pre: 1, card: "", t: ["送便當到家裡", "Meals brought to the door"], s: ["老人營養餐飲服務", "Meal delivery for older people"],
+    how: ["先打 1966 評估，2 級以上才能申請。有同住的家人可以準備、能自己出門買、請了外籍看護、需要特殊餐食，或領老人特別照顧津貼，可能不能申請。\n一般戶餐費自己付；低收、中低收入戶餐費補助 100 元。", "Call 1966 for an assessment first; level 2 or above. You may not qualify if family living with you can prepare meals, you can go out to buy food, you employ a foreign caregiver, need special meals, or receive the special care allowance.\nMost households pay for the meal; low and lower-middle income get NT$100 towards it."], say: ["您好，長輩住在{d}，想問老人送餐服務，要怎麼申請？", "Hello, How do I apply for meal delivery for an older person in {d} District?"],
+    ask: [["星期幾有送？中午還是晚上？", "可以做軟一點、少鹽嗎？", "颱風天、大熱天還會送嗎？"], ["Which days? Lunch or dinner?", "Can meals be softer or low in salt?", "Do you still deliver in a typhoon or on very hot days?"]] },
+  { id: "rest", i: "😮‍💨", k: ["carer", "rinst"], pre: 1, card: "respite", t: ["照顧的人累了，想休息", "The carer needs a break"], s: ["家屬支持、機構短期照顧", "Carer support, short stays"],
+    how: ["想找人說話、想上課：直接打給「家屬支持據點」。\n想請人代班照顧：先打 1966 評估。", "To talk to someone or join a class: phone the carer support centre directly.\nFor someone to take over care: call 1966 first."], say: ["您好，長輩住在{d}，我在照顧，很累，想問有什麼可以幫我？", "Hello, I care for an older family member in {d} District and I am exhausted. What help is there?"],
+    ask: [["有沒有人可以跟我聊一聊？", "我出門的時候，誰可以幫忙顧？", "要不要錢？"], ["Is there someone I can talk to?", "Who can take over while I am out?", "Is there a charge?"]] },
+  { id: "dem", i: "🧠", k: ["dem", "dems"], pre: 0, card: "dem", t: ["記性變差，擔心失智", "Memory is getting worse"], s: ["失智據點、共照中心", "Dementia stations and centres"],
+    how: ["還沒看過醫生：先打給「共照中心」。\n已經確診：可以問家附近的「失智據點」。", "Not diagnosed yet: phone a dementia care centre.\nAlready diagnosed: ask a dementia station near home."], say: ["您好，我家長輩住在{d}，最近常忘記事情，想問要怎麼檢查？", "Hello, An older family member in {d} District keeps forgetting things. How do we get checked?"],
+    ask: [["要掛哪一科？要帶什麼？", "確診以後，你們可以幫什麼忙？", "家屬有沒有課可以上？"], ["Which clinic? What should we bring?", "How can you help after a diagnosis?", "Are there classes for families?"]] },
+  { id: "hosp", i: "🏥", k: ["disch"], pre: 0, card: "leave", t: ["要出院了，回家怎麼辦", "Leaving hospital soon"], s: ["醫院裡的長照評估人員", "Care assessors inside hospitals"], all: 1,
+    how: ["出院前就打。找長輩住的那一家醫院，在醫院裡就可以先評估。", "Phone before leaving hospital. Choose the hospital the person is in; assessment can start there."], say: ["您好，我的家人住在你們醫院，快出院了，想申請長照，請問要找誰？", "Hello, my family member is in your hospital and will go home soon. Who do I ask about long-term care?"],
+    ask: [["出院以前可以先評估嗎？", "回家第一天，誰會來幫忙？", "病床、輪椅可以先借嗎？"], ["Can the assessment happen before discharge?", "Who helps on the first day at home?", "Can we borrow a bed or wheelchair?"]] },
+  { id: "aid", i: "🦽", k: ["aid"], pre: 1, card: "assist", t: ["輪椅、病床、扶手", "Wheelchair, bed, grab rails"], s: ["有特約的輔具店", "Contracted equipment shops"],
+    how: ["先不要買！先打 1966 評估，拿到同意再買或租，才有補助。", "Do not buy yet. Call 1966 for an assessment first; support only covers items approved beforehand."], say: ["您好，長輩住在{d}，有長照輔具的核定，想問有沒有這一樣？", "Hello, I am calling for an older person in {d} District with an approved equipment assessment. Do you have this item?"],
+    ask: [["可以租嗎？還是要用買的？", "我自己要付多少？", "可以送到家、教我們用嗎？"], ["Can I rent it, or must I buy?", "What do I pay myself?", "Can you deliver and show us how to use it?"]] },
+  { id: "doc", i: "🩺", k: ["doc"], pre: 1, card: "", t: ["不方便出門，想要醫師關心", "A doctor for someone who cannot go out"], s: ["居家失能家庭醫師", "Home-based family doctor scheme"],
+    how: ["這是給已經在用長照的人。先問個管員，或打 1966。", "For people already using long-term care. Ask your case manager or call 1966."], say: ["您好，長輩住在{d}，想問居家失能個案的家庭醫師服務。", "Hello, I am asking about the family doctor scheme for an older person in {d} District who needs care at home."],
+    ask: [["醫師多久來一次？", "要不要錢？", "不舒服的時候可以打給誰？"], ["How often does the doctor visit?", "Is there a charge?", "Who do we phone when unwell?"]] },
+  { id: "live", i: "🛏️", k: ["inst"], pre: 0, card: "inst", t: ["搬進去住，24 小時有人顧", "Moving in, with care day and night"], s: ["住宿型長照機構", "Residential care"], all: 1,
+    how: ["直接打電話問有沒有床，先去看過再決定。這裡只列長照機構，護理之家和養護中心請打 1966 問。", "Phone about beds and visit before deciding. Only long-term care institutions are listed; call 1966 about nursing homes."], say: ["您好，想幫家裡長輩問住宿，現在有床位嗎？可以去看看嗎？", "Hello, I am asking about a place for an older family member. Is a bed free? May we visit?"],
+    ask: [["一個月總共要多少錢？", "停電的時候，冷氣和設備怎麼辦？", "家人什麼時候可以去看？"], ["What is the total monthly cost?", "What happens to cooling and equipment in a power cut?", "When can family visit?"]] },
+  { id: "cool", i: "🧊", k: ["cool"], pre: 0, card: "heat", t: ["天氣熱，去哪裡吹冷氣", "Somewhere cool on a hot day"], s: ["公家的室內涼爽地點", "Public, indoor, air-conditioned"],
+    how: ["上午 10 點到下午 2 點少出門。要去之前，先確認有沒有開。", "Avoid going out from 10 am to 2 pm. Check it is open before you go."], say: null, ask: null },
+  { id: "start", i: "📞", k: ["a"], pre: 1, card: "apply", t: ["不知道要找誰，從頭開始", "Not sure. Start from the beginning"], s: ["照管中心、個案管理單位", "Care centres and case management"],
+    how: ["打 1966 就好，會有人到家裡看狀況。下面是評估以後，幫你安排服務的單位。", "Just call 1966. Someone will visit. The units below arrange services after the assessment."], say: ["您好，我家長輩住在{d}，需要幫忙，想申請長照。", "Hello, An older family member in {d} District needs help. I would like to apply for long-term care."],
+    ask: [["什麼時候可以來家裡評估？", "要先準備什麼資料？", "等的這段時間，有什麼可以先用？"], ["When can someone visit us?", "What papers should we prepare?", "What can we use while we wait?"]] }
+];
+/* 顯示順序：前六項先出現 */
+const NORD = ["hosp", "home", "day", "ride", "eat", "cool", "meal", "rest", "dem", "aid", "doc", "live", "start"]; NEEDS.sort((a, b) => NORD.indexOf(a.id) - NORD.indexOf(b.id));
+const KNAME = { a: ["個案管理單位（A 單位）", "Case management (A-unit)"], c: ["巷弄長照站", "Neighbourhood station"], k: ["關懷據點", "Community station"], day: ["日間照顧", "Day care"], multi: ["日照，也可過夜", "Day care with overnight"], home: ["居家服務", "Home care"], rinst: ["機構短期照顧（要先評估）", "Short stay (assessment first)"], carer: ["家屬支持據點（可直接打）", "Carer support (phone directly)"], dem: ["失智共照中心", "Dementia care centre"], dems: ["失智據點", "Dementia station"], doc: ["家庭醫師", "Family doctor"], inst: ["住宿型機構", "Residential care"], trans: ["交通接送", "Transport"], disch: ["醫院", "Hospital"], meal: ["送餐", "Meals"], aid: ["輔具店", "Equipment shop"], cool: ["涼爽地點", "Cool place"] };
+let FD = { n: null, d: null, q: "", more: 1 };
+const PAGE = 5, OUT = "x";
+const needOf = id => NEEDS.find(n => n.id === id);
+const resDs = () => DATA.res.ds;
+const dName = d => d === OUT ? $t("outside Tainan", "臺南以外") : S.lang === "zh" ? resDs()[d] : DATA.districts.en[resDs()[d]];
+const fdDist = () => FD.d !== null ? FD.d : (PUB.dist === undefined ? null : PUB.dist);
+/* 名冊一列 → 物件；g：0 在這一區、1 有服務到這一區 */
+function resRow(k, r) { return { k: k, n: r[0], full: r[1], a: r[2], t: r[3] ? r[3].split("、") : [], b: r[4], d: r[5], x: r[6], id: k + "|" + r[0] + "|" + r[3] }; }
+function coolRows(d) { const n = resDs()[d]; return DATA.stations.cool.filter(s => s.addr.replace(/^臺南市/, "").indexOf(n) === 0).map(s => ({ k: "cool", n: s.name, full: "", a: s.addr, t: [], b: d, d: 0, x: s.hours, id: "cool|" + s.name + "|", g: 0 })); }
+const dis = o => /身障|身心障礙/.test(o.n + o.full) ? 1 : 0; /* 名稱寫身障的日照排後面，並提醒先問收案對象 */
+/* 開放時間的星期翻成英文；其他字照原文 */
+const DAYEN = { 一: "Mon", 二: "Tue", 三: "Wed", 四: "Thu", 五: "Fri", 六: "Sat", 日: "Sun" };
+function hoursT(h) {
+  if (S.lang === "zh") return esc(h);
+  const r = esc(h).replace(/24小時營業/g, "Open 24 hours").replace(/國定假日及公告停班不開放|例假日及休假日不開放/g, "(closed on holidays)").replace(/固定休館|休館時間|休館|公休/g, m => m === "休館時間" ? " closed" : " closed").replace(/開館時間|服務時間/g, "Open").replace(/平日(?=星期|週)/g, "").replace(/上班日|平日/g, "Weekdays ").replace(/每日/g, "Daily ").replace(/周末|週末/g, "Weekend ").replace(/中午不休息/g, "open at midday").replace(/免費入場/g, "free entry").replace(/需門票入場|需購票/g, "ticket needed").replace(/部分場館[需須]費用/g, "some halls charge").replace(/使用冷氣需另計費/g, "(extra charge for air conditioning)").replace(/開放/g, "open")
+    .replace(/每?(?:星期|週|周)([一二三四五六日])/g, (m, a) => " " + DAYEN[a]).replace(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun)([、~\-到至]+)([一二三四五六日])(?![\u4e00-\u9fff])/g, (m, a, b, c) => a + (b === "、" ? ", " : "–") + DAYEN[c]).replace(/、([一二三四五六日])(?![\u4e00-\u9fff])/g, (m, a) => ", " + DAYEN[a]).replace(/[至到]/g, "–").replace(/及/g, ", ").replace(/、/g, ", ").replace(/([a-z])(\d)/g, "$1 $2").replace(/ *– */g, "–").replace(/([a-z])open/g, "$1 open").replace(/\( +/g, "(").replace(/ *~ */g, "–").replace(/：/g, ":").replace(/；/g, "; ").replace(/ {2,}/g, " ").trim();
+  /* 還有中文就不要半翻半留，整句給原文並提醒 */
+  return /[\u4e00-\u9fff]/.test(r) ? "Hours vary; check before you go. Original: " + '<span lang="zh-Hant">' + esc(h) + "</span>" : r;
+}
+function findRows(nd, d) {
+  if (nd.id === "cool") return coolRows(d);
+  const out = [];
+  nd.k.forEach((k, ki) => (DATA.res.d[k] || []).forEach(r => { const o = resRow(k, r), here = o.b === d, serve = nd.all || o.d === "*" || (Array.isArray(o.d) && o.d.includes(d)); if (!here && !serve) return; if (here && Array.isArray(o.d) && !o.d.includes(d)) return; o.g = here ? 0 : 1; o.ki = ki; out.push(o); }));
+  return out.sort((a, b) => nd.id === "rest" || nd.id === "dem" ? a.ki - b.ki || a.g - b.g : nd.id === "day" && dis(a) - dis(b) || a.g - b.g || a.ki - b.ki);
+}
+const telDial = t => t.split("#")[0].replace(/\D/g, "") + (t.includes("#") ? "," + t.split("#")[1] : "");
+const telShow = t => t.replace("#", $t(" ext. ", " 轉 "));
+const mineHas = id => (PUB.mine || []).some(m => m.id === id);
+function resNote(o) {
+  if (!o.x) return "";
+  if (o.k === "cool") return hoursT(o.x);
+  if (o.k === "c") return $t("Serves: ", "服務里：") + esc(o.x);
+  if (o.k === "day" || o.k === "multi") { const p = o.x.split("|"); return (p[0] ? $t("Size: " + p[0] + " people", "規模 " + p[0] + " 人") : "") + (p[1] ? $t(", dementia only", "，只收失智") : "") + (dis(o) ? $t(". The name says disability service: ask if older people are accepted", "。名稱寫身障，先問收不收長輩") : ""); }
+  if (o.k === "trans") return esc(o.x.split("|").filter(Boolean).map(z => /^\d/.test(z) ? $t("Phone hours ", "電話時間 ") + z.replace(/~/g, "–") : z).join($t(". ", "。")));
+  return esc(o.x);
+}
+function resCard(o) {
+  const on = mineHas(o.id), here = o.g === 0 && fdDist() !== null && fdDist() !== OUT;
+  return '<li class="rcard"><span class="type">' + T(KNAME[o.k]) + (here && !["cool", "disch", "inst"].includes(o.k) ? $t(" · in ", "・就在") + dName(fdDist()) : "") + "</span><h3" + zhl() + ">" + esc(o.n) + "</h3>" +
+    (o.a ? "<p" + zhl() + ">" + esc(o.a) + "</p>" : "") + (resNote(o) ? "<p>" + resNote(o) + "</p>" : "") +
+    o.t.map(t => '<a class="btn telbtn" href="tel:' + telDial(t) + '" aria-label="' + $t("Call ", "打電話給 ") + esc(o.n) + " " + telShow(t) + '">☎️ ' + telShow(t) + "</a>").join("") +
+    '<div class="ract">' + (o.a ? '<a class="btn quiet" target="_blank" rel="noopener" href="' + gmap({ name: o.full || o.n, addr: "臺南市" + o.a.replace(/^臺南市/, "") }) + '">' + $t("Directions", "怎麼去") + "</a>" : "") +
+    '<button class="btn quiet" data-mine="' + esc(o.id) + '" aria-pressed="' + String(on) + '">' + mineLbl(on) + "</button></div></li>";
+}
+const mineLbl = on => on ? $t("★ Kept", "★ 已記下") : $t("☆ Keep it", "☆ 記下來");
+const TEL1966 = c => '<a class="btn telbtn ' + (c || "") + '" href="tel:1966">☎️ ' + $t("Call 1966, the care line", "打 1966 長照專線") + "</a>";
+/* 照管中心分站：1966 打不通或聽不懂時，直接打離家近的分站 */
+function branchOf(d) { const n = resDs()[d], bs = DATA.stations.branches.filter(b => b.area.split("、").includes(n)); return bs.find(b => b.name.includes(n.slice(0, -1))) || bs[0]; }
+function branchHtml(d) {
+  if (d === null || d === OUT) return ""; const b = branchOf(d); if (!b) return ""; const t = b.tel.split("、")[0];
+  return "<p>" + $t("Cannot get through? Phone the city care centre branch for your district:", "1966 打不通？打你這一區的照管中心分站：") + '</p><a class="btn quiet telbtn" href="tel:' + telDial(t) + '">☎️ ' + (S.lang === "zh" ? esc(b.name.replace("照管中心 ", "").replace("（偏區）", "")) + " " : "") + t + "</a>";
+}
+function distSel() {
+  const d = fdDist(), en = DATA.districts.en;
+  return '<label class="dsel"><span>' + $t("Where does the person live?", "長輩住在哪一區？") + '</span><select id="fdist"><option value="">' + $t("Choose a district", "請選一區") + "</option>" +
+    resDs().map((n, i) => ({ n: n, i: i })).sort((a, b) => S.lang === "zh" ? a.n.localeCompare(b.n, "zh-Hant-u-co-stroke") : en[a.n].localeCompare(en[b.n])).map(o => '<option value="' + o.i + '"' + (d === o.i ? " selected" : "") + ">" + (S.lang === "zh" ? o.n : en[o.n] + " " + o.n) + "</option>").join("") + '<option value="' + OUT + '"' + (d === OUT ? " selected" : "") + ">" + $t("Outside Tainan", "不在臺南") + "</option></select></label>";
+}
+function findRender(keep) {
+  const st = document.getElementById("findstage"); if (!st) return;
+  if (!DATA) { st.innerHTML = loadMsg(); return; }
+  if (FD.n === "mine") st.innerHTML = mineHtml(); else if (FD.n) st.innerHTML = needHtml(needOf(FD.n)); else st.innerHTML = findHome();
+  if (!keep) { document.getElementById("find").scrollTop = 0; const h = st.querySelector("h1"); if (h) h.focus({ preventScroll: true }); }
+}
+const H1 = t => '<h1 class="ovh1 fh1" tabindex="-1">' + t + "</h1>";
+function findHome() {
+  const d = fdDist(), show = FD.all ? NEEDS : NEEDS.slice(0, 6), mn = (PUB.mine || []).length;
+  return H1($t("Find help nearby", "找附近的幫忙")) + distSel() + '<p class="jerr" id="ferr" role="alert" hidden></p>' +
+    (mn ? '<button class="btn quiet mineb" data-need="mine">★ ' + $t("My list (" + mn + ")", "我的名單（" + mn + " 個）") + "</button>" : "") +
+    (d === OUT ? '<div class="ovcard">' + outHtml() + "</div>" : '<h2>' + $t("What help is needed?", "需要什麼幫忙？") + '</h2><div class="lopts">' + show.map(n => '<button class="lopt" data-need="' + n.id + '"><span class="ic" aria-hidden="true">' + n.i + "</span><span>" + T(n.t) + "<small>" + T(n.s) + "</small></span></button>").join("") + "</div>" +
+      (FD.all ? "" : '<button class="btn quiet wide" data-need="all">' + $t("Show " + (NEEDS.length - 6) + " more", "還有 " + (NEEDS.length - 6) + " 項，再看看") + "</button>")) +
+    '<div class="ovcard helpbox"><p><b>' + $t("Not sure? One call is enough.", "不知道選哪個？打一通就好。") + "</b></p>" + TEL1966() + branchHtml(d) + "<p>" + $t("Fainting, high fever, hard to breathe: call 119 now.", "昏倒、高燒、喘不過氣：馬上打 119。") + "</p></div>" + resFoot();
+}
+const outHtml = () => "<p>" + $t("The lists here cover Tainan only. 1966 works anywhere in Taiwan and connects you to the local care centre.", "這裡的名單只有臺南。1966 全臺灣都能打，會轉到當地的照管中心。") + "</p>" + TEL1966() + '<a class="btn quiet telbtn" target="_blank" rel="noopener" href="https://ltcpap.mohw.gov.tw/public/index.html">' + $t("Search other counties (Ministry website)", "查其他縣市（衛福部網站）") + "</a>";
+const resFoot = () => '<p class="ovnote">' + $t("Names and phones come from Tainan City Government registers. We are not a government site and take no fees or referrals. Vacancies change; ask by phone.", "單位和電話來自臺南市政府公開名冊。我們不是政府網站，不收介紹費。名額常常變，請打電話問。") + "<br>" + REPORT() + "</p>";
+function heatTip(nd) {
+  if (nd.id === "cool" || !["eat", "day", "dem", "ride", "meal", "home"].includes(nd.id)) return "";
+  const t = nd.id === "ride" ? ["天氣熱：請車子到門口接，在屋裡等，不要在路邊曬。", "Hot day: ask for pick-up at the door and wait indoors."] : nd.id === "meal" ? ["天氣熱：便當到了就吃，吃不完放冰箱。送餐的人來，也請他看一下長輩好不好。", "Hot day: eat the meal on arrival or put it in the fridge. Ask the person delivering to check on the older person."] : nd.id === "home" ? ["天氣熱：請照服員幫忙看冷氣有沒有開、有沒有喝水。", "Hot day: ask the care worker to check the air-conditioning is on and that there is water to drink."] : ["天氣熱：出門避開上午 10 點到下午 2 點。太熱去不了，也打個電話說一聲，問下次哪一天。", "Hot day: avoid 10 am to 2 pm. If it is too hot to go, phone them and ask which day is next."];
+  return '<div class="hottip"><span aria-hidden="true">🌡️</span><p>' + T(t) + "</p></div>";
+}
+function needHtml(nd) {
+  const d = fdDist(), t = T(nd.t), back = '<button class="btn quiet wide" data-need="back">' + $t("Back to all kinds of help", "回上一頁，看別的幫忙") + "</button>";
+  let h = H1('<span aria-hidden="true">' + nd.i + " </span>" + t);
+  if (d === null) return h + distSel() + "<p>" + $t("Choose a district and the list appears.", "選好哪一區，名單就會出來。") + "</p>" + back;
+  if (d === OUT) return h + distSel() + '<div class="ovcard">' + outHtml() + "</div>" + back;
+  const all = findRows(nd, d), q = FD.q.trim().replace(/台/g, "臺"), hit = q ? all.filter(o => [o.n, o.full, o.a, o.x].join(" ").replace(/台/g, "臺").includes(q)) : all, show = hit.slice(0, PAGE * FD.more), rest = hit.length - show.length, dn = dName(d);
+  h += '<div class="step1"><p class="stepn">' + $t("Step 1", "第 1 步") + "</p><p>" + (nd.how ? T(nd.how).replace(/\n/g, "<br>") : $t("Call 1966 first; someone will visit to assess. Support starts at care level 2. You can also phone the places below to ask about vacancies.", "先打 1966，會有人到家裡評估，2 級以上才有補助。下面的單位也可以先打去問名額。")) + "</p>" + (nd.pre ? TEL1966() + (["ride", "start", "meal"].includes(nd.id) ? branchHtml(d) : "") : "") + "</div>";
+  if (nd.id === "ride") h += '<details class="more sayd"><summary>' + $t("Never assessed, and the visit is next week?", "還沒評估，下禮拜就要看病？") + '</summary><div class="saybox"><p>' + $t("The assessment may not finish in time. Phone 1966 now and say:", "評估不一定來得及。現在先打 1966，照這樣說：") + '</p><p class="q">「' + $t("The older person lives in " + dn + " District. There is a hospital visit next week, nobody can drive, and there has been no assessment. What can I use now?", "長輩住在" + dn + "，下禮拜要去醫院，沒有人載，還沒評估過，現在有什麼可以先用？") + "」</p><ul><li>" + $t("Phone the hospital too: can the date move, or is there a volunteer to help?", "也打給醫院：可以改日期嗎？有沒有志工可以幫忙？") + "</li><li>" + $t("With a disability certificate or a doctor's wheelchair note, you can use the rehab bus. The first time needs an application and approval, so phone today to see if there is time.", "有身心障礙證明，或醫師開的輪椅證明，可以用復康巴士。但第一次要先申請、審核，今天就打電話問來不來得及。") + '</li></ul><button class="btn quiet wide" data-needcard="rehab">' + $t("How to book the rehab bus", "復康巴士怎麼訂") + "</button></div></details>";
+  if (nd.say) h += '<details class="more sayd"><summary>' + (nd.id === "start" || nd.id === "meal" ? $t("What to say to 1966", "打 1966 要怎麼說？") : $t("What to say to the places below", "打給下面的單位，要怎麼說？")) + '</summary><div class="saybox"><p class="q">「' + T(nd.say).replace("{d}", dn) + '」</p><p><b>' + $t("Then ask:", "再問這三件事：") + "</b></p><ul>" + (S.lang === "zh" ? nd.ask[0] : nd.ask[1]).map(x => "<li>" + x + "</li>").join("") + "</ul><p>" + $t("Write down the name of the person who answered, and the date.", "記下接電話的人貴姓、今天幾號，下次比較好問。") + "</p></div></details>";
+  h += '<div class="step1"><p class="stepn">' + $t("Step 2", "第 2 步") + "</p>" + distSel() + "</div>";
+  h += '<h2 id="fcount" tabindex="-1">' + (nd.all ? $t(all.length + " in Tainan", "全臺南 " + all.length + " 家") : $t(dn + ": " + all.length + (all.length === 1 ? " place" : " places"), dn + "有 " + all.length + (nd.id === "cool" ? " 個可以去" : " 個可以問"))) + "</h2>";
+  if (all.length > 8) h += '<label class="dsel"><span>' + $t("Look for a name, village or road (optional)", "找名字、里名或路名（可以不填）") + '</span><input id="fq" type="search" value="' + esc(FD.q) + '" autocomplete="off" enterkeyhint="search"></label>';
+  h += '<div id="flist">' + listHtml(show, rest, hit.length, nd) + "</div>" + heatTip(nd);
+  h += '<div class="jnav">' + (nd.card ? '<button class="btn quiet" data-needcard="' + nd.card + '">' + (nd.id === "cool" ? $t("Looking after yourself in the heat", "天氣熱，怎麼照顧自己") : $t("Who can use it, and the cost", "誰可以用、要多少錢")) + "</button>" : "") + '<a class="btn quiet" target="_blank" rel="noopener" href="https://line.me/R/share?text=' + encodeURIComponent($t(dn + ": " + t + " (" + all.length + " places)", dn + "「" + t + "」有 " + all.length + " 個可以問") + "\n" + shareUrl() + "#f=" + nd.id + "." + d) + '">' + $t("Send this list on LINE", "把這一頁用 LINE 傳給家人") + "</a></div>" + back + srcLine(nd) + resFoot();
+  return h;
+}
+function listHtml(show, rest, n, nd) {
+  if (!n) return '<div class="ovcard"><p>' + (FD.q ? $t("Nothing matches. Try a shorter word, or clear the box.", "找不到。換短一點的字，或把上面的格子清空。") : nd.id === "cool" ? $t("No checked public cool place in this district. A library, district office or convenience store may help. Phone first.", "這一區沒有核對過的公家涼爽地點。可以先打電話問區公所、圖書館。") : $t("The register lists none in this district. Call 1966 and ask about nearby districts.", "名冊上這一區沒有。打 1966，問隔壁區有沒有。")) + "</p>" + (FD.q ? "" : TEL1966()) + "</div>";
+  return '<ul class="rlist">' + show.map(resCard).join("") + "</ul>" + (rest ? '<button class="btn quiet wide" data-need="more">' + $t("Show " + Math.min(PAGE, rest) + " more (" + rest + " left)", "再看 " + Math.min(PAGE, rest) + " 個（還有 " + rest + " 個）") + "</button>" : "");
+}
+function srcLine(nd) {
+  const s = nd.id === "cool" ? [["涼適點點位（環境部）", "2026", DATA.stations.coolSource]] : nd.k.map(k => DATA.res.src[k]).concat(nd.id === "meal" ? [["長照業務常見 Q&A（送餐規定）", "2025-10", "https://ltc.tainan.gov.tw/upload/Case120251007104743.doc"]] : []);
+  return '<div class="lsrc"><p style="margin:0"><b>' + $t("Sources", "資料來源") + "</b> " + stt("ok") + "</p>" + s.map(x => '<button class="srcb" data-src="' + esc(x[2]) + '">' + (nd.id === "cool" ? "" : $t("Tainan City Government: ", "臺南市政府：")) + esc(x[0]) + "（" + x[1] + "）</button>").join("<br>") + "</div>";
+}
+/* ===== 我的名單：只存在這台裝置；可打電話、列印、傳 LINE ===== */
+function mineHtml() {
+  const m = PUB.mine || [], back = '<button class="btn quiet wide" data-need="back">' + $t("Back", "回上一頁") + "</button>";
+  if (!m.length) return H1($t("My list", "我的名單")) + "<p>" + $t("Nothing here yet. Press “Keep it” next to a place.", "還沒有東西。看到想問的單位，按「☆ 記下來」。") + "</p>" + back;
+  const txt = $t("Places to phone:", "要打電話問的單位：") + "\n" + m.map((o, i) => (i + 1) + ". " + o.n + (o.t.length ? "\n   " + telShow(o.t[0]) : "") + (o.a ? "\n   " + o.a : "")).join("\n") + "\n" + $t("Long-term care line: 1966", "長照專線：1966");
+  return H1($t("My list", "我的名單")) + '<p class="noprint">' + $t("Kept only on this device.", "只存在這台裝置上。") + '</p><div class="jnav noprint" style="margin-top:0"><a class="btn go" target="_blank" rel="noopener" href="https://line.me/R/share?text=' + encodeURIComponent(txt) + '">' + $t("Send to family on LINE", "用 LINE 傳給家人") + '</a><button class="btn quiet" data-ov="print">🖨️ ' + $t("Print, large type", "印出來，貼在電話旁邊") + '</button></div><ul class="rlist">' + m.map(o => resCard(Object.assign({ g: 1, full: "", x: "" }, o))).join("") + '</ul><div class="printonly"><p>' + $t("Long-term care line 1966 · Emergency 119", "長照專線 1966　・　緊急 119") + "</p><p>" + $t("Who answered / date / what they said:", "接電話的人／日期／他說什麼：") + "</p><hr><hr><hr></div>" + '<div class="noprint">' + back + "</div>";
+}
+function mineToggle(id, btn) {
+  PUB.mine = PUB.mine || []; const i = PUB.mine.findIndex(m => m.id === id);
+  if (i >= 0) PUB.mine.splice(i, 1);
+  else { const k = id.split("|")[0], r = k === "cool" ? DATA.stations.cool.filter(s => "cool|" + s.name + "|" === id).map(s => ({ k: k, n: s.name, a: s.addr, t: [] }))[0] : (DATA.res.d[k] || []).map(x => resRow(k, x)).find(o => o.id === id); if (r) PUB.mine.push({ id: id, k: k, n: r.n, a: r.a, t: r.t }); }
+  pubStore(); const on = i < 0; btn.setAttribute("aria-pressed", String(on)); btn.textContent = mineLbl(on);
+}
+/* 分享連結 #f=需要.區 */
+function findHash() {
+  const m = /[#&?]f=([a-z]+)(?:\.(\d+))?/.exec(location.hash || ""); if (!m || !needOf(m[1])) return false;
+  FD = { n: m[1], d: m[2] !== undefined && +m[2] < resDs().length ? +m[2] : null, q: "", more: 1 }; showOv("find"); findRender(); return true;
+}
+document.addEventListener("change", e => {
+  if (e.target.id !== "fdist") return; const v = e.target.value;
+  FD.d = v === "" ? null : v === OUT ? OUT : +v; FD.q = ""; FD.more = 1; if (v === "") delete PUB.dist; else PUB.dist = FD.d; pubStore(); findRender(true);
+  const s = document.getElementById("fdist"); if (s) s.focus({ preventScroll: true });
+});
+document.addEventListener("input", e => {
+  if (e.target.id !== "fq") return; FD.q = e.target.value; FD.more = 1;
+  const nd = needOf(FD.n), all = findRows(nd, fdDist()), q = FD.q.trim().replace(/台/g, "臺"), hit = q ? all.filter(o => [o.n, o.full, o.a, o.x].join(" ").replace(/台/g, "臺").includes(q)) : all;
+  document.getElementById("flist").innerHTML = listHtml(hit.slice(0, PAGE), Math.max(0, hit.length - PAGE), hit.length, nd);
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-need],[data-mine],[data-needcard]"); if (!t || !DATA) return; const x = t.dataset;
+  if (x.mine) return mineToggle(x.mine, t);
+  spkStop();
+  if (x.needcard) { const p = cardPath(x.needcard); LT = p; showOv("ltc"); ltcRender(); return; }
+  if (x.need === "all") { FD.all = 1; findRender(true); const b = document.querySelectorAll("#findstage .lopt")[6]; if (b) b.focus(); return; }
+  if (x.need === "more") { const n = PAGE * FD.more; FD.more++; const nd = needOf(FD.n); findRender(true); const c = document.querySelectorAll("#flist .rcard h3")[n]; if (c) { c.tabIndex = -1; c.focus(); } return; }
+  if (x.need === "back") { FD.n = null; findRender(); return; }
+  if (!document.body.classList.contains("ov-find")) showOv("find");
+  FD.n = x.need; FD.q = ""; FD.more = 1; findRender(); track("find_need", { need: x.need });
+});
+/* 說明卡在哪一層：找出路徑，回上一頁才會順 */
+function cardPath(id) { const go = (o, p) => { for (const n of o) { if (n.o) { const r = go(n.o, p.concat(n.id)); if (r) return r; } else if (n.id === id) return p.concat(id); } return null; }; return go(DATA.ltc.cats, []) || []; }
+const CARDNEED = { leave: "hosp", apply: "start", level: "start", abc: "start", home: "home", assist: "aid", day: "day", multi: "day", trans: "ride", dem: "dem", group: "dem", respite: "rest", inst: "live", centre: "start", heat: "cool" };
+
 
 /* ===== 手機「返回」與離開再回來：每換一個畫面記一筆瀏覽紀錄，回來時停在原本的位置 ===== */
 const NAVON = () => !!CFG.nav; /* 正式網站與 claude.ai 版都開；寫不進瀏覽紀錄時自動略過 */
 const ovCur = () => OVS.find(m => document.body.classList.contains("ov-" + m)) || "course";
 const ovBox = m => m === "course" ? document.scrollingElement : document.getElementById(m);
-function navView() { const m = ovCur(); return { ov: m, lt: m === "ltc" ? LT.slice() : [], k: m === "pubj" ? PJ.k : "", sh: m === "pubj" && !!(PJ.shared || PJ.legacy), st: MP.st, mv: MP.view, y: Math.round((ovBox(m) || {}).scrollTop || 0) }; }
-const navKey = v => v && v.ov ? [v.ov, v.lt.join("/"), v.k, v.sh].join("|") : "";
+function navView() { const m = ovCur(); return { ov: m, lt: m === "ltc" ? LT.slice() : [], fd: m === "find" ? { n: FD.n, more: FD.more, q: FD.q, all: FD.all } : null, k: m === "pubj" ? PJ.k : "", sh: m === "pubj" && !!(PJ.shared || PJ.legacy), st: MP.st, mv: MP.view, y: Math.round((ovBox(m) || {}).scrollTop || 0) }; }
+const navKey = v => v && v.ov ? [v.ov, v.lt.join("/"), v.k, v.sh, v.fd && v.fd.n || ""].join("|") : "";
 const dlgOn = () => { const d = document.getElementById("srcdlg"); return !!(d && d.open); };
 const navPut = (fn, v) => { try { history[fn](v, "", location.href); } catch (e) {} };
 /* 點下去之前先記捲動位置；處理完如果換了畫面，就加一筆 */
@@ -3792,6 +4055,8 @@ document.addEventListener("click", () => {
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden && NAVON() && DATA && !dlgOn()) navPut("replaceState", navView()); });
 window.addEventListener("popstate", () => { if (!NAVON() || !DATA) return; const d = document.getElementById("srcdlg"); if (dlgOn()) d.close(); const v = history.state; if (navKey(v) !== navKey(navView())) navShow(v); });
+document.addEventListener("click", () => setTimeout(titleSet));
+document.addEventListener("error", e => { const i = e.target; if (i.tagName === "IMG" && i.closest("#srcdlg")) { const p = document.createElement("p"); p.innerHTML = "<b>" + $t("This page image did not load. Check the connection, then open it again.", "這一頁圖片沒有載入。請看一下網路，再打開一次。") + "</b>"; i.replaceWith(p); } }, true);
 function navShow(v) {
   if (!v || !v.ov) { if (!sharedOpen()) setOv("landing"); return; }
   spkStop();
@@ -3804,6 +4069,7 @@ function navShow(v) {
       showOv("pubj"); pjRender();
     }
   }
+  else if (v.ov === "find") { FD = Object.assign({ n: null, d: null, q: "", more: 1 }, v.fd); showOv("find"); findRender(); }
   else if (v.ov === "ltc") { LT = v.lt.slice(); showOv("ltc"); ltcRender(); }
   else if (v.ov === "tnmap") { MP.st = v.st; MP.view = v.mv; setOv("tnmap"); }
   else setOv(v.ov);
@@ -3811,6 +4077,9 @@ function navShow(v) {
   const b = ovBox(v.ov); if (b) { b.scrollTop = v.y; requestAnimationFrame(() => { b.scrollTop = v.y; }); }
 }
 function sharedOpen() {
+  if (findHash()) return true;
+  const lc = /^#ltc(?:=([a-z]+))?$/.exec(location.hash || ""); if (lc) { const p = lc[1] && DATA.ltc.cards[lc[1]] ? cardPath(lc[1]) : []; LT = p || []; showOv("ltc"); ltcRender(); return true; }
+  if (location.hash === "#map") { setOv("tnmap"); return true; }
   const m = /[#?]j=([A-Za-z0-9+/=]+)/.exec(location.hash || location.search || ""); if (!m) return false;
   try { PJ = Object.assign({ a: {}, k: "end", shared: true }, pjDecode(m[1])); } catch (e) { return false; }
   showOv("pubj"); pjRender(); return true;
@@ -3823,7 +4092,7 @@ const DOCS = {
   "0000398331": { by: { home: DOCP("t4", 7, 18), day: DOCP("t4", 19, 22), respite: DOCP("t4", 30, 31), multi: DOCP("t4", 30, 31) }, n: 1 },
   "Registered_Doc_01": { p: DOCP("bus", 1, 6) },
   /* 衛福部文件：依該部網站「政府資料開放授權條款」使用，須註明出處 */
-  "dl-102933": { by: { apply: DOCP("intro", 1, 10), level: ["intro-1", "intro-5"], abc: ["intro-6", "intro-8"] }, mohw: 1 },
+  "dl-102933": { by: { apply: DOCP("intro", 1, 10), leave: ["intro-3", "intro-4"], level: ["intro-1", "intro-5"], abc: ["intro-6", "intro-8"] }, mohw: 1 },
   "dl-78300": { p: ["home-2", "home-6", "home-9"], part: 1, mohw: 1 },
   "dl-78230": { p: DOCP("abc", 3, 5), part: 1, mohw: 1 },
   "dl-101314": { p: DOCP("qa", 1, 6), mohw: 1 },
@@ -3833,7 +4102,7 @@ const DOCS = {
 };
 function srcOpen(a) {
   const url = a.dataset.src, name = a.textContent, d = document.getElementById("srcdlg"), key = Object.keys(DOCS).find(k => url.includes(k)), doc = CFG.docs && key ? DOCS[key] : null;
-  const pg = doc ? doc.p || doc.by[LT[LT.length - 1]] : null, pdf = /LawGetFile|\/dl-|\.pdf/.test(url), law = /law\.moj/.test(url);
+  const pg = doc ? doc.p || doc.by[LT[LT.length - 1]] : null, pdf = /LawGetFile|\/dl-|\.pdf|\.doc$/.test(url), law = /law\.moj/.test(url);
   const out = (cls, t) => '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + t + "</a>";
   d.lang = S.lang === "zh" ? "zh-Hant" : "en"; d.classList.toggle("doc", !!pg);
   if (pg) d.innerHTML = '<div class="dtop"><button class="btn" data-dlgclose autofocus>' + $t("✕ Close, back to the card", "✕ 關閉，回到說明卡") + '</button></div><h2 id="srcttl">' + esc(name) + "</h2>" +
@@ -3844,10 +4113,10 @@ function srcOpen(a) {
     '<button class="btn quiet" data-zoom aria-pressed="false">' + $t("🔍 Larger", "🔍 放大") + '</button><div class="dpages' + (doc.wide ? " wide" : "") + '" tabindex="0" role="group" aria-labelledby="srcttl">' +
     pg.map((f, i) => '<img src="docs/' + f + '.webp" loading="' + (i ? "lazy" : "eager") + '" alt="' + esc(name) + $t(", page image ", "，圖片第 ") + (i + 1) + $t("", " 頁") + '">').join("") + "</div>" +
     "<p>" + $t("Images of the official document. The card has the plain summary.", "以上是官方文件的圖片，白話重點在說明卡上。") + (doc.mohw ? "<br>" + $t("Source: Ministry of Health and Welfare, Taiwan, under the Open Government Data License.", "出處：衛生福利部，依政府資料開放授權條款使用。") : "") + "</p>" + out("", $t("Official PDF file (may not open on some phones)", "政府網站的 PDF 原檔（有些手機打不開）"));
-  else d.innerHTML = '<h2 id="srcttl">' + (pdf ? $t("This is a PDF file", "這是一個 PDF 檔") : $t("This opens another website", "會打開別的網站")) + "</h2><p><b>" + esc(name) + "</b></p><p>" +
+  else d.innerHTML = '<h2 id="srcttl">' + (pdf ? $t("This is a file (PDF or Word)", "這是一個檔案（PDF 或 Word）") : $t("This opens another website", "會打開別的網站")) + "</h2><p><b>" + esc(name) + "</b></p><p>" +
     (pdf ? $t("Some phones show a blank page. If that happens, press Back on the phone to return to this card.", "有些手機打開會是一片空白。遇到時，按手機的「返回」，就會回到這張卡。") : $t("When you finish, press Back on the phone or close that page to return to this card.", "看完按手機的「返回」，或關掉那一頁，就會回到這張卡。")) +
     (law && !pdf ? $t(" The attachments on that page are PDF files and may not open on some phones.", "那一頁裡的「附表」是 PDF 檔，有些手機打不開。") : "") + "</p>" +
-    '<button class="btn" data-dlgclose autofocus>' + $t("Stay here", "留在這裡") + "</button>" + out("btn quiet", pdf ? $t("Open the PDF", "打開 PDF") : $t("Open the website", "打開網站"));
+    '<button class="btn" data-dlgclose autofocus>' + $t("Stay here", "留在這裡") + "</button>" + out("btn quiet", pdf ? $t("Open the file", "打開檔案") : $t("Open the website", "打開網站"));
   if (d.showModal) d.showModal(); else d.setAttribute("open", ""); d.scrollTop = 0;
 }
 document.addEventListener("click", e => {
@@ -3864,7 +4133,7 @@ document.body.classList.add("ov", "ov-landing");
 (async function () {
   document.querySelectorAll(".ovl").forEach(addSpeak);
   ovLang();
-  try { await loadContent(); } catch (e) { DATA = null; document.getElementById("lastwrap").innerHTML = '<p class="heatbn"><b>' + $t("Content could not load. Check the connection and reload.", "內容載入不完整，請確認網路後重新整理。") + "</b></p>"; return; }
+  try { await loadContent(); } catch (e) { DATA = null; LOADERR = true; const cur = ovCur(); document.getElementById("lastwrap").innerHTML = '<div class="heatbn">' + loadMsg() + "</div>"; findRender(true); ltcRender(true); pjRender(true); mapRender(); if (cur === "landing") document.getElementById("lastwrap").scrollIntoView({ block: "center" }); return; }
   const back = NAVON() && history.state && history.state.ov ? history.state : null;
   if (!back) sharedOpen();
   ovLang(); if (back) navShow(back); if (NAVON()) navPut("replaceState", Object.assign(navView(), back ? { y: back.y } : {})); cwaFetch();

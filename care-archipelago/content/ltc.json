@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "cats": [
   {
    "id": "first",
@@ -9,8 +9,8 @@
     "Applying for the first time"
    ],
    "s": [
-    "從打電話開始",
-    "Start with a phone call"
+    "從打電話開始、快出院了",
+    "Start with a call, or leaving hospital"
    ],
    "q": [
     "第一次申請",
@@ -19,6 +19,9 @@
    "o": [
     {
      "id": "apply"
+    },
+    {
+     "id": "leave"
     },
     {
      "id": "level"
@@ -204,16 +207,16 @@
     "Call 1966 to ask about or apply for long-term care."
    ],
    "who": [
-    "65 歲以上、生活需要人幫忙。\n原住民 55 歲以上。\n有身心障礙證明而且失能，不限年齡。\n失智而且失能，2026 年起不限年齡。",
-    "People 65 or over who need help with daily life.\nIndigenous people from 55.\nPeople with a disability certificate who need care, any age.\nPeople with dementia who need care, any age since 2026."
+    "65 歲以上、生活需要人幫忙。\n原住民 55 歲以上。\n有身心障礙證明而且失能，不限年齡。\n失智而且失能，2026 年起不限年齡。\n剛出院、正在做急性後期照護（PAC）的人，2026 年起也可以。",
+    "People 65 or over who need help with daily life.\nIndigenous people from 55.\nPeople with a disability certificate who need care, any age.\nPeople with dementia who need care, any age since 2026.\nPeople in post-acute care (PAC) after hospital, since 2026."
    ],
    "how": [
-    "1. 打 1966。\n2. 照管專員到家裡看狀況。\n3. 個管員和您一起訂計畫。\n4. 服務人員開始來幫忙。\n住院中，也可以找醫院的出院準備小組。",
-    "1. Call 1966.\n2. A care manager visits your home.\n3. A case manager plans with you.\n4. Services begin.\nIn hospital? Ask the discharge planning team."
+    "1. 打 1966。\n2. 照管專員到家裡看狀況。\n3. 個管員和您一起訂計畫。\n4. 服務人員開始來幫忙。\n住院中，也可以找醫院的出院準備小組。\n不方便打電話：請里長、區公所、衛生所或附近的關懷據點幫忙轉介，也可以上網申請。",
+    "1. Call 1966.\n2. A care manager visits your home.\n3. A case manager plans with you.\n4. Services begin.\nIn hospital? Ask the discharge planning team.\nCannot phone? Ask the village chief, district office, health centre or a community station to refer you, or apply online."
    ],
    "note": [
-    "打電話前先準備：長輩的姓名、身分證字號、年齡、地址，和照顧者的電話。\n服務時間：週一到週五，上午 8:30 到 12:00，下午 1:30 到 5:30。",
-    "Have ready: the older person's name, ID number, age, address and the carer's phone.\nHours: Monday to Friday, 8:30–12:00 and 13:30–17:30."
+    "打電話前先準備：長輩的姓名、身分證字號、年齡、地址，和照顧者的電話。\n服務時間：週一到週五，上午 8:30 到 12:00，下午 1:30 到 5:30。\n真的等不及：可以先自己付錢用服務，核定後才改用補助。核定前付的錢不一定會退，先打 1966 問。\n評估那天，請平常照顧的人在場，照平常的樣子說，不用逞強。\n打 1966 可以這樣說：「我要幫家人申請長照。他（她）住臺南市＿＿區，＿＿歲，現在走路、洗澡需要人幫忙。請問什麼時候可以來評估？」",
+    "Have ready: the older person's name, ID number, age, address and the carer's phone.\nHours: Monday to Friday, 8:30–12:00 and 13:30–17:30.\nCannot wait? You can pay for services first and switch to support after approval. Money paid before approval may not be refunded; ask 1966 first.\nOn the day, have the usual carer present and describe a normal day honestly.\nWhat to say to 1966: “I want to apply for long-term care for a family member in ___ District, Tainan, aged ___, who needs help walking and bathing. When could someone assess?”"
    ],
    "tel": [
     [
@@ -225,8 +228,8 @@
     ]
    ],
    "chk": [
-    "評估要不要錢、幾天內會來，官方頁面沒有寫清楚，請打 1966 問。",
-    "Official pages do not state the assessment fee or waiting days. Ask 1966."
+    "幾天內會來，官方沒有寫。打 1966 時，直接問：大概什麼時候會來？",
+    "Official pages do not say how many days it takes. Ask 1966 when to expect a visit."
    ],
    "src": [
     [
@@ -243,7 +246,16 @@
      "長期照顧服務申請及給付辦法（114.06.19 修正）",
      2025,
      "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+    ],
+    [
+     "臺南市長照業務常見 Q&A（114 年 10 月，Word 檔）",
+     2025,
+     "https://ltc.tainan.gov.tw/upload/Case120251007104743.doc"
     ]
+   ],
+   "cost": [
+    "照管專員來家裡評估，不用錢。",
+    "The home assessment is free."
    ]
   },
   "level": {
@@ -269,8 +281,8 @@
     "Call 1966 for an assessment. If your condition changes, ask your case manager for a new one."
    ],
    "note": [
-    "官方舉的例子：\n3 級：69 歲，走路不方便，每星期要人幫忙洗澡、打掃，看病有人陪。\n8 級：80 歲，中風躺在床上，用鼻胃管，生活全靠別人。\n評估沒有到 2 級，也可以去社區據點活動。",
-    "Official examples:\nLevel 3: age 69, trouble moving, weekly help with bathing and cleaning, company to the doctor.\nLevel 8: age 80, in bed after a stroke, tube-fed, fully dependent.\nBelow level 2, you can still join a community station."
+    "官方舉的例子：\n3 級：69 歲，走路不方便，每星期要人幫忙洗澡、打掃，看病有人陪。\n8 級：80 歲，中風躺在床上，用鼻胃管，生活全靠別人。\n評估沒有到 2 級，也可以去社區據點活動。\n以上只是例子，以評估結果為準。",
+    "Official examples:\nLevel 3: age 69, trouble moving, weekly help with bathing and cleaning, company to the doctor.\nLevel 8: age 80, in bed after a stroke, tube-fed, fully dependent.\nBelow level 2, you can still join a community station.\nThese are examples only; the assessment decides."
    ],
    "tel": [
     [
@@ -391,12 +403,12 @@
     "Call 1966. If assessed at level 2 or above, a case manager arranges it."
    ],
    "cost": [
-    "一般戶自付 16%。\n低收、中低收入戶不用付。\n超過每月額度的部分，要全部自己付。",
-    "Most households pay 16%.\nLow and lower-middle income households pay nothing.\nAnything over the monthly limit is paid in full by you."
+    "一般戶自付 16%。\n低收、中低收入戶不用付。\n超過每月額度的部分，要全部自己付。\n領老人生活津貼或身障生活補助的人，自付 0% 或 5%，請問個管員。",
+    "Most households pay 16%.\nLow and lower-middle income households pay nothing.\nAnything over the monthly limit is paid in full by you.\nOn the old-age or disability living allowance: 0% or 5%. Ask your case manager."
    ],
    "note": [
-    "請了外籍看護，就不能用這一項。",
-    "Not available if you employ a foreign live-in caregiver."
+    "請了外籍看護，平常不能用這一項。\n看護還沒來、回國、離開或換雇主的空窗期，有證明就可以用，請打 1966 問。",
+    "Normally not available if you employ a foreign live-in caregiver.\nDuring a gap (not yet arrived, on leave, left, or changing employer) you can use it with proof. Ask 1966."
    ],
    "tel": [
     [
@@ -422,6 +434,11 @@
      "長期照顧服務申請及給付辦法（114.06.19 修正）",
      2025,
      "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+    ],
+    [
+     "衛福部長照專區：聘僱外看家庭可使用長照服務",
+     2025,
+     "https://1966.gov.tw/LTC/cp-6460-69943-207.html"
     ]
    ]
   },
@@ -448,8 +465,8 @@
     "Call 1966. If assessed at level 2 or above, a case manager arranges it."
    ],
    "cost": [
-    "一般戶自付 16%。\n低收、中低收入戶不用付。\n超過每月額度的部分，要全部自己付。",
-    "Most households pay 16%.\nLow and lower-middle income households pay nothing.\nAnything over the monthly limit is paid in full by you."
+    "一般戶自付 16%。\n低收、中低收入戶不用付。\n超過每月額度的部分，要全部自己付。\n領老人生活津貼或身障生活補助的人，自付 0% 或 5%，請問個管員。",
+    "Most households pay 16%.\nLow and lower-middle income households pay nothing.\nAnything over the monthly limit is paid in full by you.\nOn the old-age or disability living allowance: 0% or 5%. Ask your case manager."
    ],
    "note": [
     "同一個目標最多 12 次，6 個月內做完。",
@@ -488,20 +505,20 @@
     "Wheelchairs, rails, beds"
    ],
    "say": [
-    "先評估，再買或租。順序不能反。",
-    "Get assessed first, then buy or rent."
+    "先不要買。先問過、核定了，再買或租。",
+    "Do not buy yet. Ask and get approval first."
    ],
    "who": [
     "評估 2 級以上。",
     "Level 2 or above."
    ],
    "how": [
-    "打 1966 評估，拿到報告後，再去特約單位買或租。",
-    "Call 1966, get the report, then buy or rent from a contracted shop."
+    "打 1966 評估，核定後，再去特約單位買或租。\n拐杖、助行器、便盆椅這類簡單的，先問個管員：要不要輔具報告？",
+    "Call 1966, wait for approval, then buy or rent from a contracted shop.\nFor simple items such as a cane, walker or commode chair, ask whether a report is needed."
    ],
    "cost": [
-    "每 3 年最多 4 萬元。\n要租智慧輔具，可以改選最多 6 萬元那一組。兩組只能選一組，3 年內不能換。\n一般戶自付 30%；低收、中低收入戶不用付。",
-    "Up to NT$40,000 every 3 years.\nTo rent smart devices, choose the NT$60,000 group instead. Pick one; no change for 3 years.\nMost households pay 30%; low and lower-middle income pay nothing."
+    "每 3 年最多 4 萬元。\n要租智慧輔具，可以改選最多 6 萬元那一組。兩組只能選一組，選了 3 年內不能換。\n6 萬元那一組不補助一般輪椅、病床，改裝家裡最多用 2 萬元。\n2026 年 6 月 30 日以前用過 4 萬元那一組，要滿 3 年才能換。\n一般戶自付 30%；低收、中低收入戶不用付。\n領老人生活津貼或身障生活補助的人，自付 0% 或 10%，請問個管員。",
+    "Up to NT$40,000 every 3 years.\nTo rent smart devices, choose the NT$60,000 group instead. Pick one; no change for 3 years.\nThe NT$60,000 group does not cover ordinary wheelchairs or beds, and home changes are capped at NT$20,000.\nIf you used the first group by 30 June 2026, you must wait 3 years to switch.\nMost households pay 30%; low and lower-middle income pay nothing.\nOn the old-age or disability living allowance: 0% or 10%. Ask your case manager."
    ],
    "tel": [
     [
@@ -558,8 +575,8 @@
     "Call 1966. If assessed at level 2 or above, a case manager arranges it."
    ],
    "cost": [
-    "一般戶自付 16%。\n低收、中低收入戶不用付。\n超過每月額度的部分，要全部自己付。",
-    "Most households pay 16%.\nLow and lower-middle income households pay nothing.\nAnything over the monthly limit is paid in full by you."
+    "一般戶自付 16%。\n低收、中低收入戶不用付。\n超過每月額度的部分，要全部自己付。\n領老人生活津貼或身障生活補助的人，自付 0% 或 5%，請問個管員。",
+    "Most households pay 16%.\nLow and lower-middle income households pay nothing.\nAnything over the monthly limit is paid in full by you.\nOn the old-age or disability living allowance: 0% or 5%. Ask your case manager."
    ],
    "note": [
     "中心可能另外收費，例如餐費，請先問清楚。\n臺南市 2026 年有 137 家日照中心。",
@@ -612,16 +629,16 @@
     "Rides between home and hospital."
    ],
    "who": [
-    "住在臺南市、評估 2 級以上，而且 65 歲以上、有身心障礙證明或失智。",
-    "Living in Tainan, level 2 or above, and 65 or over, or with a disability certificate or dementia."
+    "住在臺南市、評估 2 級以上，而且 65 歲以上（原住民 55 歲）、有身心障礙證明或失智。",
+    "Living in Tainan, level 2 or above, and 65 or over (55 for Indigenous people), or with a disability certificate or dementia."
    ],
    "how": [
-    "用車前 7 天，打電話給特約單位預約。不知道打給誰，先打 1966。",
-    "Book by phone 7 days ahead with a contracted provider. Not sure who? Call 1966."
+    "用車前 7 天，打電話給特約單位預約。也可以用 LINE 訂：@906zutyh。不知道打給誰，先打 1966。",
+    "Book by phone 7 days ahead with a contracted provider, or on LINE: @906zutyh. Not sure who? Call 1966."
    ],
    "cost": [
-    "每月最多補助 1,840 元，一般戶自付 27%。\n楠西、南化、左鎮、龍崎：每月 2,400 元，自付 21%。\n低收、中低收入戶不用付。",
-    "Up to NT$1,840 a month; most households pay 27%.\nNanxi, Nanhua, Zuozhen, Longqi: NT$2,400, pay 21%.\nLow and lower-middle income pay nothing."
+    "每月最多補助 1,840 元，一般戶自付 27%。\n楠西、南化、左鎮、龍崎：每月 2,400 元，自付 21%。\n低收、中低收入戶不用付。\n領老人生活津貼或身障生活補助的人，自付比較少，請問個管員。",
+    "Up to NT$1,840 a month; most households pay 27%.\nNanxi, Nanhua, Zuozhen, Longqi: NT$2,400, pay 21%.\nLow and lower-middle income pay nothing.\nOn the old-age or disability living allowance you pay less. Ask your case manager."
    ],
    "note": [
     "只能去看病、復健、洗腎，不能去買菜或訪友。",
@@ -736,12 +753,12 @@
     "Call 1966. If assessed at level 2 or above, a case manager arranges it."
    ],
    "cost": [
-    "2 到 6 級：每年最多 32,340 元。\n7 到 8 級：每年最多 48,510 元。\n一般戶自付 16%；低收、中低收入戶不用付。",
-    "Levels 2–6: up to NT$32,340 a year.\nLevels 7–8: up to NT$48,510 a year.\nMost households pay 16%; low and lower-middle income pay nothing."
+    "2 到 6 級：每年最多 32,340 元。\n7 到 8 級：每年最多 48,510 元。\n一般戶自付 16%；低收、中低收入戶不用付。\n領老人生活津貼或身障生活補助的人，自付 0% 或 5%，請問個管員。",
+    "Levels 2–6: up to NT$32,340 a year.\nLevels 7–8: up to NT$48,510 a year.\nMost households pay 16%; low and lower-middle income pay nothing.\nOn the old-age or disability living allowance: 0% or 5%. Ask your case manager."
    ],
    "note": [
-    "照顧很累、想找人說話，可以打家庭照顧者關懷專線。",
-    "Feeling worn out? Call the family carer support line."
+    "家裡有外籍看護，也可以申請喘息。\n照顧很累、想找人說話，可以打家庭照顧者關懷專線。",
+    "You can apply for respite even with a foreign live-in caregiver.\nFeeling worn out? Call the family carer support line."
    ],
    "tel": [
     [
@@ -779,6 +796,11 @@
      "衛福部長照專區：家照據點分布",
      2026,
      "https://1966.gov.tw/LTC/cp-6455-86147-207.html"
+    ],
+    [
+     "衛福部長照專區：聘僱外看家庭可使用長照服務",
+     2025,
+     "https://1966.gov.tw/LTC/cp-6460-69943-207.html"
     ]
    ]
   },
@@ -934,8 +956,8 @@
     "Nursing and care homes with staff day and night."
    ],
    "who": [
-    "想申請補助：長照 4 級以上，或有中度以上身心障礙證明，而且住在合法機構。",
-    "For the subsidy: level 4 or above, or a moderate or worse disability certificate, living in a licensed home."
+    "想申請補助：長照 4 級以上，或有中度以上身心障礙證明，而且住在合法機構。\n2023 年 1 月 1 日以前就住進去、一直住到現在的人，不到 4 級也可以問每月 5,000 元的補助。",
+    "For the subsidy: level 4 or above, or a moderate or worse disability certificate, living in a licensed home.\nPeople living there since before 1 January 2023 can ask about NT$5,000 a month even below level 4."
    ],
    "how": [
     "入住：直接問機構。\n補助：向機構所在地的縣市政府申請。",
@@ -946,8 +968,8 @@
     "Subsidy of NT$15,000 a month, up to NT$180,000 a year. No income limit."
    ],
    "note": [
-    "2026 年的補助送件，12 月 16 日已經截止。明年的時間請打 1966 確認。",
-    "Filing for 2026 closed on 16 December. Call 1966 about next year."
+    "補助的天數，從提出申請那天開始算。住進去就趕快申請，晚送會少領。\n當月住滿一半的日子，才算一個月。\n審查沒過：收到通知隔天起 30 天內，可以向原來的縣市政府申復。\n2026 年的送件 12 月 16 日已經截止。2026 年 12 月還有補助、2027 年續住同一家的人，可能不用重送；換機構就要重新申請。\n第一次申請的人，1 月就送。請打 1966 確認。",
+    "Subsidy days count from the day you apply, so apply as soon as you move in.\nA month counts only if you stay at least half of it.\nTurned down? You have 30 days from the day after the notice to ask the same city or county to review.\nFiling for 2026 closed on 16 December. If still approved in December 2026 and staying in the same home in 2027, you may not need to reapply; changing homes means a new application.\nNew applicants: apply in January. Call 1966 to confirm."
    ],
    "tel": [
     [
@@ -978,7 +1000,7 @@
   "caps": {
    "i": "💰",
    "t": [
-    "每月補助多少錢",
+    "每月可以用多少額度",
     "Monthly limits and your share"
    ],
    "s": [
@@ -998,12 +1020,12 @@
     "After the assessment, ask your case manager: how much can I use a month, and what do I pay?"
    ],
    "cost": [
-    "每月照顧額度（含自己付的部分）：\n2 級：10,020 元\n3 級：15,460 元\n4 級：18,580 元\n5 級：24,100 元\n6 級：28,070 元\n7 級：32,090 元\n8 級：36,180 元",
-    "Monthly care limit, including your share:\nLevel 2: NT$10,020\nLevel 3: NT$15,460\nLevel 4: NT$18,580\nLevel 5: NT$24,100\nLevel 6: NT$28,070\nLevel 7: NT$32,090\nLevel 8: NT$36,180"
+    "每月照顧額度（含自己付的部分），括號是一般戶用滿時大約自付：\n2 級：10,020 元（約 1,603 元）\n3 級：15,460 元（約 2,473 元）\n4 級：18,580 元（約 2,972 元）\n5 級：24,100 元（約 3,856 元）\n6 級：28,070 元（約 4,491 元）\n7 級：32,090 元（約 5,134 元）\n8 級：36,180 元（約 5,788 元）",
+    "Monthly care limit, including your share. In brackets: roughly what most households pay if it is all used:\nLevel 2: NT$10,020 (about NT$1,603)\nLevel 3: NT$15,460 (about NT$2,473)\nLevel 4: NT$18,580 (about NT$2,972)\nLevel 5: NT$24,100 (about NT$3,856)\nLevel 6: NT$28,070 (about NT$4,491)\nLevel 7: NT$32,090 (about NT$5,134)\nLevel 8: NT$36,180 (about NT$5,788)"
    ],
    "note": [
-    "一般戶自付 16%。低收、中低收入戶不用付。\n有領老人生活津貼的部分家庭，自付 5%。\n沒用完的額度，可以留 6 個月。",
-    "Most households pay 16%. Low and lower-middle income pay nothing.\nSome households on the old-age allowance pay 5%.\nUnused amounts carry over for up to 6 months."
+    "一般戶自付 16%。低收、中低收入戶不用付。\n領老人生活津貼或身障生活補助的人，自付 0% 或 5%，看是哪一種，請問個管員。\n額度是用來付服務費，不會發現金。\n沒用完的額度，可以留 6 個月。",
+    "Most households pay 16%. Low and lower-middle income pay nothing.\nOn the old-age or disability living allowance: 0% or 5%, depending on type. Ask your case manager.\nThe limit pays for services; it is not cash.\nUnused amounts carry over for up to 6 months."
    ],
    "tel": [
     [
@@ -1062,8 +1084,8 @@
     "1. Recruit locally first: via the care centre, or for the age-80 route post on TaiwanJobs for at least 7 days.\n2. First-time employers take a briefing.\n3. Apply to the Workforce Development Agency."
    ],
    "note": [
-    "請了外籍看護，還是可以用長照：照顧額度剩 30%，可以用日照和專業服務，不能用居家服務。",
-    "You can still use long-term care: 30% of the care limit, for day care and professional services but not home care."
+    "請了外籍看護，還是可以用長照：照顧額度剩 30%，可以用日照和專業服務；交通、輔具、喘息也能問。平常不能用居家服務。\n看護空窗期（還沒來、回國、離開、換雇主），有證明就可能可以用全部長照服務，先打 1966 問清楚再用。",
+    "You can still use long-term care: 30% of the care limit, for day care and professional services; ask about rides, equipment and respite too. Normally no home care.\nDuring a gap between caregivers, all services may open up with proof. Ask 1966 before using them."
    ],
    "tel": [
     [
@@ -1105,6 +1127,11 @@
      "長期照顧服務申請及給付辦法（114.06.19 修正）",
      2025,
      "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+    ],
+    [
+     "衛福部長照專區：聘僱外看家庭可使用長照服務",
+     2025,
+     "https://1966.gov.tw/LTC/cp-6460-69943-207.html"
     ]
    ]
   },
@@ -1181,12 +1208,12 @@
     "NT$180,000 a year for each eligible person needing care."
    ],
    "who": [
-    "評為 2 到 8 級，而且當年有用長照服務的人。",
-    "People at levels 2–8 who used care services that year."
+    "評為 2 到 8 級，而且當年有用長照服務的人。\n或是當年住機構、團體家屋滿 90 天的人。\n符合請外籍看護資格的人（只憑滿 80 歲的不算），請看國稅局說明。",
+    "People at levels 2–8 who used care services that year.\nOr people who lived in a care home or group home for 90 days that year.\nPeople who qualify for a foreign caregiver (age 80 alone does not count): see the tax office page."
    ],
    "how": [
-    "報稅時，附一張繳費收據。",
-    "Attach one payment receipt when you file."
+    "用長照服務的人：附一張繳費收據。\n住機構、團體家屋的人：附住滿 90 天的收據。\n不用自付的人：附照管中心的公文或證明。",
+    "Care service users: one payment receipt.\nCare home or group home residents: receipts showing 90 days.\nPeople who pay nothing: a letter or proof from the care centre."
    ],
    "note": [
     "所得較高的家庭不能扣。\n只憑滿 80 歲請外籍看護，不會自動有這項扣除。",
@@ -1251,6 +1278,10 @@
      "怎麼聯絡",
      "How to reach them"
     ]
+   ],
+   "note": [
+    "按下面的「我這一區可以打給誰？」，選好區，就會出現分站電話。",
+    "Press “Who can I phone in my district?” below and choose a district to see the branch number."
    ]
   },
   "heat": {
@@ -1264,20 +1295,20 @@
     "Signals, water, rest"
    ],
    "say": [
-    "保持涼爽、多喝水、注意身體。",
-    "Stay cool, drink water, watch for signs."
+    "體溫一直升高、喘不過氣、意識不清：馬上打 119。",
+    "Rising temperature, trouble breathing or confusion: call 119 now."
    ],
    "who": [
     "65 歲以上的人，特別要小心。",
     "Especially people 65 and over."
    ],
    "how": [
-    "上午 10 點到下午 2 點少出門。\n不要等口渴才喝水，每天至少 2,000cc。醫師說要限水的人，先問醫師。\n冷氣開 26 到 28 度。",
-    "Avoid going out from 10 am to 2 pm.\nDrink before you feel thirsty, at least 2,000 cc a day. If your doctor limits fluids, ask first.\nSet the air conditioner to 26–28°C."
+    "覺得很熱、頭暈、沒力：\n1. 馬上到陰涼、有冷氣的地方。\n2. 鬆開衣服，用涼水擦身體，搧風。\n3. 人清醒才慢慢喝水。叫不醒、講話怪怪的，不要餵水，馬上打 119。\n\n平常這樣做：\n上午 10 點到下午 2 點少出門。\n不要等口渴才喝水，每天至少 2,000cc。醫師說要限水的人，先問醫師。\n冷氣開 26 到 28 度。",
+    "Very hot, dizzy or weak:\n1. Move to a cool or air-conditioned place now.\n2. Loosen clothes, wipe with cool water and fan.\n3. Sip water only if fully awake. Confused or cannot be woken: give no water, call 119 now.\n\nEvery day:\nAvoid going out from 10 am to 2 pm.\nDrink before you feel thirsty, at least 2,000 cc a day. If your doctor limits fluids, ask first.\nSet the air conditioner to 26–28°C."
    ],
    "note": [
-    "氣象署高溫燈號看的是氣溫：\n黃色：36 度以上。\n橙色：36 度以上連續三天，或 38 度以上。\n紅色：38 度以上連續三天。\n體溫一直升高、喘不過氣、意識不清：馬上打 119。",
-    "Signals use air temperature:\nYellow: 36°C or more.\nOrange: 36°C or more for three days, or 38°C or more.\nRed: 38°C or more for three days.\nRising body temperature, trouble breathing or confusion: call 119 at once."
+    "氣象署高溫燈號看的是氣溫：\n黃色：36 度以上。\n橙色：36 度以上連續三天，或 38 度以上。\n紅色：38 度以上連續三天。",
+    "Signals use air temperature:\nYellow: 36°C or more.\nOrange: 36°C or more for three days, or 38°C or more.\nRed: 38°C or more for three days."
    ],
    "tel": [
     [
@@ -1289,6 +1320,11 @@
     ]
    ],
    "src": [
+    [
+     "國民健康署 熱傷害急救 5 步驟（原文寫給兒童，做法摘要）",
+     2024,
+     "https://www.mohw.gov.tw/cp-16-79099-1.html"
+    ],
     [
      "國民健康署 6大高危險族群慎防熱傷害",
      2026,
@@ -1335,12 +1371,12 @@
     "People with a mobility disability.\nWithout a certificate, a doctor's note from the last 6 months saying a wheelchair is needed."
    ],
    "how": [
-    "打電話訂車：週一到週五，上午 8:00 到 12:00、下午 1:30 到 5:30，額滿為止。\n也可以用 LINE：@tnrehabus。",
-    "By phone: Monday to Friday, 8:00–12:00 and 13:30–17:30, until full.\nOr on LINE: @tnrehabus."
+    "第一次用：先送申請書和證明，通過後才能訂車。\n打電話訂車：週一到週五，上午 8:00 到 12:00、下午 1:30 到 5:30，額滿為止。\n也可以用 LINE：@tnrehabus。",
+    "First time: send the form and proof; book after approval.\nBy phone: Monday to Friday, 8:00–12:00 and 13:30–17:30, until full.\nOr on LINE: @tnrehabus."
    ],
    "cost": [
-    "計程車錢的三分之一；和別人一起坐是六分之一。\n陪同的人，一位免費。\n臺南市列冊低收、中低收入戶，每週 6 趟免費。",
-    "One third of the taxi fare; one sixth when shared.\nOne companion rides free.\nRegistered low and lower-middle income: 6 free trips a week."
+    "計程車錢的三分之一；和別人一起坐是六分之一。\n已經辦理免牌照稅的人，付計程車的全額；一起坐是二分之一。\n陪同的人，一位免費。\n臺南市列冊低收、中低收入戶，每週 6 趟免費。",
+    "One third of the taxi fare; one sixth when shared.\nIf a vehicle licence tax exemption is in use: full taxi fare, or half when shared.\nOne companion rides free.\nRegistered low and lower-middle income: 6 free trips a week."
    ],
    "tel": [
     [
@@ -1386,6 +1422,77 @@
     [
      "怎麼訂車",
      "How to book"
+    ]
+   ]
+  },
+  "leave": {
+   "i": "🏥",
+   "t": [
+    "快出院了，先做這三件事",
+    "Leaving hospital soon: three things"
+   ],
+   "s": [
+    "在醫院裡就能先評估",
+    "Assessment can start in hospital"
+   ],
+   "say": [
+    "還沒出院就先找「出院準備服務」，不用等回家。",
+    "Ask for discharge planning before leaving. No need to wait until home."
+   ],
+   "lab": [
+    [
+     "適合誰",
+     "Who this is for"
+    ],
+    [
+     "照順序做",
+     "In this order"
+    ]
+   ],
+   "who": [
+    "家人還在住院，回家以後會需要人照顧。",
+    "Someone still in hospital who will need care at home."
+   ],
+   "how": [
+    "1. 今天就跟護理站說：「我們想找出院準備服務，要申請長照。」\n2. 問清楚：出院前能不能評估完？回家第一週誰會來？\n3. 醫院沒有這項服務，或已經出院了：打 1966，說「剛出院」。",
+    "1. Today, tell the nurses’ station: “We need discharge planning and want to apply for long-term care.”\n2. Ask: can the assessment finish before we leave? Who comes in the first week?\n3. No such service, or already home? Call 1966 and say “just discharged”."
+   ],
+   "cost": [
+    "照管專員到家裡評估不用錢。用服務時，一般戶自付 16%。",
+    "The home assessment is free. For services, most households pay 16%."
+   ],
+   "note": [
+    "有特約的醫院，可以在出院前做好評估和簡單的照顧計畫，必要時先安排回家後一週內最急的服務。\n回家的車、輪椅、病床，也一起問。\n先不要急著買輔具，核定後再買或租才有補助。",
+    "Contracted hospitals can finish the assessment and a simple care plan before discharge and, if needed, arrange the most urgent services for the first week.\nAsk about the ride home, wheelchair and bed too.\nDo not buy equipment yet; support needs approval first."
+   ],
+   "tel": [
+    [
+     [
+      "打 1966",
+      "Call 1966"
+     ],
+     "1966"
+    ]
+   ],
+   "chk": [
+    "每家醫院做得到的不一樣，請直接問護理站。",
+    "What each hospital can do varies. Ask the nurses’ station."
+   ],
+   "src": [
+    [
+     "衛福部 認識長照（廣告單張 PDF）",
+     2026,
+     "https://www.mohw.gov.tw/dl-102933-bb6a9ed0-3b37-4a82-9577-92ce6b6fecfd.html"
+    ],
+    [
+     "臺南市長照業務常見 Q&A（114 年 10 月，Word 檔）",
+     2025,
+     "https://ltc.tainan.gov.tw/upload/Case120251007104743.doc"
+    ],
+    [
+     "長期照顧服務申請及給付辦法 附表五 部分負擔比率",
+     2025,
+     "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398333&lan=C"
     ]
    ]
   }
