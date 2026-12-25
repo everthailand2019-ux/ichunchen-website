@@ -3821,7 +3821,15 @@ const DOCP = (f, a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(f 
 const DOCS = {
   "0000398330": { p: ["t2-1"], wide: 1 }, "0000398333": { p: ["t5-1"], wide: 1 }, "0000398334": { p: ["t3-1"], gap: 1 },
   "0000398331": { by: { home: DOCP("t4", 7, 18), day: DOCP("t4", 19, 22), respite: DOCP("t4", 30, 31), multi: DOCP("t4", 30, 31) }, n: 1 },
-  "Registered_Doc_01": { p: DOCP("bus", 1, 6) }
+  "Registered_Doc_01": { p: DOCP("bus", 1, 6) },
+  /* 衛福部文件：依該部網站「政府資料開放授權條款」使用，須註明出處 */
+  "dl-102933": { by: { apply: DOCP("intro", 1, 10), level: ["intro-1", "intro-5"], abc: ["intro-6", "intro-8"] }, mohw: 1 },
+  "dl-78300": { p: ["home-2", "home-6", "home-9"], part: 1, mohw: 1 },
+  "dl-78230": { p: DOCP("abc", 3, 5), part: 1, mohw: 1 },
+  "dl-101314": { p: DOCP("qa", 1, 6), mohw: 1 },
+  "dl-98562": { p: ["dem-3", "dem-4", "dem-12", "dem-13"], part: 1, mohw: 1 },
+  "dl-98526": { by: { group: ["ltc3-112"], inst: ["ltc3-87"] }, part: 1, old: "inst", mohw: 1 },
+  "dl-102464": { p: DOCP("inst", 5, 12), part: 1, mohw: 1 }
 };
 function srcOpen(a) {
   const url = a.dataset.src, name = a.textContent, d = document.getElementById("srcdlg"), key = Object.keys(DOCS).find(k => url.includes(k)), doc = CFG.docs && key ? DOCS[key] : null;
@@ -3830,10 +3838,12 @@ function srcOpen(a) {
   d.lang = S.lang === "zh" ? "zh-Hant" : "en"; d.classList.toggle("doc", !!pg);
   if (pg) d.innerHTML = '<div class="dtop"><button class="btn" data-dlgclose autofocus>' + $t("✕ Close, back to the card", "✕ 關閉，回到說明卡") + '</button></div><h2 id="srcttl">' + esc(name) + "</h2>" +
     (doc.n ? "<p>" + $t("Only the pages for this card. The two columns on the right are prices in NT$: general areas, then indigenous areas or outlying islands.", "這裡只放和這張卡有關的幾頁。右邊兩欄是價格（元）：左邊是一般地區，右邊是原民區或離島。") + "</p>" : "") +
+    (doc.part || (doc.mohw && doc.by && pg.length < 10) ? "<p>" + $t("Only the pages for this card.", "這裡只放和這張卡有關的幾頁。") + "</p>" : "") +
+    (doc.old && doc.old === LT[LT.length - 1] ? "<p><b>" + $t("The NT$60,000 and NT$120,000 on this page are earlier amounts. The 2026 amount is NT$15,000 a month, as on the card.", "這一頁寫的 6 萬、12 萬元是以前的金額。2026 年是每月 15,000 元，以說明卡為準。") + "</b></p>" : "") +
     (doc.wide ? "<p>" + $t("Swipe the table sideways to see the rest.", "表格比較寬，可以用手指左右滑。") + "</p>" : "") + (doc.gap ? "<p>" + $t("The “□” in the first cell is a character missing in the original file.", "第一格的「□」是原檔缺字。") + "</p>" : "") +
     '<button class="btn quiet" data-zoom aria-pressed="false">' + $t("🔍 Larger", "🔍 放大") + '</button><div class="dpages' + (doc.wide ? " wide" : "") + '" tabindex="0" role="group" aria-labelledby="srcttl">' +
     pg.map((f, i) => '<img src="docs/' + f + '.webp" loading="' + (i ? "lazy" : "eager") + '" alt="' + esc(name) + $t(", page image ", "，圖片第 ") + (i + 1) + $t("", " 頁") + '">').join("") + "</div>" +
-    "<p>" + $t("Images of the official document. The card has the plain summary.", "以上是官方文件的圖片，白話重點在說明卡上。") + "</p>" + out("", $t("Official PDF file (may not open on some phones)", "政府網站的 PDF 原檔（有些手機打不開）"));
+    "<p>" + $t("Images of the official document. The card has the plain summary.", "以上是官方文件的圖片，白話重點在說明卡上。") + (doc.mohw ? "<br>" + $t("Source: Ministry of Health and Welfare, Taiwan, under the Open Government Data License.", "出處：衛生福利部，依政府資料開放授權條款使用。") : "") + "</p>" + out("", $t("Official PDF file (may not open on some phones)", "政府網站的 PDF 原檔（有些手機打不開）"));
   else d.innerHTML = '<h2 id="srcttl">' + (pdf ? $t("This is a PDF file", "這是一個 PDF 檔") : $t("This opens another website", "會打開別的網站")) + "</h2><p><b>" + esc(name) + "</b></p><p>" +
     (pdf ? $t("Some phones show a blank page. If that happens, press Back on the phone to return to this card.", "有些手機打開會是一片空白。遇到時，按手機的「返回」，就會回到這張卡。") : $t("When you finish, press Back on the phone or close that page to return to this card.", "看完按手機的「返回」，或關掉那一頁，就會回到這張卡。")) +
     (law && !pdf ? $t(" The attachments on that page are PDF files and may not open on some phones.", "那一頁裡的「附表」是 PDF 檔，有些手機打不開。") : "") + "</p>" +
