@@ -145,7 +145,7 @@
       "lab.kick": "An independent research unit", "lab.zh": "A research platform for ageing resilience across Asia and Europe",
       "lab.p": "A research platform for climate resilience, ageing and continuity of care across Asia and Europe — spanning policy diagnostics, NGO partnership models, and intergenerational community design.",
       "lab.note": "Founded and directed by Dr. I-Chun Isabelle Chen as an independent research unit, working with partners across Asia and Europe.",
-      "lab.gameP": "<b>Climate Care Routes</b> is a 3-minute game about keeping care going through heat, waiting and paperwork. It opens in Chinese; tap EN for English.", "lab.gameLink": "Play Climate Care Routes →",
+      "lab.gameP": "<b>Climate Care Routes</b> is a 3-minute game about keeping care going through heat, waiting and paperwork.", "lab.gameLink": "Play Climate Care Routes →",
 
       "blog.kicker": "最新動態", "blog.title": "News & Blog",
       "blog.intro": "Research updates, publications, conference talks, and academic milestones from the Climate Care Lab.",
@@ -353,6 +353,9 @@
       var key = nodes[i].getAttribute("data-i18n");
       if (dict[key] != null) nodes[i].innerHTML = dict[key];
     }
+    /* 連到照護路徑時帶上目前語言 */
+    var links = document.querySelectorAll("a[data-lang-link]");
+    for (var j = 0; j < links.length; j++) links[j].href = links[j].getAttribute("href").split("?")[0] + "?lang=" + lang;
     if (dict["doc.title"]) document.title = dict["doc.title"];
     var btn = document.getElementById("langToggle");
     if (btn) { btn.textContent = lang === "zh" ? "EN" : "中文"; btn.setAttribute("aria-label", lang === "zh" ? "Switch to English" : "切換為中文"); }
