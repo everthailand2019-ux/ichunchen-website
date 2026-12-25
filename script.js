@@ -145,6 +145,7 @@
       "lab.kick": "An independent research unit", "lab.zh": "A research platform for ageing resilience across Asia and Europe",
       "lab.p": "A research platform for climate resilience, ageing and continuity of care across Asia and Europe — spanning policy diagnostics, NGO partnership models, and intergenerational community design.",
       "lab.note": "Founded and directed by Dr. I-Chun Isabelle Chen as an independent research unit, working with partners across Asia and Europe.",
+      "lab.gameP": "<b>Climate Care Routes</b> is a 3-minute game about keeping care going through heat, waiting and paperwork. It opens in Chinese; tap EN for English.", "lab.gameLink": "Play Climate Care Routes →",
 
       "blog.kicker": "最新動態", "blog.title": "News & Blog",
       "blog.intro": "Research updates, publications, conference talks, and academic milestones from the Climate Care Lab.",
@@ -312,6 +313,7 @@
       "lab.kick": "獨立研究單位", "lab.zh": "氣候照護實驗室 · 跨越亞洲與歐洲的高齡韌性研究平台",
       "lab.p": "一個關於氣候韌性、老化與照護連續性的研究平台，橫跨亞洲與歐洲——涵蓋政策診斷、NGO 夥伴模式與跨世代社區設計。",
       "lab.note": "由陳怡君創立並主持的獨立研究單位，與亞洲及歐洲夥伴合作。",
+      "lab.gameP": "<b>照護路徑</b>是一個 3 分鐘的小遊戲：天氣熱、要等車、要辦手續，照顧還接得上嗎？", "lab.gameLink": "走一趟照護路徑 →",
 
       "blog.kicker": "News & Blog", "blog.title": "新聞與動態",
       "blog.intro": "來自氣候照護實驗室的研究進展、出版、研討會發表與學術里程碑。",
