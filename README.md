@@ -6,22 +6,27 @@
 
 | 檔案 | 用途 |
 | --- | --- |
-| `index.html` | 網站主檔（結構）。**要改版面結構時改這裡。** |
-| `styles.css` | 所有樣式（配色、字體、版型）。改顏色或間距改這裡。 |
-| `script.js` | 中英文內容字典與語言切換。**要改文字內容改這裡。** |
-| `README.md` | 本說明 |
+| `index.html` | 首頁。**英文內容直接寫在這裡。** |
+| `script.js` | 首頁的中文內容（`window.PAGE_ZH`）。 |
+| `projects.html`、`project-*.html`、`community-impact.html` | 內頁。英文寫在 HTML，中文寫在同一個檔案最下面的 `window.PAGE_ZH`。 |
+| `pilot-heat.html` | 杜塞道夫研究招募頁，十種語言都在同一個檔案。 |
+| `card.html` | 電子名片。 |
+| `styles.css` | 所有頁面共用的樣式。改顏色只要改最上面的 `:root`。 |
+| `site.js` | 所有頁面共用的語言切換、手機選單，以及導覽列與頁尾的中文。 |
+| `img/photos/` | 網頁實際使用的照片（640 與 1280 px 兩種尺寸）。 |
+| `img/projects/` | 照片原檔。 |
 
 ## 改內容（最常用）
 
-所有文字都在 `script.js` 最上方的 `DICT` 物件裡，分成 `en`（英文）與 `zh`（繁體中文）兩組，鍵名相同、一一對應。
-找到要改的鍵（例如 `"hero.lede"`），同時更新 `en` 與 `zh` 兩邊即可。英文論文標題與機構專有名詞刻意保留原文，不翻譯。
+每段文字都有一個 `data-i18n="鍵名"`。改英文：在 HTML 找到那段直接改。改中文：用同一個鍵名，在 `script.js`（首頁）或該頁最下面的 `PAGE_ZH`（內頁）裡改。
 
-- 換**年份**：年份（如 `2024–25`）直接寫在 `index.html` 的 `datepill` 裡，不在字典中。
-- 換**連結**（Scholar／ORCID／LinkedIn／ResearchGate／Email）：在 `index.html` 搜尋對應網址替換。
+- 加**論文**：在 `index.html` 的對應年份下複製一個 `<li>` 來改，並更新 `pub.intro` 的篇數（中英文都要）。
+- 改了 `styles.css`、`site.js` 或 `script.js` 之後，把 HTML 裡的 `?v=` 版本號一起改掉，訪客才會看到新版。
+- 中文用語：全站用「臺灣」「老年學」「永續」「泰國老人事務廳」「可信任中介者」。
 
 ## 語言切換
 
-右上角「中文 / EN」按鈕即可切換，選擇會記在瀏覽器裡。預設語言為英文；要改預設，把 `script.js` 最後 `initial()` 函式的 `return "en";` 改成 `return "zh";`。
+右上角按鈕切換，選擇會記在瀏覽器裡並套用到所有頁面，預設英文。要直接給人中文版連結，在網址後面加 `?lang=zh`，例如 `https://ichunchen.org/?lang=zh`。
 
 ## 上線方式（擇一）
 
@@ -41,6 +46,6 @@
 
 ## 備註
 
-- 字體用 Google Fonts（Fraunces／Inter／Noto Sans・Serif TC），需連網載入；離線時會自動退回系統字體。
+- 字體用 Google Fonts（Source Sans 3／Noto Sans TC），需連網載入；離線時會自動退回系統字體。
 - 內容取自你的現有網站（ichunchen.org），未虛構。公開 email 沿用網站上的 `smartechagingsolutions@gmail.com`。
 - 網站鎖為明亮版面，不受瀏覽器深色模式影響。

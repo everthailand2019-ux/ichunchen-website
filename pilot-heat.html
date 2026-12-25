@@ -1,146 +1,64 @@
 <!doctype html>
-<html lang="de" data-lang="de">
+<html lang="de" data-own-lang>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pilot Study: Heat &amp; Ageing — Dr. I-Chun Chen</title>
-<meta name="description" content="Qualitative pilot study on ageing, migration and heat in the Düsseldorf area. TU Dortmund University.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Altern, Migration und Hitze: Pilotstudie | TU Dortmund, I-Chun Isabelle Chen</title>
+<meta name="description" content="Qualitative Pilotstudie im Raum Düsseldorf: Wie erleben ältere Menschen mit Migrationsgeschichte Hitze im Alltag? Qualitative pilot study on ageing, migration and heat.">
+<meta name="author" content="I-Chun Chen">
+<link rel="canonical" href="https://ichunchen.org/pilot-heat.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Altern, Migration und Hitze: Pilotstudie | TU Dortmund, I-Chun Isabelle Chen">
+<meta property="og:description" content="Qualitative Pilotstudie im Raum Düsseldorf: Wie erleben ältere Menschen mit Migrationsgeschichte Hitze im Alltag? Qualitative pilot study on ageing, migration and heat.">
+<meta property="og:url" content="https://ichunchen.org/pilot-heat.html">
+<meta property="og:image" content="https://ichunchen.org/og-card.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Dr. I-Chun Isabelle Chen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13304f">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261205a">
-<style>
-.study-wrap { max-width: 680px; margin: 0 auto; padding: 48px 0 72px; }
-.study-label {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--gold-ink); margin-bottom: 10px;
-}
-.study-label::before { content: ""; width: 20px; height: 2px; background: var(--gold); }
-.study-hero { text-align: left; margin-bottom: 36px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
-.study-hero h1 {
-  font-family: var(--display); font-weight: 600;
-  font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25;
-  margin: 0 0 8px; text-wrap: balance;
-}
-.study-hero .sub { color: var(--muted); font-size: 15px; }
-
-.study-lang-toggle { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 36px; }
-.study-lang-toggle button {
-  padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px;
-  background: var(--surface); color: var(--muted); cursor: pointer;
-  font-family: var(--body); font-size: 12.5px; font-weight: 500; transition: all .15s;
-  white-space: nowrap;
-}
-.study-lang-toggle button:hover { border-color: var(--gold); color: var(--ink); }
-.study-lang-toggle button.active {
-  background: var(--pine); color: #fff; border-color: var(--pine); font-weight: 600;
-}
-
-.study-section { margin-bottom: 32px; }
-.study-section h2 {
-  font-family: var(--display); font-weight: 600; font-size: 1.1rem;
-  margin: 0 0 10px; padding-bottom: 6px;
-  border-bottom: 2px solid var(--gold); display: inline-block;
-}
-.study-section p { font-size: 15px; color: var(--ink); margin: 0 0 10px; line-height: 1.72; }
-.study-section ul { padding-left: 18px; margin: 0 0 10px; }
-.study-section li { font-size: 15px; color: var(--ink); margin-bottom: 8px; line-height: 1.65; }
-.study-section li::marker { color: var(--gold); }
-
-.study-card {
-  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--pine);
-  border-radius: 12px; padding: 18px 22px; margin: 16px 0;
-}
-.study-card strong { color: var(--pine); }
-
-.study-contact {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: 12px; padding: 24px; text-align: center; margin-top: 24px;
-}
-.study-contact p { margin: 0 0 4px; color: var(--ink); font-size: 15px; }
-.study-contact strong { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
-.study-contact a { color: var(--pine); font-weight: 600; text-decoration: none; }
-.study-contact a:hover { text-decoration: underline; }
-
-.study-ethics {
-  font-size: 13px; color: var(--faint); margin-top: 28px;
-  padding-top: 18px; border-top: 1px solid var(--line); line-height: 1.6;
-}
-
-.study-footer { margin-top: 36px; text-align: center; font-size: 13px; color: var(--faint); }
-
-.study-wrap [lang]:not(.active-lang) { display: none; }
-.study-wrap .active-lang { display: block; }
-.study-wrap h1[lang], .study-wrap p.sub[lang], .study-wrap .study-label[lang] { display: none; }
-.study-wrap h1[lang].active-lang, .study-wrap p.sub[lang].active-lang, .study-wrap .study-label[lang].active-lang { display: inline-flex; }
-.study-wrap h1[lang].active-lang { display: block; }
-.study-wrap p.sub[lang].active-lang { display: block; }
-
-/* RTL support for Arabic */
-.study-wrap [dir="rtl"] { text-align: right; }
-.study-wrap [dir="rtl"] .study-section ul { padding-left: 0; padding-right: 18px; }
-.study-wrap [dir="rtl"] .study-card { border-left: 1px solid var(--line); border-right: 3px solid var(--pine); }
-.study-wrap [dir="rtl"] .study-label { direction: rtl; }
-.study-wrap [dir="rtl"] .study-label::before { order: 1; }
-.study-wrap [dir="rtl"] .study-contact { text-align: center; }
-[lang="ar"] { font-family: "Noto Sans Arabic", "Inter", sans-serif; }
-[lang="ja"] { font-family: "Noto Sans JP", "Inter", sans-serif; }
-
-.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 24px; }
-.back-link:hover { color: var(--pine); }
-.back-link svg { width: 14px; height: 14px; }
-
-.study-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; border-radius: 12px; overflow: hidden; }
-.study-photos img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
-@media (max-width: 520px) {
-  .study-photos { grid-template-columns: 1fr; }
-  .study-photos img { height: 180px; }
-  .study-lang-toggle button { padding: 4px 10px; font-size: 12px; }
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Noto+Sans+JP:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="styles.css?v=20261226b">
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
 
 <header class="bar">
   <div class="wrap">
-    <div class="brand"><img class="monogram" src="lab-logo.png" alt="Climate Care Lab" width="30" height="30"><span>I-Chun Chen, PhD</span></div>
+    <a class="brand" href="index.html" data-i18n="brand">I-Chun Isabelle Chen</a>
     <div class="bar-right">
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <nav class="links" id="mainNav">
-        <a href="index.html" data-i18n="nav.home">Home</a>
-        <a href="projects.html" data-i18n="nav.projects" style="color: var(--ink); font-weight: 600;">Projects</a>
-        <a href="index.html#publications" data-i18n="nav.publications">Publications</a>
-        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
-      </nav>
+      <nav class="links" id="mainNav" aria-label="Main"><a href="index.html#research" data-i18n="nav.research">Research</a><a href="projects.html" data-i18n="nav.projects" aria-current="page">Projects</a><a href="index.html#publications" data-i18n="nav.publications">Publications</a><a href="index.html#teaching" data-i18n="nav.teaching">Teaching</a><a href="community-impact.html" data-i18n="nav.community">Community &amp; Impact</a><a href="#contact" data-i18n="nav.contact">Contact</a></nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" data-i18n="menu">Menu</button>
+      
     </div>
   </div>
 </header>
 
-<main>
-<div class="wrap">
-<div class="study-wrap">
+<main id="main">
+<div class="study">
+<div class="page-head wrap">
+  <a class="crumb" href="projects.html" data-i18n="back.projects">All projects</a>
 
-<a class="back-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to Projects</a>
-
-<div class="study-hero">
-  <div class="study-label active-lang" lang="de">Qualitative Pilotstudie</div>
-  <div class="study-label" lang="en">Qualitative Pilot Study</div>
-  <div class="study-label" lang="zh-Hant">質性先導研究</div>
-  <div class="study-label" lang="tr">Nitel Pilot Çalışma</div>
-  <div class="study-label" lang="ar">دراسة نوعية تجريبية</div>
-  <div class="study-label" lang="uk">Якісне пілотне дослідження</div>
-  <div class="study-label" lang="pl">Jakościowe badanie pilotażowe</div>
-  <div class="study-label" lang="el">Ποιοτική πιλοτική μελέτη</div>
-  <div class="study-label" lang="it">Studio pilota qualitativo</div>
-  <div class="study-label" lang="ja">質的パイロット研究</div>
+  <p class="crumb active-lang" lang="de">Qualitative Pilotstudie</p>
+  <p class="crumb" lang="en">Qualitative Pilot Study</p>
+  <p class="crumb" lang="zh-Hant">質性先導研究</p>
+  <p class="crumb" lang="tr">Nitel Pilot Çalışma</p>
+  <p class="crumb" lang="ar" dir="rtl">دراسة نوعية تجريبية</p>
+  <p class="crumb" lang="uk">Якісне пілотне дослідження</p>
+  <p class="crumb" lang="pl">Jakościowe badanie pilotażowe</p>
+  <p class="crumb" lang="el">Ποιοτική πιλοτική μελέτη</p>
+  <p class="crumb" lang="it">Studio pilota qualitativo</p>
+  <p class="crumb" lang="ja">質的パイロット研究</p>
 
   <h1 class="active-lang" lang="de">Altern, Migration und Hitze</h1>
   <h1 lang="en">Ageing, Migration and Heat</h1>
   <h1 lang="zh-Hant">老化、遷移與高溫</h1>
   <h1 lang="tr">Yaşlanma, Göç ve Sıcaklık</h1>
-  <h1 lang="ar">الشيخوخة والهجرة والحرارة</h1>
+  <h1 lang="ar" dir="rtl">الشيخوخة والهجرة والحرارة</h1>
   <h1 lang="uk">Старіння, міграція та спека</h1>
   <h1 lang="pl">Starzenie się, migracja i upały</h1>
   <h1 lang="el">Γήρανση, μετανάστευση και καύσωνας</h1>
@@ -151,32 +69,29 @@
   <p class="sub" lang="en">Düsseldorf area · TU Dortmund University</p>
   <p class="sub" lang="zh-Hant">杜塞道夫地區 · 多特蒙德工業大學</p>
   <p class="sub" lang="tr">Düsseldorf bölgesi · TU Dortmund Üniversitesi</p>
-  <p class="sub" lang="ar">منطقة دوسلدورف · جامعة دورتموند التقنية</p>
+  <p class="sub" lang="ar" dir="rtl">منطقة دوسلدورف · جامعة دورتموند التقنية</p>
   <p class="sub" lang="uk">Район Дюссельдорфа · Технічний університет Дортмунда</p>
   <p class="sub" lang="pl">Region Düsseldorfu · TU Dortmund</p>
   <p class="sub" lang="el">Περιοχή Ντίσελντορφ · Πανεπιστήμιο TU Dortmund</p>
   <p class="sub" lang="it">Area di Düsseldorf · TU Dortmund</p>
   <p class="sub" lang="ja">デュッセルドルフ地域 · ドルトムント工科大学</p>
 </div>
-
-<div class="study-photos">
-  <img src="img/projects/tu-dortmund-campus.webp" alt="TU Dortmund University campus">
-  <img src="img/projects/dortmund-colleagues.webp" alt="Research meeting with colleagues at TU Dortmund">
+<section class="sec wrap">
+  <div class="study-lang" role="group" aria-label="Sprache / Language">
+  <button type="button" id="btn-de" data-code="de" class="active">Deutsch</button>
+  <button type="button" id="btn-en" data-code="en">English</button>
+  <button type="button" id="btn-tr" data-code="tr">Türkçe</button>
+  <button type="button" id="btn-ar" data-code="ar">العربية</button>
+  <button type="button" id="btn-uk" data-code="uk">Українська</button>
+  <button type="button" id="btn-pl" data-code="pl">Polski</button>
+  <button type="button" id="btn-el" data-code="el">Ελληνικά</button>
+  <button type="button" id="btn-it" data-code="it">Italiano</button>
+  <button type="button" id="btn-ja" data-code="ja">日本語</button>
+  <button type="button" id="btn-zh-Hant" data-code="zh-Hant">中文</button>
 </div>
-
-<div class="study-lang-toggle">
-  <button onclick="switchLang('de')" class="active" id="btn-de">Deutsch</button>
-  <button onclick="switchLang('en')" id="btn-en">English</button>
-  <button onclick="switchLang('tr')" id="btn-tr">Türkçe</button>
-  <button onclick="switchLang('ar')" id="btn-ar">العربية</button>
-  <button onclick="switchLang('uk')" id="btn-uk">Українська</button>
-  <button onclick="switchLang('pl')" id="btn-pl">Polski</button>
-  <button onclick="switchLang('el')" id="btn-el">Ελληνικά</button>
-  <button onclick="switchLang('it')" id="btn-it">Italiano</button>
-  <button onclick="switchLang('ja')" id="btn-ja">日本語</button>
-  <button onclick="switchLang('zh-Hant')" id="btn-zh-Hant">中文</button>
-</div>
-
+</section>
+<section class="sec wrap" style="padding-top:0">
+<div class="study-body">
 <!-- GERMAN -->
 <div lang="de" class="active-lang">
 <div class="study-section">
@@ -186,7 +101,7 @@
 </div>
 <div class="study-section">
 <h2>Wer kann teilnehmen?</h2>
-<div class="study-card">
+<div>
 <ul>
 <li>65 Jahre oder älter</li>
 <li>Eigene Migrationsgeschichte</li>
@@ -215,13 +130,13 @@
 <div class="study-contact">
 <p><strong>Dr. I-Chun Isabelle Chen</strong></p>
 <p>Visiting Researcher<br>Lehrstuhl für Sozialstruktur und Soziologie alternder Gesellschaften<br>TU Dortmund</p>
-<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+<p><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
 <div class="study-section">
 <h2>Gesellschaftliche Relevanz</h2>
 <p>Diese laufende qualitative Pilotstudie untersucht, wie ältere Menschen mit Migrationsgeschichte Hitze, soziale Isolation und Gesundheits- oder Pflegebedarf erleben. Sie zielt darauf ab, inklusivere Anpassungsansätze zu fördern; Ergebnisse liegen noch nicht vor.</p>
-<a class="ppage-link" href="community-impact.html" style="margin-top:12px; display:inline-flex; font-size:13.5px; font-weight:500; color:var(--pine); text-decoration:none; border:1px solid var(--line); background:var(--surface); padding:7px 14px; border-radius:999px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;margin-right:6px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Community &amp; Impact</a>
+<p><a href="community-impact.html">Community &amp; Impact</a></p>
 </div>
 <div class="study-ethics">
 <p>Ethikvotum GEKTUDO_2026_90 · Ethikkommission der TU Dortmund · Genehmigt 25.11.2026<br>
@@ -238,7 +153,7 @@ Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
 </div>
 <div class="study-section">
 <h2>Who can take part?</h2>
-<div class="study-card">
+<div>
 <ul>
 <li>Aged 65 or older</li>
 <li>Personal migration experience</li>
@@ -267,13 +182,13 @@ Akademische Betreuung: Prof. Dr. Martina Brandt, TU Dortmund</p>
 <div class="study-contact">
 <p><strong>Dr I-Chun Isabelle Chen</strong></p>
 <p>Visiting Researcher<br>Chair of Social Structure and Sociology of Ageing Societies<br>TU Dortmund University</p>
-<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+<p><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
 <div class="study-section">
 <h2>Community relevance</h2>
 <p>This ongoing qualitative pilot study explores how older adults with migration experience encounter heat, social isolation and health or care needs. It seeks to inform more inclusive adaptation approaches; findings are not yet available.</p>
-<a class="ppage-link" href="community-impact.html" style="margin-top:12px; display:inline-flex; font-size:13.5px; font-weight:500; color:var(--pine); text-decoration:none; border:1px solid var(--line); background:var(--surface); padding:7px 14px; border-radius:999px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;margin-right:6px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Community &amp; Impact</a>
+<p><a href="community-impact.html">Community &amp; Impact</a></p>
 </div>
 <div class="study-ethics">
 <p>Ethics approval GEKTUDO_2026_90 · Ethics Committee of TU Dortmund · Approved 25 Nov 2026<br>
@@ -290,7 +205,7 @@ Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 </div>
 <div class="study-section">
 <h2>Kimler katılabilir?</h2>
-<div class="study-card">
+<div>
 <ul>
 <li>65 yaş ve üzeri</li>
 <li>Kişisel göç deneyimi</li>
@@ -319,7 +234,7 @@ Academic host: Prof. Dr Martina Brandt, TU Dortmund University</p>
 <div class="study-contact">
 <p><strong>Dr. I-Chun Isabelle Chen</strong></p>
 <p>Misafir Araştırmacı<br>Sosyal Yapı ve Yaşlanan Toplumlar Sosyolojisi Kürsüsü<br>TU Dortmund Üniversitesi</p>
-<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+<p><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
 <div class="study-ethics">
@@ -337,7 +252,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 </div>
 <div class="study-section">
 <h2>من يمكنه المشاركة؟</h2>
-<div class="study-card">
+<div>
 <ul>
 <li>٦٥ عاماً أو أكثر</li>
 <li>خبرة هجرة شخصية</li>
@@ -366,7 +281,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 <div class="study-contact">
 <p><strong>د. إي-تشون إيزابيل تشن</strong></p>
 <p>باحثة زائرة<br>كرسي البنية الاجتماعية وعلم اجتماع المجتمعات المسنّة<br>جامعة دورتموند التقنية</p>
-<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+<p><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
 <div class="study-ethics">
@@ -384,7 +299,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 </div>
 <div class="study-section">
 <h2>Хто може взяти участь?</h2>
-<div class="study-card">
+<div>
 <ul>
 <li>Вік 65 років або старше</li>
 <li>Особистий міграційний досвід</li>
@@ -413,7 +328,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 <div class="study-contact">
 <p><strong>Д-р І-Чунь Ізабель Чен</strong></p>
 <p>Запрошена дослідниця<br>Кафедра соціальної структури та соціології старіючих суспільств<br>Технічний університет Дортмунда</p>
-<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+<p><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
 <div class="study-ethics">
@@ -431,7 +346,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 </div>
 <div class="study-section">
 <h2>Kto może wziąć udział?</h2>
-<div class="study-card">
+<div>
 <ul>
 <li>Wiek 65 lat lub więcej</li>
 <li>Osobiste doświadczenie migracyjne</li>
@@ -460,7 +375,7 @@ Akademik danışman: Prof. Dr. Martina Brandt, TU Dortmund Üniversitesi</p>
 <div class="study-contact">
 <p><strong>Dr I-Chun Isabelle Chen</strong></p>
 <p>Wizytująca badaczka<br>Katedra Struktury Społecznej i Socjologii Starzejących się Społeczeństw<br>TU Dortmund</p>
-<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+<p><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
 <div class="study-ethics">
@@ -478,7 +393,7 @@ Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 </div>
 <div class="study-section">
 <h2>Ποιοι μπορούν να συμμετάσχουν;</h2>
-<div class="study-card">
+<div>
 <ul>
 <li>Ηλικία 65 ετών ή άνω</li>
 <li>Προσωπική μεταναστευτική εμπειρία</li>
@@ -507,7 +422,7 @@ Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 <div class="study-contact">
 <p><strong>Δρ. I-Chun Isabelle Chen</strong></p>
 <p>Επισκέπτρια Ερευνήτρια<br>Έδρα Κοινωνικής Δομής και Κοινωνιολογίας Γηράσκουσων Κοινωνιών<br>Πανεπιστήμιο TU Dortmund</p>
-<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+<p><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
 <div class="study-ethics">
@@ -525,7 +440,7 @@ Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 </div>
 <div class="study-section">
 <h2>Chi può partecipare?</h2>
-<div class="study-card">
+<div>
 <ul>
 <li>Età pari o superiore a 65 anni</li>
 <li>Esperienza migratoria personale</li>
@@ -554,7 +469,7 @@ Opiekun naukowy: prof. dr Martina Brandt, TU Dortmund</p>
 <div class="study-contact">
 <p><strong>Dott.ssa I-Chun Isabelle Chen</strong></p>
 <p>Ricercatrice ospite<br>Cattedra di Struttura Sociale e Sociologia delle Società che Invecchiano<br>TU Dortmund</p>
-<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+<p><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
 <div class="study-ethics">
@@ -572,7 +487,7 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 </div>
 <div class="study-section">
 <h2>参加条件</h2>
-<div class="study-card">
+<div>
 <ul>
 <li>65歳以上</li>
 <li>ご自身に移住経験がある方</li>
@@ -601,7 +516,7 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 <div class="study-contact">
 <p><strong>陳 怡君（チェン・イーチュン）博士</strong></p>
 <p>客員研究員<br>社会構造・高齢社会社会学講座<br>ドルトムント工科大学</p>
-<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+<p><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
 <div class="study-ethics">
@@ -619,7 +534,7 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 </div>
 <div class="study-section">
 <h2>誰可以參加？</h2>
-<div class="study-card">
+<div>
 <ul>
 <li>65 歲以上</li>
 <li>具有個人遷移經歷</li>
@@ -648,7 +563,7 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 <div class="study-contact">
 <p><strong>陳怡君 博士（Dr. I-Chun Isabelle Chen）</strong></p>
 <p>訪問研究員<br>社會結構與高齡社會社會學講座<br>多特蒙德工業大學</p>
-<p style="margin-top:12px"><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
+<p><a href="mailto:i-chun.chen@tu-dortmund.de">i-chun.chen@tu-dortmund.de</a></p>
 </div>
 </div>
 <div class="study-ethics">
@@ -656,27 +571,58 @@ Supervisione accademica: Prof.ssa Dr. Martina Brandt, TU Dortmund</p>
 學術指導：Martina Brandt 教授，多特蒙德工業大學</p>
 </div>
 </div>
-
-<div class="study-footer">
-<p>© 2026 Dr. I-Chun Isabelle Chen · Climate Care Lab</p>
 </div>
-
-</div><!-- /study-wrap -->
-</div><!-- /wrap -->
+</section>
+<section class="sec wrap">
+  <div class="photos">
+    <img src="img/photos/dortmund-campus-640.webp" srcset="img/photos/dortmund-campus-640.webp 640w, img/photos/dortmund-campus-1280.webp 1280w" sizes="(max-width:560px) 100vw, 420px" alt="I-Chun Chen on the TU Dortmund University campus" data-i18n-alt="alt1" width="640" height="360" loading="lazy">
+    <img src="img/photos/dortmund-colleagues-640.webp" srcset="img/photos/dortmund-colleagues-640.webp 640w, img/photos/dortmund-colleagues-1280.webp 1280w" sizes="(max-width:560px) 100vw, 420px" alt="I-Chun Chen with colleagues at TU Dortmund University" data-i18n-alt="alt2" width="640" height="360" loading="lazy">
+  </div>
+</section>
+</div>
 </main>
 
+<footer class="foot wrap" id="contact">
+  <div class="cols">
+    <h2 data-i18n="ft.h">Contact</h2>
+    <div class="main">
+      <p data-i18n="ft.lead">If you work in community care, disaster preparedness, ageing policy, humanitarian service or climate adaptation, I welcome opportunities to explore collaborative research and community-engaged action. Prospective graduate students are also welcome to get in touch.</p>
+      <p class="mail"><a href="mailto:smartechagingsolutions@gmail.com">smartechagingsolutions@gmail.com</a></p>
+      <div class="profiles"><a href="https://scholar.google.com.tw/citations?user=fRHrg7IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-6445-9502" target="_blank" rel="noopener">ORCID</a><a href="https://www.linkedin.com/in/drichunchen/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.researchgate.net/profile/I-Chun-Chen-8" target="_blank" rel="noopener">ResearchGate</a><a href="https://sites.google.com/view/inter-care--network/home" target="_blank" rel="noopener">Inter-CARE</a></div>
+      <p class="legal" data-i18n="ft.legal">© 2026 I-Chun Isabelle Chen 陳怡君, Climate Care Lab</p>
+    </div>
+  </div>
+</footer>
+
 <script>
-function switchLang(lang) {
-  document.querySelectorAll('.study-wrap [lang]').forEach(function(el) {
-    el.classList.toggle('active-lang', el.getAttribute('lang') === lang);
+window.PAGE_ZH = {
+  "alt1": "陳怡君於多特蒙德工業大學校園",
+  "alt2": "陳怡君與多特蒙德工業大學同事"
+};
+</script>
+<script src="site.js?v=20261226b"></script>
+<script>
+/* 十語切換。預設德文；從本站中文或英文頁面過來的人，直接顯示該語言。 */
+(function () {
+  var box = document.querySelector(".study"), root = document.documentElement;
+  function show(code) {
+    box.querySelectorAll("[lang]").forEach(function (el) { el.classList.toggle("active-lang", el.getAttribute("lang") === code); });
+    box.querySelectorAll(".study-lang button").forEach(function (b) {
+      var on = b.dataset.code === code;
+      b.classList.toggle("active", on); b.setAttribute("aria-pressed", on);
+    });
+    root.lang = code;
+    SiteLang.apply(code === "zh-Hant" ? "zh" : "en");
+  }
+  box.querySelector(".study-lang").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (b) show(b.dataset.code);
   });
-  document.querySelectorAll('.study-lang-toggle button').forEach(function(btn) {
-    btn.classList.toggle('active', btn.id === 'btn-' + lang);
-  });
-  document.documentElement.lang = lang;
-  document.documentElement.setAttribute('data-lang', lang);
-}
-(function(){var b=document.getElementById("menuBtn"),n=document.getElementById("mainNav");if(!b||!n)return;b.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})})();
+  var q = new URLSearchParams(location.search).get("lang"), s = null;
+  try { s = localStorage.getItem("icc-lang"); } catch (e) {}
+  var want = q || s;
+  if (want === "zh") want = "zh-Hant";
+  show(want && box.querySelector('[data-code="' + CSS.escape(want) + '"]') ? want : "de");
+})();
 </script>
 </body>
 </html>
