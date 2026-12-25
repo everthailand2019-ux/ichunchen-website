@@ -1,5 +1,5 @@
 /* 離線快取：頁面、站點與資料卡。天氣和街道底圖不快取，避免顯示過期警示。 */
-const V = "ccr-a7a7d4987266", FILES = ["./", "config.json", "mascot-sm.webp", "manifest.webmanifest", "content/journey.json", "content/ltc.json", "content/stations.json", "content/districts.json"];
+const V = "ccr-540905950088", FILES = ["./", "config.json", "mascot-sm.webp", "manifest.webmanifest", "content/journey.json", "content/ltc.json", "content/stations.json", "content/districts.json"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("ccr-") && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

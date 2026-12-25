@@ -6,5 +6,6 @@
   "analyticsEndpoint": null,
   "streetTiles": true,
   "serviceWorker": true,
+  "nav": true,
   "docs": true
 }
