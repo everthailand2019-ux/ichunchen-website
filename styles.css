@@ -138,6 +138,10 @@ figcaption { font-size: 15px; line-height: 1.5; color: var(--soft); margin-top: 
 .pubs .t a:hover { color: var(--link); text-decoration-color: currentColor; }
 .pubs .a, .pubs .j { color: var(--soft); font-size: 16px; line-height: 1.55; }
 .pubs .a b { color: var(--ink); font-weight: 600; }
+.sum { margin-top: 10px; font-size: 16px; line-height: 1.55; display: grid; gap: 4px; }
+.sum > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 0 12px; }
+.sum dt { font-weight: 600; }
+.sum dd { margin: 0; }
 .pubyear { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px 24px; }
 .pubyear > h4 { font-size: 18px; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .main > .pubyear + .pubyear { margin-top: 36px; }
