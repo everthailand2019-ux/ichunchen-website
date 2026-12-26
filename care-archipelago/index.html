@@ -634,6 +634,7 @@ html.big .ovl { font-size: 1.1875rem; }
 #mapcard .seg button, #mapcard p, #mapcard .figb, #mapcard .mleg span, #mapcard summary, #mapcard > .btn { overflow-wrap: anywhere; min-width: 0; } .ovstat { overflow-wrap: anywhere; }
 .ovl .ovlink { max-width: 100%; overflow-wrap: anywhere; white-space: normal; box-sizing: border-box; }
 .ovl .rcrow { flex-wrap: wrap; } .ovl .rcleg { flex: 1 1 100%; max-width: 100%; overflow-wrap: anywhere; } .ovl .rcleg * { white-space: normal; overflow-wrap: anywhere; } #mapcard .seg { grid-template-columns: 1fr 1fr; } @media (min-width: 641px) { .ovl .rcleg { flex: 1 1 240px; } }
+#landing .cities { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 14px; } .cities span { font-weight: 700; margin-right: 4px; } .cities a, .cities b { display: inline-flex; align-items: center; min-height: 56px; padding: 0 16px; border: 2px solid #125FA8; border-radius: 14px; font-weight: 700; box-sizing: border-box; } .cities a { color: #125FA8; background: #fff; text-decoration: none; } .cities a:hover { text-decoration: underline; } .cities b { background: #125FA8; color: #fff; } #landing .cities span { flex: none; }
 .srcb { background: none; border: 0; font: inherit; text-align: left; text-decoration: underline; cursor: pointer; color: var(--link); font-weight: 700; padding: 12px 0; min-height: 48px; overflow-wrap: anywhere; }
 #srcdlg a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; } #srcdlg .btn.quiet { background: #fff; color: #0F5EA6; border: 2px solid #0F5EA6; }
 #srcdlg.doc { max-width: 900px; width: calc(100% - 16px); max-height: calc(100dvh - 16px); padding: 0 14px 18px; }
@@ -666,6 +667,7 @@ html.big .ovl { font-size: 1.1875rem; }
 <div class="ovl" id="landing" lang="zh-Hant">
  <div class="ovwrap">
   <div class="ovtop"><span class="ovbrand"><svg viewBox="0 0 48 48" width="26" height="26" style="vertical-align:-6px;margin-right:7px" aria-hidden="true"><path d="M34 41 C20 46 8 40 10 32" fill="none" stroke="#AFC3D6" stroke-width="7" stroke-linecap="round"/><path d="M38 11 C24 3 11 8 12.5 17 C14 26 34 23 36 32 C38 41 26 45 15 40" fill="none" stroke="#1B7ACD" stroke-width="7.5" stroke-linecap="round"/><circle cx="42" cy="8" r="5" fill="#FFC72C"/><circle cx="13" cy="17" r="4" fill="#fff" stroke="#1B7ACD" stroke-width="2.5"/><circle cx="35.5" cy="31.5" r="4" fill="#fff" stroke="#1B7ACD" stroke-width="2.5"/></svg>Climate Care <b>Routes</b> 照護路徑</span><span class="ovtools"><button class="tool" data-ov="lang" id="ovlang" lang="en" aria-label="Switch to English">EN</button><button class="tool" data-ov="big" aria-pressed="false" aria-label="放大字級">A+</button></span></div>
+  <nav class="cities" aria-label="選城市"><span>選城市</span><b aria-current="page">臺南</b><a href="https://ichunchen.org/care-bangkok/" data-city>曼谷</a><a href="https://ichunchen.org/care-dortmund/" data-city>多特蒙德</a></nav>
   <div class="ovhero">
    <div>
     <h1 class="ovh1">阿榕陪你走<br><span class="hl">不斷線</span>的路</h1>
@@ -3054,6 +3056,10 @@ const OV_EN = {
 "示範據點（虛構）": "Sample station (fictional)",
 "社區關懷據點 · 地址與電話省略": "Community care station · address and phone omitted",
 "1,496 筆": "1,496",
+"選城市": "Choose a city",
+"臺南": "Tainan",
+"曼谷": "Bangkok",
+"多特蒙德": "Dortmund",
 "社會實驗": "Social experiment",
 "照護路徑": "",
 "阿榕陪你走": "Walk with Banyan on",
@@ -4038,6 +4044,11 @@ document.addEventListener("click", e => {
 function cardPath(id) { const go = (o, p) => { for (const n of o) { if (n.o) { const r = go(n.o, p.concat(n.id)); if (r) return r; } else if (n.id === id) return p.concat(id); } return null; }; return go(DATA.ltc.cats, []) || []; }
 const CARDNEED = { leave: "hosp", apply: "start", level: "start", abc: "start", home: "home", assist: "aid", day: "day", multi: "day", trans: "ride", dem: "dem", group: "dem", respite: "rest", inst: "live", centre: "start", heat: "cool" };
 
+/* 換城市：帶著現在的語言過去；不在自己的網站裡時開新分頁 */
+["click", "auxclick"].forEach(t => document.addEventListener(t, e => {
+  const a = e.target.closest && e.target.closest("a[data-city]"); if (!a) return;
+  a.href = a.href.split("?")[0] + "?lang=" + S.lang; if (window.top !== window) { a.target = "_blank"; a.rel = "noopener"; }
+}, true));
 
 /* ===== 手機「返回」與離開再回來：每換一個畫面記一筆瀏覽紀錄，回來時停在原本的位置 ===== */
 const NAVON = () => !!CFG.nav; /* 正式網站與 claude.ai 版都開；寫不進瀏覽紀錄時自動略過 */
