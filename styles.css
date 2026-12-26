@@ -103,6 +103,7 @@ html[lang^="zh"] .main .lead { max-width: none; }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 36px; }
 .grid2 h3, .grid3 h3, .grid2 h4 { font-size: 18px; }
 .grid2 p, .grid3 p, .grid3 ul { margin-top: 8px; }
+.res h3 { margin: 28px 0 8px; }
 .nb { white-space: nowrap; }
 .three-words { margin: 28px 0; }
 .three-words h3 { font-size: 22px; padding-top: 14px; border-top: 5px solid var(--navy); }

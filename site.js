@@ -10,6 +10,7 @@
     "nav.publications": "著作",
     "nav.teaching": "教學",
     "nav.community": "社區實踐",
+    "nav.network": "研究網絡",
     "nav.contact": "聯絡",
     "brand": "陳怡君",
     "skip": "跳到主要內容",

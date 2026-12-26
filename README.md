@@ -9,6 +9,7 @@
 | `index.html` | 首頁。**英文內容直接寫在這裡。** |
 | `script.js` | 首頁的中文內容（`window.PAGE_ZH`）。 |
 | `projects.html`、`project-*.html`、`community-impact.html` | 內頁。英文寫在 HTML，中文寫在同一個檔案最下面的 `window.PAGE_ZH`。 |
+| `caring.html` | CARING 研究網絡頁。成員須書面同意後才能列名。 |
 | `pilot-heat.html` | 杜塞道夫研究招募頁，十種語言都在同一個檔案。 |
 | `card.html` | 電子名片。 |
 | `styles.css` | 所有頁面共用的樣式。改顏色只要改最上面的 `:root`。 |
