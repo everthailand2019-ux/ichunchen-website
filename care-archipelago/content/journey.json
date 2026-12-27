@@ -58,10 +58,9 @@
       "Company and lunch in the daytime"
      ],
      "s": [
-      "YMCA東門日間照顧中心・日間照顧",
-      "YMCA Dongmen day care"
-     ],
-     "st": 5
+      "日照中心",
+      "Day-care centre"
+     ]
     },
     {
      "i": "🤸",
@@ -70,10 +69,9 @@
       "Exercise and a shared meal nearby"
      ],
      "s": [
-      "德光愛心會社區照顧關懷據點・巷弄站",
-      "Deguang community care station"
-     ],
-     "st": 7
+      "社區據點",
+      "Community care station"
+     ]
     },
     {
      "i": "🧠",
@@ -82,10 +80,9 @@
       "Ask about dementia care"
      ],
      "s": [
-      "成大醫院社區健康照護中心・失智共照",
-      "NCKU Hospital community care centre, dementia care"
-     ],
-     "st": 1
+      "失智共照中心",
+      "Dementia care centre"
+     ]
     }
    ],
    "r": [
@@ -195,8 +192,8 @@
       "Call and go tomorrow"
      ],
      "r": [
-      "太好了，只停一天。",
-      "Great. Only one day missed."
+      "太好了，改到明天，照顧沒有斷。",
+      "Great. Tomorrow it is, and care carries on."
      ]
     },
     {
@@ -315,8 +312,8 @@
   },
   "hard": {
    "t": [
-    "這趟路，哪裡最難？",
-    "What was hardest on this trip?"
+    "你覺得，哪裡最難？",
+    "What felt hardest?"
    ],
    "o": [
     {
@@ -338,6 +335,235 @@
      "t": [
       "手續複雜，不知道問誰",
       "Paperwork, and not knowing who to ask"
+     ]
+    }
+   ]
+  },
+  "ltc": {
+   "t": [
+    "長照申請過了嗎？",
+    "Have you applied for long-term care?"
+   ],
+   "tp": [
+    "長輩申請過長照了嗎？",
+    "Has your elder applied for long-term care?"
+   ],
+   "p": [
+    "日照中心要先申請、評估過，才能去。",
+    "Day care needs an application and an assessment first."
+   ],
+   "o": [
+    {
+     "i": "✅",
+     "t": [
+      "申請過，也評估好了",
+      "Yes, and assessed"
+     ],
+     "r": [
+      "好，那今天直接出門。",
+      "Good. Then we set off today."
+     ]
+    },
+    {
+     "i": "🌱",
+     "t": [
+      "還沒申請",
+      "Not yet"
+     ],
+     "r": [
+      "沒關係，今天先不用出門，從打 1966 開始。",
+      "That is fine. No trip today. We start with a call to 1966."
+     ]
+    },
+    {
+     "i": "🤔",
+     "t": [
+      "不確定",
+      "Not sure"
+     ],
+     "r": [
+      "不確定也沒關係，打 1966 就能問。",
+      "That is fine too. 1966 can tell you."
+     ]
+    }
+   ]
+  },
+  "faint": {
+   "t": [
+    "走到一半，你頭暈了",
+    "Halfway there, you feel dizzy"
+   ],
+   "te": [
+    "走到一半，長輩頭暈了",
+    "Halfway there, your elder feels dizzy"
+   ],
+   "p": [
+    "叫不醒、講話怪怪的，不要餵水，馬上打 119。",
+    "Cannot be woken, or confused: give no water and call 119 now."
+   ],
+   "o": [
+    {
+     "i": "🪑",
+     "t": [
+      "坐一下，再繼續走",
+      "Sit a moment, then keep walking"
+     ],
+     "r": [
+      "天這麼熱，再走會更危險。今天先不去，請人來接。",
+      "Walking on in this heat is dangerous. Stop for today and ask someone to pick you up."
+     ]
+    },
+    {
+     "i": "🧊",
+     "t": [
+      "停下來，到涼的地方",
+      "Stop and get somewhere cool"
+     ],
+     "r": [
+      "停下來是對的。鬆開衣服，用涼水擦身體，人清醒才慢慢喝水。",
+      "Stopping is right. Loosen clothes, wipe with cool water, and sip water only if fully awake."
+     ]
+    },
+    {
+     "i": "😣",
+     "t": [
+      "快到了，忍一下",
+      "Nearly there, push on"
+     ],
+     "r": [
+      "忍著走很危險。今天先不去，請人來接。",
+      "Pushing on is dangerous. Stop for today and ask someone to pick you up."
+     ]
+    }
+   ]
+  },
+  "ready": {
+   "t": [
+    "打 1966 之前，先準備什麼？",
+    "What do you prepare before calling 1966?"
+   ],
+   "o": [
+    {
+     "i": "📖",
+     "t": [
+      "先把規定都看懂",
+      "Read all the rules first"
+     ],
+     "r": [
+      "規定很多，不用全懂，打過去有人會說明。",
+      "There are many rules. No need to know them all; someone will explain."
+     ]
+    },
+    {
+     "i": "📝",
+     "t": [
+      "寫下姓名、身分證字號、地址、電話",
+      "Write down name, ID number, address, phone"
+     ],
+     "r": [
+      "準備好了，問到什麼都答得出來。",
+      "All set. You can answer what they ask."
+     ]
+    },
+    {
+     "i": "📞",
+     "t": [
+      "直接打",
+      "Just call"
+     ],
+     "r": [
+      "也可以，缺什麼再補。",
+      "That works too. Add the details later."
+     ]
+    }
+   ]
+  },
+  "noon": {
+   "t": [
+    "中午 12 點半，電話沒人接",
+    "12:30 pm. Nobody answers"
+   ],
+   "p": [
+    "1966 週一到週五有人接：上午 8:30 到 12:00，下午 1:30 到 5:30。",
+    "1966 is answered Monday to Friday, 8:30–12:00 and 1:30–5:30 pm."
+   ],
+   "o": [
+    {
+     "i": "🕜",
+     "t": [
+      "下午 1 點半再打",
+      "Call again at 1:30 pm"
+     ],
+     "r": [
+      "好，下午有人接了。",
+      "Good. Someone answers in the afternoon."
+     ]
+    },
+    {
+     "i": "💻",
+     "t": [
+      "改用上網申請",
+      "Apply online instead"
+     ],
+     "r": [
+      "可以，上網也能申請。",
+      "Yes, you can apply online too."
+     ]
+    },
+    {
+     "i": "🤷",
+     "t": [
+      "算了，改天再說",
+      "Leave it for another day"
+     ],
+     "r": [
+      "沒有日期，申請就停在這裡了。",
+      "With no date, the application stops here."
+     ]
+    }
+   ]
+  },
+  "ask": {
+   "t": [
+    "專員問：哪裡需要幫忙？",
+    "The care manager visits and asks: where do you need help?"
+   ],
+   "p": [
+    "情境：申請之後，照管專員會到家裡看狀況。",
+    "Scenario: after you apply, a care manager visits your home."
+   ],
+   "o": [
+    {
+     "i": "😊",
+     "t": [
+      "怕麻煩人，說都很好",
+      "Say everything is fine"
+     ],
+     "r": [
+      "說都很好，專員就不知道要幫什麼。",
+      "Then the care manager cannot know what help you need."
+     ]
+    },
+    {
+     "i": "🗣️",
+     "t": [
+      "照平常的樣子說",
+      "Describe an ordinary day"
+     ],
+     "r": [
+      "這樣專員才知道要幫什麼。",
+      "Now the care manager knows what help you need."
+     ]
+    },
+    {
+     "i": "👨‍👩‍👧",
+     "t": [
+      "請家人一起說",
+      "Ask family to join in"
+     ],
+     "r": [
+      "家人補充，比較不會漏掉。",
+      "Family can add what you miss."
      ]
     }
    ]
