@@ -668,6 +668,17 @@ html.big2 { font-size: 125%; } html.big2 .ovl { font-size: 1.1875rem; }
 /* 結局：進度列在上面，結果排緊一點，第一屏看得到下一步 */
 .jend .jres { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 2px 0 0; } .jend { padding: 8px 14px; } .jend h2 { margin: 0 0 6px !important; } .jend .jsofar { margin-top: 0; padding-top: 0; } .jend ~ .jsay { margin: 8px 0; padding: 6px 14px; } .jtrail:has(+ .jend) { position: static; margin: 0 0 8px; padding-top: 0; }
 .ovl .jend .figb { min-height: 48px; } #pjstage .jend h2 { font-size: 1.3rem; }
+
+/* 教材卡、小測驗、學到什麼：公眾版和課程版共用 */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.qpic { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; padding: 0; } .qpic li { position: relative; margin: 0; border: 2px solid #CFE3EA; border-radius: 16px; background: #EEF6FA; padding: 12px 6px; text-align: center; font-weight: 700; line-height: 1.35; color: #191919; overflow-wrap: anywhere; } .qpic span { display: block; font-size: 2.4rem; line-height: 1.2; } .qpic li + li::before { content: "▸"; position: absolute; left: -13px; top: 50%; transform: translateY(-50%); color: #125FA8; font-size: 1.3rem; z-index: 1; }
+.qcard { border-left: 6px solid #125FA8; padding: 2px 0 2px 14px; margin: 12px 0; } .qcard p { margin: 0 0 8px !important; color: #191919; font-weight: 600; }
+.qopts { display: grid; gap: 10px; margin: 12px 0; } .qopt { display: flex; gap: 14px; align-items: center; width: 100%; min-height: 64px; padding: 10px 14px; border: 2px solid #7A746A; border-radius: 16px; background: #fff; color: #191919; font: inherit; font-weight: 700; text-align: left; line-height: 1.45; cursor: pointer; scroll-margin-top: 7.5rem; } .ovl .qopt { font-size: 1.25rem; } .qopt > b { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #125FA8; color: #125FA8; } .qopt:focus-visible { outline: 4px solid #191919; outline-offset: 2px; }
+.qopt:disabled { cursor: default; opacity: 1; } .qopt.no { background: #F3F0EA; border-style: dashed; font-weight: 500; } .qopt.no > b { border-color: #6B6459; color: #6B6459; } .qopt.ok { background: #EEF7F1; border: 4px solid #2E7D55; padding: 8px 12px; } .qopt.ok > b { background: #2E7D55; border-color: #2E7D55; color: #fff; }
+.qfb { scroll-margin-bottom: 20px; } .qfb p { border-radius: 14px; background: #FFF7DF; border: 2px solid #B07A00; padding: 10px 14px; margin: 0; color: #191919; } .qfb.ok p { background: #EEF7F1; border-color: #2E7D55; } .qfb:focus { outline: none; }
+.jlearn h3 { margin: 0 0 6px; font-size: 1.25rem; } .jlearn ol { margin: 0 0 10px; padding-left: 1.5em; } .jlearn li { margin: 4px 0; color: #191919; } #pjsharetext { white-space: pre-line; }
+.cqbox { margin: 14px 0; } .cqbox .qpic span { font-size: 2rem; }
+html[lang="en"] .jend h2 { margin-bottom: 2px !important; } html[lang="en"] .jend ~ .jsay { margin: 6px 0; padding: 2px 14px; }
 .srcb { background: none; border: 0; font: inherit; text-align: left; text-decoration: underline; cursor: pointer; color: var(--link); font-weight: 700; padding: 12px 0; min-height: 48px; overflow-wrap: anywhere; }
 #srcdlg a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; } #srcdlg .btn.quiet { background: #fff; color: #0F5EA6; border: 2px solid #0F5EA6; }
 #srcdlg.doc { max-width: 900px; width: calc(100% - 16px); max-height: calc(100dvh - 16px); padding: 0 14px 18px; }
@@ -725,7 +736,7 @@ html.big2 { font-size: 125%; } html.big2 .ovl { font-size: 1.1875rem; }
   <p class="ovslogan">走得慢，也能走得涼。</p>
   <div class="ovstats">
    <div class="ovstat"><button class="figb" data-fig="resn">1,496 筆</button><span>臺南有電話的照顧資源</span></div>
-   <div class="ovstat"><button class="figb" data-fig="min3">最多 9 題</button><span>走一趟照護旅程</span></div>
+   <div class="ovstat"><button class="figb" data-fig="min3">最多 9 個選擇</button><span>走一趟照護旅程</span></div>
    <div class="ovstat"><button class="figb" data-fig="st11">11 站</button><span>台南真實照護站</span></div>
   </div>
   <details class="more"><summary>機構與研究入口</summary>
@@ -1445,7 +1456,7 @@ const TALK = ["gate", "pay", "home"];
 const DWELL = 15; /* 每個問答站至少停留秒數 */
 const talked = L => TALK.every(k => L.read.includes(k));
 const votesDone = L => L.votes.mgr !== null && L.votes.gov !== null && (L.votes.mgr && L.votes.gov || L.concession !== null);
-const unlocked = (L, k) => k === "pier" || TALK.includes(k) ? true : k === "hall" ? talked(L) : k === "incident" ? L.proposal !== null && votesDone(L) : false;
+const unlocked = (L, k) => k === "pier" || TALK.includes(k) ? true : k === "hall" ? talked(L) && !cqMiss(cqLine(L)) : k === "incident" ? L.proposal !== null && votesDone(L) && cqOk(cqLine(L), "hall") : false;
 
 /* 角色代碼：紙本角色卡上的代碼，不是密碼 */
 const roleName = r => ({ family: $t("Family", "家屬"), mgr: $t("Home manager", "機構管理者"), gov: $t("Official", "政府官員"), teacher: $t("Teacher", "教師") })[r];
@@ -2149,9 +2160,11 @@ const nextBtn = (attr, label) => `<div class="next"><button class="btn alt" ${at
 const undoBtn = (k, en = "Change this choice", zh = "改選") => `<button class="linkish undo" data-undo="${k}">${$t(en, zh)}</button>`;
 function nextStep(id, L) {
   if (L.at === "gate" && L.fallback === null) return `<p class="wait">${$t("Pick what the family does. The next step opens after that.", "先選家人怎麼做，下一步就會出現。")}</p>`;
+  if (!cqOk(id, L.at)) return `<p class="wait">${$t("Answer the quiz to open the next step.", "答對小測驗，就開下一站。")}</p>`;
   if (L.at === "pier" || TALK.includes(L.at)) {
     const nx = TALK.find(k => !L.read.includes(k) && k !== L.at);
     if (nx) return nextBtn(`data-station="${nx}"`, STATIONS.find(s => s.k === nx).n);
+    if (talked(L) && cqMiss(id)) return nextBtn(`data-station="${cqMiss(id)}"`, STATIONS.find(s => s.k === cqMiss(id)).n);
     if (talked(L)) return nextBtn(`data-station="hall"`, STATIONS.find(s => s.k === "hall").n);
   }
   return "";
@@ -2214,37 +2227,37 @@ function viewIsland() {
   }
   if (L.at === "pier") {
     const a = I.admit[S.caseId], key = KEYF[id];
-    return head + (doneCount() === 0 ? storyCard(S.caseId) : `<details class="more"><summary>${$t("Who this person is", "這位長輩是誰")}</summary>${storyCard(S.caseId)}</details>`) + `<div class="verdict ${a[0]}"><span class="label">${$t(`Can ${esc(c.name)} get in?`, `${esc(c.name)}能入住嗎？`)}</span><strong>${a[1]}</strong><p>${a[2]}</p></div>
+    return head + cqCard(id, "pier") + (doneCount() === 0 ? storyCard(S.caseId) : `<details class="more"><summary>${$t("Who this person is", "這位長輩是誰")}</summary>${storyCard(S.caseId)}</details>`) + `<div class="verdict ${a[0]}"><span class="label">${$t(`Can ${esc(c.name)} get in?`, `${esc(c.name)}能入住嗎？`)}</span><strong>${a[1]}</strong><p>${a[2]}</p></div>
       <div class="facts">${key.map(factRow).join("")}</div>
       <details class="more"><summary>${$t("More facts", "更多數據")} (${I.facts.length - key.length})</summary><div class="facts">${I.facts.filter(f => !key.includes(f)).map(factRow).join("")}</div></details>
       <p class="src">${$t(`intl$ converts local currency using ${srcLink("ppp")}. Bills are not like for like: read what each one includes.`, `國際元（intl$）以${srcLink("ppp")}換算當地貨幣。各地帳單內容不同，請看清楚每項包含什麼。`)}</p>
       ${cmpBlock(id)}
       ${readingBlock(id)}
-      ${nextStep(id, L)}`;
+      ${cqQuiz(id, "pier")}${nextStep(id, L)}`;
   }
   if (I.talk[L.at]) {
     const t = I.talk[L.at], st = STATIONS.find(s => s.k === L.at);
-    return head + `<span class="label">${$t("You asked: ", "你問了：")}${st.n}</span>
+    return head + cqCard(id, L.at) + `<span class="label">${$t("You asked: ", "你問了：")}${st.n}</span>
       <div class="say"><span class="name">${t.who}</span><p>${t.say}</p></div>
       <p class="src">${$t("The person is fictional. Facts: ", "人物為虛構。資料：")}${t.src.map(srcLink).join("; ")}</p>
       ${L.at === "gate" ? fallbackBlock(I, L, c) : `<p class="small">${$t("Whose side is this person on? Keep it in mind for the vote.", "這個人站在誰那一邊？投票時用得上。")}</p>`}
       ${L.at === "home" ? cultureCard(id) : ""}
       ${readingBlock(id, L.at)}
-      ${nextStep(id, L)}`;
+      ${L.at === "gate" && L.fallback === null ? "" : cqQuiz(id, L.at)}${nextStep(id, L)}`;
   }
   if (L.at === "hall") {
     const P = I.propose, ch = L.proposal;
-    if (ch === null) return head + `<p class="small">${$t("You are at a public hearing, speaking for families. Pick one proposal.", "你們在公聽會上代表家屬發言。選一個提案。")}</p><h2>${P.ask}</h2><div class="stack">${P.options.map((o, i) => `<button class="pick" id="opt-${i}" data-propose="${i}"><strong>${o.label}</strong><span>${o.sub}</span>${stChip(o.st)}</button>`).join("")}</div><p class="src">${P.src}</p>`;
+    if (ch === null) return head + cqCard(id, "hall") + `<p class="small">${$t("You are at a public hearing, speaking for families. Pick one proposal.", "你們在公聽會上代表家屬發言。選一個提案。")}</p><h2>${P.ask}</h2><div class="stack">${P.options.map((o, i) => `<button class="pick" id="opt-${i}" data-propose="${i}"><strong>${o.label}</strong><span>${o.sub}</span>${stChip(o.st)}</button>`).join("")}</div><p class="src">${P.src}</p>`;
     const o = P.options[ch];
     return head + `<span class="label">${$t("You proposed", "你提出的方案")}</span><h2>${o.label}</h2>
       <div class="say"><span class="name">${o.who}</span><p>${o.react}</p></div>
       <div class="result">${deltas(o.d)}${stChip(o.st)}<p><b>${$t("Who must agree:", "誰必須同意：")}</b> ${o.agree}</p>${undoBtn("proposal", "Pick another proposal", "換一個提案")}</div><p class="src">${P.src}</p>
       ${readingBlock(id, "hall")}
       ${votesBlock(I, L)}
-      ${votesDone(L) && L.incident === null ? nextBtn(`data-station="incident"`, STATIONS.find(s => s.k === "incident").n) : ""}`;
+      ${votesDone(L) && L.incident === null ? cqQuiz(id, "hall") : ""}${votesDone(L) && L.incident === null && cqOk(id, "hall") ? nextBtn(`data-station="incident"`, STATIONS.find(s => s.k === "incident").n) : ""}`;
   }
   const E = I.incident, ch = L.incident;
-  if (ch === null) return head + `<span class="label">${$t("Incident", "事件")}</span><h2>${E.title}</h2><p>${E.text}</p><div class="stack">${E.options.map((o, i) => `<button class="pick" id="inc-${i}" data-incident="${i}"><strong>${o.label}</strong>${stChip(o.st)}</button>`).join("")}</div><p class="src">${E.src}</p>`;
+  if (ch === null) return head + cqCard(id, "incident") + `<span class="label">${$t("Incident", "事件")}</span><h2>${E.title}</h2><p>${E.text}</p><div class="stack">${E.options.map((o, i) => `<button class="pick" id="inc-${i}" data-incident="${i}"><strong>${o.label}</strong>${stChip(o.st)}</button>`).join("")}</div><p class="src">${E.src}</p>`;
   /* 事件之後：今日新聞，再寫一句缺口才能蓋章 */
   if (L.news) { const n = newsById(L.news), answered = S.book[n.id] !== undefined, ok = L.note.trim().length >= 10;
     return head + `<span class="label">${$t(`Today's news from ${I.name}`, `今日${I.name}新聞`)}</span>` + newsCard(n)
@@ -2252,7 +2265,7 @@ function viewIsland() {
         <div class="next"><button class="btn alt" id="stampbtn" data-do="stamp" ${ok ? "" : "disabled"}>${$t("Stamp your logbook", "在乘車日誌蓋章")} →</button></div>` : ""); }
   const o = E.options[ch], hasNews = NEWS.some(n => n.place === id);
   return head + `<span class="label">${E.title}</span><h2>${o.label}</h2><div class="result"><p>${o.react}</p>${deltas(o.d)}${stChip(o.st)}${undoBtn("incident")}</div><p class="src">${E.src}</p>
-    ${hasNews ? nextBtn(`data-do="islandnews"`, $t(`today's news from ${I.name}`, `今日${I.name}新聞`)) : nextBtn(`data-do="stamp"`, $t("stamp your logbook", "蓋章"))}`;
+    ${readingBlock(id)}${cqQuiz(id, "incident")}${!cqOk(id, "incident") ? "" : hasNews ? nextBtn(`data-do="islandnews"`, $t(`today's news from ${I.name}`, `今日${I.name}新聞`)) : nextBtn(`data-do="stamp"`, $t("stamp your logbook", "蓋章"))}`;
 }
 
 const noteLeft = L => { const k = 10 - L.note.trim().length; return k > 0 ? $t(`${k} more characters to unlock the stamp`, `再寫 ${k} 個字就能蓋章`) : $t("Ready to stamp", "可以蓋章了"); };
@@ -3038,6 +3051,7 @@ function downloadCSV() {
   TAINAN.forEach((T, i) => { if (S.tainan[i] !== null) rows.push([S.group, c.tag, $t("Tainan · ", "台南線 · ") + $t(T.en, T.zh), $t(T.opts[S.tainan[i]].en, T.opts[S.tainan[i]].zh), "", "", "", "", "", "", "", "", ""]); });
   rows.push([]);
   rows.push(["stocks", "budget " + S.stocks.b, "staff_hours " + S.stocks.s, "trust " + S.stocks.t, "score " + score(), "badges " + Object.keys(S.badges || {}).length, "stamps " + doneCount(), "failures " + (S.fails || 0), "position: " + S.pledge]);
+  rows.push(...cqRows());
   dl(`climate-care-routes_${(S.group || "group").replace(/\s+/g, "_")}.csv`, rows.map(r => r.map(csvEsc).join(",")).join("\n"));
 }
 function downloadBoardCSV() {
@@ -3113,6 +3127,9 @@ const OV_EN = {
 "阿榕在碼頭等你。一起走六站，看照顧會斷在哪裡。": "Banyan is waiting at the pier. Walk six stations and see where care breaks.",
 "要找電話、找人幫忙？": "Need a phone number or some help?",
 "機構與研究入口": "For organisations and researchers",
+"最多 9 個選擇": "Up to 9 choices",
+"這是遊戲的提醒，不是規定": "A reminder from this game, not an official rule",
+"國民健康署，2026 年": "Health Promotion Administration, 2026",
 "社會實驗": "Social experiment",
 "照護路徑": "",
 "阿榕陪你走": "Walk with Banyan on",
@@ -3346,6 +3363,41 @@ async function loadContent() {
 const T = a => Array.isArray(a) ? (S.lang === "zh" ? a[0] : (a[1] || a[0])) : (a || "");
 const shareUrl = () => CFG.siteLive ? CFG.canonical : CFG.shareUrl;
 /* 事件：沒有設定端點就只在本頁發出 DOM 事件，不傳送、不存檔；有端點也要先同意 */
+
+/* ===== 課程版每站：教材卡（連閱讀）→ 原本的內容 → 小測驗；答對才開下一站。每條線換一組題目 ===== */
+const CQM = { pier: 0, gate: 1, pay: 5, home: 2, hall: 4, incident: 3 };
+const cqI = id => ["taiwan", "japan", "france"].indexOf(id) % 2;
+const cqGet = (id, k) => QZ() ? QZ()[CQM[k]][cqI(id)] : null;
+const cqZ = q => (S.qz = S.qz || {})[q.id] || { w: [], ok: 0 };
+const cqOk = (id, k) => { const q = cqGet(id, k); return !q || !!cqZ(q).ok; };
+const cqMiss = id => Object.keys(CQM).slice(0, 4).find(k => !cqOk(id, k));
+const cqLine = L => Object.keys(S.log).find(i => S.log[i] === L);
+function cqCard(id, k) {
+  const q = cqGet(id, k); if (!q) return "";
+  const read = !(k === "pier" || k === "incident" ? readsFor(id) : readsFor(id, k)).length ? "" : `<button class="linkish" data-cq="read">${$t("Read the research for this step", "看這一站的研究閱讀")}</button>`;
+  return `<div class="card cqbox"><span class="label">${$t("One thing to know · example from Taiwan", "教材卡・臺灣的例子")}</span>${qPic(q)}<div class="qcard"><p>${T(q.a)}</p><p>${T(q.b)}</p></div>${qSrc(q)}${read}</div>`;
+}
+function cqQuiz(id, k) {
+  const q = cqGet(id, k); if (!q) return ""; const z = cqZ(q);
+  return `<div class="card cqbox" id="cqbox"><span class="label">${z.ok ? $t("Station quiz · done", "小測驗・已答對") : $t("Station quiz · answer it to open the next step", "小測驗・答對就開下一站")}</span><h2>${T(q.q)}</h2>${qOpts(q, z.w, !!z.ok, `data-cq="${id}:${k}:`)}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cq]"); if (!b) return;
+  if (b.dataset.cq === "read") { const d = app.panel.querySelector("details.reading"); if (d) { d.open = true; app.panel.scrollTop += d.getBoundingClientRect().top - app.panel.getBoundingClientRect().top - 8; d.querySelector("summary").focus({ preventScroll: true }); } return; }
+  const [id, k, i] = b.dataset.cq.split(":"), q = cqGet(id, k); if (!q) return; const z = cqZ(q); if (z.ok) return;
+  if (+i === q.ok) { z.ok = 1; track("course_quiz", { q: q.id, axis: q.ax, tries: z.w.length + 1 }); } else if (!z.w.includes(+i)) z.w.push(+i);
+  z.k = k; S.qz[q.id] = z; save(); renderPanel(true);
+  const f = document.getElementById("qfb"); if (f) { f.focus({ preventScroll: true }); const v = (app.panel.querySelector("#cqbox ~ .next") || f).getBoundingClientRect().bottom - app.panel.getBoundingClientRect().bottom; if (v > 0) app.panel.scrollTop += v + 12; }
+});
+/* CSV：每題一列，後面依主軸小計：答對題數、一次就答對、正確率 */
+function cqRows() {
+  const all = (QZ() || []).flat().filter(q => S.qz && S.qz[q.id] && (S.qz[q.id].ok || S.qz[q.id].w.length)); if (!all.length) return [];
+  const one = q => S.qz[q.id].ok && !S.qz[q.id].w.length;
+  return [[], ["quiz_id", "axis", "station", "question", "tries", "correct", "correct_first_try"]].concat(
+    all.map(q => { const z = S.qz[q.id]; return [q.id, q.ax, (STATIONS.find(s => s.k === z.k) || {}).n || "", T(q.q), z.w.length + (z.ok ? 1 : 0), z.ok ? 1 : 0, one(q) ? 1 : 0]; }),
+    [[], ["axis", "questions_answered", "correct_first_try", "first_try_rate"]], [...new Set(all.map(q => q.ax))].map(x => { const d = all.filter(q => q.ax === x && S.qz[q.id].ok).length, y = all.filter(q => q.ax === x && one(q)).length; return [x, d, y, d ? Math.round(100 * y / d) + "%" : ""]; }));
+}
+
 function track(name, props) {
   const ev = { event: name, props: props || {}, lang: S.lang, v: 13 };
   window.dispatchEvent(new CustomEvent("ccr:analytics", { detail: ev }));
@@ -3354,7 +3406,7 @@ function track(name, props) {
 
 /* ===== 數字來源：點數字看出處、年份、狀態 ===== */
 const FIGS = {
-  min3: { s: "ok", t: ["六站，最多 9 題", "6 stations, 9 questions at most"], b: ["一趟最多 9 題，申請長照的路線最多 8 題。每一趟的突發狀況會換。要玩多久，還沒有用真實使用者計時。", "At most 9 questions, or 8 on the application route. The surprise changes each trip. Not yet timed with real users."], n: ["本頁遊戲內容", "This page's game content"], y: 2026 },
+  min3: { s: "ok", t: ["六站，最多 9 個選擇", "6 stations, 9 choices at most"], b: ["一趟最多做 9 個選擇，每站再加一張小卡和一題小測驗。申請長照的路線最多 8 個選擇。每一趟的突發狀況會換。要玩多久，還沒有用真實使用者計時。", "At most 9 choices, or 8 on the application route, plus a short card and one quiz question at each station. The surprise changes each trip. Not yet timed with real users."], n: ["本頁遊戲內容", "This page's game content"], y: 2026 },
   cost: { s: "smp", t: ["今天的代價", "What today cost"], b: ["遊戲規則：每個選項會花掉長輩的體力、家人的時間或錢，一格是一點。體力 4 格算累壞，家人的時間 3 格算快撐不住，花費 4 格算不少。這不是健康評估，也不是實際金額。", "Game rule: each choice uses the older person's energy, family time or money, one dot at a time. Four dots of energy means worn out, three of family time means stretched, four of money means costly. Not a health assessment and not real prices."], n: ["Climate Care Lab 遊戲規則", "Climate Care Lab game rule"], y: 2026 },
   resn: { s: "ok", t: ["1,496 筆照顧資源", "1,496 care contacts"], b: ["臺南市政府 16 份公開名冊裡，有電話的單位。同一個單位做兩種服務，會算兩筆。整理日 2026-12-25；名額和電話會變，請打電話確認。", "Units with a phone number in 16 public registers of Tainan City Government. A unit offering two services counts twice. Compiled 2026-12-25; numbers and vacancies change, so please phone."], n: ["臺南市政府衛生局長期照護科名冊、政府資料開放平臺", "Tainan Health Bureau registers; data.gov.tw"], y: 2026, u: "https://ltc.tainan.gov.tw/" },
   st11: { s: "ok", t: ["11 個站點", "11 stations"], b: ["名稱、地址、電話依政府名單與機構官網查證，查證日 2026-12-24。", "Names, addresses and phones checked against government lists and official sites on 2026-12-24."], n: ["臺南市政府衛生局、社會局名單；機構官網", "Tainan City Health and Social Affairs Bureau lists; official sites"], y: 2026 },
@@ -3448,10 +3500,10 @@ function setOv(m) {
   spkStop();
   if (m === "print") { window.print(); return; }
   if (m === "course") { document.body.classList.remove("ov", ...OVS.map(x => "ov-" + x)); return; }
-  if (m === "last" && PUB.last) { const o = PUB.last.a2, old = !o ? PUB.last : PUB.last.v !== 4 ? { a: pjOld(o) } : null; PJ = { a: old ? {} : Object.assign({}, o), legacy: old, k: "end" }; showOv("pubj"); pjRender(); return; }
+  if (m === "last" && PUB.last) { const o = PUB.last.a2, old = !o ? PUB.last : PUB.last.v !== 4 ? { a: pjOld(o) } : null; PJ = { a: old ? {} : Object.assign({}, o), z: PUB.last.z, legacy: old, k: "end" }; showOv("pubj"); pjRender(); return; }
   if (m === "resume" && PUB.draft) { PJ = pjResume(PUB.draft); showOv("pubj"); pjRender(); return; }
   const el = showOv(m);
-  if (m === "pubj") { PJ = { a: {}, k: "who" }; track("journey_start"); pjRender(); }
+  if (m === "pubj") { PUB.trip = (PUB.trip || 0) + 1; PJ = { a: {}, k: "who", z: {} }; track("journey_start"); pjRender(); }
   if (m === "tnmap") { tnAll(); }
   if (m === "ltc") { LT = []; ltcRender(); }
   if (m === "find") { FD = { n: null, d: null, q: "", more: 1 }; findRender(); }
@@ -3562,10 +3614,10 @@ function pjSayLine() {
   if (p === "ride" && pjFaint(PJ.a)) return $t("There is some shade, but the air is still very hot.", "路上有樹蔭，但氣溫還是很高。");
   const s = pjStep(p, PJ.a); return pjW(T((s.o[PJ.a[p]] || {}).r || s.r));
 }
-function pjDraft() { PUB.draft = { v: 4, a: PJ.a, k: PJ.k }; pubStore(); }
+function pjDraft() { PUB.draft = { v: 4, a: PJ.a, k: PJ.k, z: PJ.z }; pubStore(); }
 /* 舊版玩到一半：只留新舊意思相同的前幾題，從第一個沒答的接著問 */
 function pjResume(d) {
-  if (d.v === 4) return { a: Object.assign({}, d.a), k: d.k };
+  if (d.v === 4) return { a: Object.assign({}, d.a), k: d.k, z: d.z };
   const a = {}; for (let k = "who"; ["who", "where", "ltc", "time", "heat"].includes(k) && d.a[k] !== undefined; k = pjFlow(a).find(q => a[q] === undefined)) a[k] = d.a[k];
   return { a: a, k: pjFlow(a).find(k => a[k] === undefined) };
 }
@@ -3573,7 +3625,8 @@ function pjRender(keep) {
   const st = document.getElementById("pjstage"); if (!st) return;
   if (!DATA) { st.innerHTML = loadMsg(); return; }
   if (PJ.legacy) return pjLegacy(st);
-  if (PJ.k === "end") return pjResult(keep);
+  const G = pjGate(); if (G) return pjTeach(st, G, keep);
+  if (PJ.k === "end") { if (!PJ.shared && PUB.draft && PUB.draft.k === "end" && JSON.stringify(PUB.draft.a) === JSON.stringify(PJ.a)) pjFinish(); return pjResult(keep); }
   if (PJ.k === "ev" || PJ.k === "fv") pjDraw(PJ.a);
   const f = pjFlow(PJ.a), i = f.indexOf(PJ.k), s = pjStep(PJ.k, PJ.a), proxy = PJ.a.who === 2, left = pjLeft(i, f);
   const cur = PJ.a[PJ.k], prog = $t("Question " + (i + 1) + ". " + (left ? left + " more to go." : "This is the last one."), "第 " + (i + 1) + " 題，" + (left ? "還有 " + left + " 題" : "這是最後一題"));
@@ -3584,7 +3637,7 @@ function pjRender(keep) {
     '<h2 id="jq" tabindex="-1">' + pjW(T(PJ.a.who === 0 && s.t0 ? s.t0 : PJ.a.who > 0 && s.te ? s.te : proxy && s.tp ? s.tp : s.t)) + "</h2>" + (s.p ? '<p class="jp">' + pjW(T(s.p)) + "</p>" : "") +
     '<div class="pjopts" role="radiogroup" aria-labelledby="jq">' + s.o.map((o, n) => '<label class="pjopt"><input type="radio" name="jq" value="' + val(o, n) + '"' + (cur === val(o, n) ? " checked" : "") + '><span class="ic" aria-hidden="true">' + o.i + "</span><span>" + pjW(T(o.t)) + (o.s ? "<small>" + pjW(T(o.s)) + "</small>" : "") + "</span></label>").join("") + "</div>";
   if (PJ.k === "time") h += '<details class="more"' + (std ? "" : " open") + "><summary>" + $t("Choose another time", "自己選別的時間") + '</summary><div class="jstep"><button class="btn quiet" data-pj="h-" aria-label="' + $t("One hour earlier", "早一小時") + '">−</button><output id="jhour" aria-live="polite">' + hourTxt(cur === undefined ? 9 : cur) + '</output><button class="btn quiet" data-pj="h+" aria-label="' + $t("One hour later", "晚一小時") + '">＋</button></div></details>';
-  h += '<p class="jerr" id="jerr" role="alert" hidden></p><div class="jnav"><button class="btn go" data-pj="next">' + (left ? $t("Next", "下一題") : $t("See the result", "看結果")) + "</button>" +
+  h += '<p class="jerr" id="jerr" role="alert" hidden></p><div class="jnav"><button class="btn go" data-pj="next">' + (left || PJ.z && !PJ.edit && !(PJ.z[5] || {}).ok ? $t("Next", "下一題") : $t("See the result", "看結果")) + "</button>" +
     (i ? '<button class="btn quiet" data-pj="back">' + $t("Back to the last question", "回上一題") + "</button>" : "") + "</div>";
   if (i > 3) h += '<div class="jsofar"><p>' + fig("cost", $t("Spent so far", "到目前花掉的")) + "</p>" + costHtml(pjCalc(PJ.a)) + "</div>";
   st.innerHTML = h; if (!keep) pjShow(st);
@@ -3593,12 +3646,12 @@ function pjRender(keep) {
 const pjW = s => PJ.a.who === 3 ? s.replace(/長輩/g, "老伴").replace(/([Yy])our elder/g, "$1our partner") : PJ.a.who === 1 && ["ride", "w0", "ask"].includes(PJ.k) ? s.replace(/家人(?=要|又|六點|請假|提早)/g, "你").replace("Family finish work", "You finish work").replace("A family member leaves", "You leave").replace(/^(Someone takes|Family take) time/, "You take time") : s;
 /* 上方的六站進度：走過、目前、下一站；往下捲也看得到。第 6 站「誰付錢」就是結局頁的代價 */
 const PST = () => [$t("Pier", "碼頭"), $t("Can I use it?", "資格檢查站"), $t("Waiting", "等候站"), $t("Surprise", "突發狀況站"), $t("Your say", "大家來評理站"), $t("Who pays?", "誰付錢站")];
-const pjSt = k => k === "re" && PJ.a.heat !== 2 ? 3 : { who: 0, where: 0, ltc: 1, ready: 1, noon: 2, time: 2, heat: 2, re: 2, w2: 2, ride: 2, faint: 3, ev: 3, fv: 3, st: 3, w1: 3, w0: 4, ask: 4, hard: 4 }[k];
+const pjSt = k => k === "re" && PJ.a.heat !== 2 ? 3 : { who: 0, where: 0, ltc: 1, ready: 1, noon: 2, time: 2, heat: 2, re: 2, w2: 2, ride: 2, faint: 3, ev: 3, fv: 3, st: 3, w1: 3, w0: 4, ask: 4, hard: 5 }[k];
 /* 還有幾題：還沒確定的先算最多的，數字只會變少 */
 const pjLeft = (i, f) => (PJ.a.where === undefined || (PJ.a.where === 2 && PJ.a.ride === undefined && PJ.a.heat !== 2) ? 9 : f.length) - i - 1;
-function pjTrail(end) {
-  const n = end ? 5 : pjSt(PJ.k), N = PST();
-  return '<div class="jtrail"><ol aria-hidden="true">' + N.map((x, q) => '<li class="' + (q < n ? "ok" : q === n ? "on" : "") + '">' + (q < n ? "✓" : q + 1) + "</li>").join("") + "</ol><p><b>" + $t("Station " + (n + 1) + ": ", "第 " + (n + 1) + " 站 ") + N[n] + "</b><span>" + (end ? $t("Last station", "最後一站") : $t("Next: ", "下一站：") + N[n + 1]) + "</span></p></div>";
+function pjTrail(end, at) {
+  const n = end ? 5 : at !== undefined ? at : pjSt(PJ.k), N = PST();
+  return '<div class="jtrail"><ol aria-hidden="true">' + N.map((x, q) => '<li class="' + (q < n ? "ok" : q === n ? "on" : "") + '">' + (q < n ? "✓" : q + 1) + "</li>").join("") + "</ol><p><b>" + $t("Station " + (n + 1) + ": ", "第 " + (n + 1) + " 站 ") + N[n] + "</b><span>" + (n === 5 ? $t("Last station", "最後一站") : $t("Next: ", "下一站：") + N[n + 1]) + "</span></p></div>";
 }
 /* hot 流汗、worry 擔心、ok 開心 */
 const pjNow = () => PJ.k === "faint" || pjCalc(PJ.a).risk ? "worry" : ["ride", "re", "w2"].includes(PJ.k) || (PJ.k === "ev" && pjHot(PJ.a)) ? "hot" : PJ.k === "ev" || PJ.k === "fv" ? "worry" : "";
@@ -3615,11 +3668,58 @@ function pjNext() {
   track("journey_step", { step: PJ.k, n: i + 1, of: f.length });
   /* 從結果頁回來改一題：後面還有沒答的才繼續問 */
   pjClean(PJ.a); let n = i + 1; if (PJ.edit) while (n < f.length && PJ.a[f[n]] !== undefined) n++;
-  if (n >= f.length) { PJ.k = "end"; PJ.edit = false; PUB.draft = null; PUB.last = { v: 4, a2: pjKeep(PJ.a) }; PJ.a = Object.assign({}, PUB.last.a2); pubStore(); track("journey_complete", { went: pjCalc(PJ.a).went, days: pjCalc(PJ.a).days }); }
+  if (n >= f.length) { PJ.k = "end"; PJ.edit = false; pjDraft(); }
   else { PJ.k = f[n]; pjDraft(); }
   pjRender();
 }
-function pjBack() { spkStop(); const f = pjFlow(PJ.a), i = f.indexOf(PJ.k); if (i > 0) { PJ.k = f[i - 1]; PJ.edit = false; pjDraft(); pjRender(); } }
+function pjFinish() { PUB.draft = null; PUB.last = { v: 4, a2: pjKeep(PJ.a), z: PJ.z }; PJ.a = Object.assign({}, PUB.last.a2); pubStore(); track("journey_complete", { went: pjCalc(PJ.a).went, days: pjCalc(PJ.a).days }); }
+/* ===== 每站三段：教材卡 → 情境題 → 小測驗。z[站] = { i 第幾組、c 看過卡、w 答錯的選項、ok 答對 }；沒有 z 的舊紀錄照舊玩 ===== */
+const QZ = () => DATA && DATA.journey.quiz;
+function pjPick(n) { /* 挑和這趟最有關的那一組 */
+  const a = PJ.a, fr = pjFresh(a), t = (PUB.trip || 0) % 2;
+  return [t, fr || a.where === 0 ? 0 : 1, fr ? 2 : t, fr ? 1 : 0, fr || a.who === 0 ? 0 : 1, a.where === 0 && !fr ? 0 : 1][n];
+}
+function pjGate() {
+  if (!PJ.z || PJ.edit || PJ.shared || PJ.legacy || !QZ()) return null;
+  const end = PJ.k === "end", s = end ? 5 : pjSt(PJ.k);
+  for (let n = 0; n <= s; n++) { const z = PJ.z[n]; if (!z || !z.c) return { n: n, p: "card" }; if ((n < s || end) && !z.ok) return { n: n, p: "quiz" }; }
+  return null;
+}
+const qPic = q => '<ul class="qpic">' + q.pic.map(x => '<li><span aria-hidden="true">' + x[0] + "</span>" + $t(x[2], x[1]) + "</li>").join("") + "</ul>";
+const qSrc = q => '<p class="jsrc">' + (q.s.u ? $t("Source: ", "來源：") + '<a href="' + q.s.u + '" target="_blank" rel="noopener">' + esc(tr(q.s.n)) + "</a>" : esc(tr(q.s.n))) + "</p>";
+/* at 是按鈕的 data 屬性開頭；公眾版和課程版共用 */
+const qOpts = (q, w, ok, at) => '<div class="qopts">' + q.o.map((o, i) => { const x = w.includes(i), r = ok && i === q.ok; return '<button class="qopt' + (r ? " ok" : x ? " no" : "") + '" ' + at + i + '"' + (x || ok ? " disabled" : "") + '><b aria-hidden="true">' + (r ? "✓" : x ? "✕" : "ABC"[i]) + "</b><span>" + T(o) + (r ? '<span class="vh">' + $t(" (correct)", "（答對了）") + "</span>" : x ? '<span class="vh">' + $t(" (not this one)", "（不是這個）") + "</span>" : "") + "</span></button>"; }).join("") + "</div>" +
+  '<div class="qfb' + (ok ? " ok" : "") + '" id="qfb" tabindex="-1" role="status">' + (ok ? "<p><b>" + $t("Correct.", "答對了。") + "</b> " + T(q.y) + "</p>" : w.length ? "<p><b>" + $t("Not quite. Try again.", "不是這個，再選一次。") + "</b> " + T(q.h) + "</p>" : "") + "</div>";
+function pjTeach(st, G, keep) {
+  const n = G.n, z = PJ.z[n] = PJ.z[n] || { i: pjPick(n), w: [] }, q = QZ()[n][z.i], back = PJ.k === "end" || pjFlow(PJ.a).indexOf(PJ.k) > 0;
+  let h = '<p class="jprog">' + (G.p === "card" ? $t("Before this station: one thing to know", "進站先看一件事") : $t("Before you leave: one quick question", "出站前，小測驗一題")) + "</p>" + pjTrail(false, n);
+  if (G.p === "card") h += '<h2 id="jq" tabindex="-1">' + PST()[n] + "</h2>" + qPic(q) + '<div class="qcard"><p>' + T(q.a) + "</p><p>" + T(q.b) + "</p></div>" + qSrc(q) + '<div class="jnav"><button class="btn go" data-pj="card">' + $t("Got it", "知道了，往下走") + "</button>";
+  else h += '<h2 id="jq" tabindex="-1">' + T(q.q) + "</h2>" + qOpts(q, z.w, false, 'data-pj="quiz:') + '<div class="jnav" id="qnext"><p class="jp">' + $t("A wrong answer costs nothing. Just choose again.", "答錯沒關係，可以再選。") + "</p>";
+  st.innerHTML = h + (back ? '<button class="btn quiet" data-pj="back">' + $t("Back to the last question", "回上一題") + "</button>" : "") + "</div>"; if (!keep) pjShow(st);
+}
+function pjQuiz(i) {
+  const G = pjGate(); if (!G || G.p !== "quiz") return; const n = G.n, z = PJ.z[n], q = QZ()[n][z.i], st = document.getElementById("pjstage"); spkStop();
+  if (i !== q.ok) { if (!z.w.includes(i)) z.w.push(i); }
+  else { z.ok = 1; track("journey_quiz", { q: q.id, axis: q.ax, tries: z.w.length + 1 }); }
+  pjDraft(); st.querySelector(".qopts").remove(); st.querySelector(".qfb").outerHTML = qOpts(q, z.w, !!z.ok, 'data-pj="quiz:');
+  if (z.ok) { document.getElementById("qnext").innerHTML = qSrc(q) + '<button class="btn go" data-pj="gate">' + (n === 5 ? $t("See the result", "看結果") : $t("Next: ", "下一站：") + PST()[n + 1]) + "</button>"; }
+  const fb = document.getElementById("qfb"); fb.focus({ preventScroll: true }); (z.ok ? document.getElementById("qnext") : fb).scrollIntoView({ block: "nearest" });
+}
+/* 這趟學到什麼：先放剛剛答錯的，再放和這趟最有關的，一共三件 */
+function pjLearn(a, c) {
+  const z = PJ.z; if (!z || PJ.shared || !QZ()) return [];
+  const all = [0, 1, 2, 3, 4, 5].filter(n => z[n] && z[n].ok), pref = c.fresh ? [1, 3, 4, 2, 5, 0] : c.risk || c.faint ? [3, 2, 0, 4, 5, 1] : c.worn ? [4, 5, 2, 3, 1, 0] : [2, 3, 5, 1, 4, 0];
+  return pref.filter(n => all.includes(n)).sort((x, y) => (z[y].w.length > 0) - (z[x].w.length > 0)).slice(0, 3).sort((x, y) => x - y).map(n => T(QZ()[n][z[n].i].l));
+}
+function pjTake(a, c) { /* 可以帶走的一個行動 */
+  if (c.scam) return $t("Save 165 and 1966 in your phone.", "把 165 和 1966 存進手機。");
+  if (c.fresh) return $t("Save 1966 in your phone and call on a weekday morning.", "把 1966 存進手機，找一個平日早上打。");
+  if (c.worn && a.who !== 0) return $t("Ask one person today to take the next trip.", "今天就找一個人，說好下次換他陪。");
+  if (a.hard === 0) return a.who === 1 || a.who === 2 ? $t("Find one cool place near your parents’ home.", "查一個爸媽家附近的涼爽地點。") : $t("Find one cool place near home.", "查一個家附近的涼爽地點。");
+  return a.hard === 1 ? $t("Phone once and ask what rides there are nearby.", "打一通電話，問附近有什麼車可以坐。") : $t("Save 1966 in your phone and ask what to prepare.", "把 1966 存進手機，先問申請要準備什麼。");
+}
+function shareAll() { const c = pjCalc(PJ.a), L = pjLearn(PJ.a, c); return shareText() + (L.length ? "\n\n" + $t("Three things from this trip:", "這趟記住三件事：") + "\n" + L.map((x, i) => i + 1 + ". " + x).join("\n") + "\n" + $t("Next: ", "接下來：") + pjTake(PJ.a, c) : ""); }
+function pjBack() { spkStop(); const f = pjFlow(PJ.a), i = PJ.k === "end" ? f.length : f.indexOf(PJ.k); if (i > 0) { PJ.k = f[i - 1]; PJ.edit = false; pjDraft(); pjRender(); } }
 const pjKeep = a => { const o = {}; pjFlow(a).concat("evt").forEach(k => { if (a[k] !== undefined) o[k] = a[k]; }); return o; };
 /* 只改一個答案，哪一個能讓結局變好；改了以後有新題目，就接著問 */
 function pjBetter() {
@@ -3636,7 +3736,7 @@ function pjBetter() {
 function pjTry(k, v) {
   PJ.shared = false; PJ.a = pjSet(PJ.a, k, v); const f = pjFlow(PJ.a), miss = f.find(q => PJ.a[q] === undefined);
   if (miss) { PJ.k = miss; PJ.edit = true; pjDraft(); }
-  else { PJ.a = pjKeep(PJ.a); PUB.last = { v: 4, a2: Object.assign({}, PJ.a) }; pubStore(); }
+  else { PJ.a = pjKeep(PJ.a); PUB.last = { v: 4, a2: Object.assign({}, PJ.a), z: PJ.z }; pubStore(); }
   pjRender();
 }
 function shareText() {
@@ -3692,20 +3792,21 @@ function pjNextHelp(a, c) {
   const first = go => a.hard === 0 ? need("cool", $t("Find a cool place nearby", "找附近的涼爽地點"), go) : a.hard === 1 ? need("ride", $t("Find a ride to the doctor or rehab", "找看病、復健的接送車"), go)
     : c.fresh ? card("apply", $t("See how to apply, step by step", "看申請的四個步驟"), go) : need("start", $t("Find who can arrange care", "找幫忙安排的人"), go);
   const note = a.hard === 1 ? "<p>" + (a.where === 0 && !c.fresh ? $t("These rides are for the doctor, rehab and dialysis. For day care, ask the centre whether it offers a ride.", "這種車只能去看病、復健、洗腎。去日照中心，請問中心有沒有接送。") : $t("These rides are for the doctor, rehab and dialysis only.", "這種車只能去看病、復健、洗腎。")) + "</p>" : "";
-  const said = "<p>" + (c.worn ? $t("Family time ran out today. Share the load first:", "今天家人的時間用太多了，先找人分擔：") : $t("You said the hardest part was “", "你說最難的是「") + optTxt("hard", a.hard) + $t("”. Start here:", "」，先從這裡開始：")) + "</p>";
+  const said = "<p>" + (c.worn ? $t("Family time ran out today. Share the load first:", "今天家人的時間用太多了，先找人分擔：") : $t("First, “", "你想先解決「") + optTxt("hard", a.hard) + $t("”:", "」，先從這裡開始：")) + "</p>";
   if (c.scam) return '<div class="jnav jgo"><p>' + $t("If this really happens, phone the anti-fraud line.", "如果真的遇到，馬上打反詐騙專線。") + '</p><a class="btn go callbtn" href="tel:165">' + $t("Call 165", "打 165") + '</a><a class="btn quiet callbtn" href="tel:1966">' + $t("Call 1966 to check", "打 1966 查證") + "</a></div>";
   const main = go => c.worn ? need("rest", $t("Find support for carers", "找讓家人喘口氣的服務"), go) : first(go), note2 = c.worn ? "" : note;
   if (c.fresh) return '<div class="jnav jgo"><p>' + $t("For real: 1966 answers Monday to Friday, 8:30–12:00 and 1:30–5:30 pm.", "真的要申請：1966 週一到週五有人接，上午 8:30 到 12:00、下午 1:30 到 5:30。") + '</p><a class="btn go callbtn" href="tel:1966">' + $t("Call 1966", "打 1966") + "</a>" + said + main(false) + note2 + "</div>";
   return '<div class="jnav jgo">' + said + main(true) + note2 + [need("day", $t("Find day-care centres near me", "找附近的日照中心")), need("eat", $t("Find community stations near me", "找附近的社區據點")), need("dem", $t("Find dementia care near me", "找失智共照中心、據點"))][a.where] + (a.who === 2 && a.hard !== 2 ? need("start", $t("Care office in your elder’s district", "長輩那一區的照管中心電話")) : "") + "</div>";
 }
 function pjResult(keep) {
-  const st = document.getElementById("pjstage"), a = PJ.a, c = pjCalc(a), f = pjFlow(a), b = pjBetter(), url = shareUrl() + pjHash(), txt = shareText();
+  const st = document.getElementById("pjstage"), a = PJ.a, c = pjCalc(a), f = pjFlow(a), b = pjBetter(), url = shareUrl() + pjHash(), txt = shareAll(), LN = pjLearn(a, c);
   const E = pjEnd(a, c), ttl = E[0], say = E[1];
   const lab = { st: $t("At home", "在家時"), w0: $t("Going home", "回家時"), w1: $t("At the door", "到門口"), w2: $t("Before leaving", "出門前"), ev: $t("Surprise", "突發狀況"), fv: $t("Surprise", "突發狀況"), ltc: $t("Applied?", "申請長照"), ready: $t("Prepare", "先準備"), noon: $t("No answer", "沒人接"), ask: $t("Home visit", "專員來訪"), faint: $t("Dizzy", "頭暈時"), who: $t("Who", "誰去"), where: $t("Where", "去哪裡"), time: $t("When", "幾點"), heat: $t("Hot day", "天氣熱"), re: $t("Next date", "下次"), ride: $t("How", "怎麼去"), hard: $t("Hardest part", "最難的") };
   let h = (PJ.shared ? '<p class="stt chk">' + $t("Shared by family, view only", "家人分享給你看的") + "</p>" : "") +
     pjTrail(true) + '<div class="jend ' + c.tone + '"><h2 tabindex="-1">' + ttl + "</h2>" + pjRoute(a, c) +
     (c.fresh ? "" : '<p class="jres">' + fig("safe", $t("Body safety: ", "身體安全：") + '<b id="rsafe">' + safeTxt(c) + "</b>") + " " + fig("days", $t("Care: ", "照顧：") + '<b id="rcare">' + careTxt(c) + "</b>") + "</p>") + '<div class="jsofar"><p>' + fig("cost", $t("What today cost", "今天的代價")) + "</p>" + costHtml(c) + "</div></div>" +
     '<div class="jsay">' + pjMood(c.tone === "good" ? "ok" : "worry") + "<p>" + say + "</p></div>" + pjNextHelp(a, c);
+  if (LN.length) h += '<div class="mapinfo jlearn"><h3>' + $t("What you learned on this trip", "這趟學到什麼") + "</h3><ol>" + LN.map(x => "<li>" + x + "</li>").join("") + "</ol><p><b>" + $t("One thing to do next: ", "帶走一件事：") + "</b>" + pjTake(a, c) + "</p></div>";
   const tips = pjTips(a, c); if (tips) h += '<h3 class="jtiph">' + $t("In Tainan, you can do this", "剛剛的事，在臺南可以這樣辦") + "</h3>" + tips;
   if (c.faint) h += '<div class="mapinfo"><p><b>' + $t("If this really happens", "如果真的發生") + "</b></p><p>" + $t("Move somewhere cool, loosen clothes, wipe with cool water. Sip water only if fully awake. Cannot be woken or confused: give no water, call 119.", "到涼的地方，鬆開衣服，用涼水擦身體。人清醒才慢慢喝水。叫不醒、講話怪怪的，不要餵水，馬上打 119。") + "</p><p>" + $t("Temperature keeps rising or hard to breathe: call 119. No better after resting: see a doctor.", "體溫一直升高、喘不過氣，也打 119。休息以後沒有比較好，去看醫生。") + '</p><a class="btn quiet callbtn" href="tel:119">' + $t("Call 119", "打 119") + "</a></div>";
   if (b) h += '<div class="mapinfo"><p><b>' + $t("What if you chose “", "如果改成「") + optTxt(b.k, b.v) + $t("”?", "」") + (b.k === "time" && a.heat === 0 ? $t(" (one hour earlier: " + hourTxt(pjHour({ time: b.v, heat: 0 })) + ")", "（提早一小時，" + hourTxt(pjHour({ time: b.v, heat: 0 })) + "出門）") : "") + "</b></p><p>" + (c.fresh ? (c.care !== b.d.care ? $t("Application: ", "申請：") + careTxt(c) + " → " + careTxt(b.d) : $t("The application goes on, and the load is lighter.", "申請一樣往前走，負擔比較輕。")) : [c.safe !== b.d.safe ? $t("Body safety: ", "身體安全：") + safeTxt(c) + " → " + safeTxt(b.d) : "", !b.more && c.care !== b.d.care ? $t("Care: ", "照顧：") + careTxt(c) + " → " + careTxt(b.d) : "", !b.more && c.tone !== "good" && b.d.tone === "good" ? $t("The ending turns green.", "結局會變成綠色。") : ""].filter(Boolean).join("<br>")) + '</p><button class="btn quiet" style="width:100%;margin-top:8px" data-pj="try:' + b.k + ":" + b.v + '">' + (b.more ? $t("Try it and go on", "改改看，接著走") : $t("Try it", "改改看")) + "</button></div>";
@@ -3889,7 +3990,7 @@ function spkVoice() {
 /* 唸目前這個畫面：標題、說明、選項；電話號碼逐字唸 */
 function spkText() {
   const el = document.querySelector(".ovl#" + (OVS.find(m => document.body.classList.contains("ov-" + m)) || "landing"));
-  const q = "h1,h2,h3,p,dt,dd,li,label.pjopt,.dsel span,.lopt,.jcard,.heatbn,a[href^='tel:']", dg = "零一二三四五六七八九";
+  const q = "h1,h2,h3,p,dt,dd,li,label.pjopt,button.qopt,.dsel span,.lopt,.jcard,.heatbn,a[href^='tel:']", dg = "零一二三四五六七八九";
   const say = t => { t = t.replace(/\p{Extended_Pictographic}|\uFE0F|[ⓘ🔒★☆]/gu, " ").replace(/→/g, $t(" to ", "，變成")).replace(/\s+/g, " ").trim(); return S.lang === "zh" ? t.replace(/1966|0\d{1,3}(?:-\d{3,8}){1,2}/g, n => n.replace(/-/g, "").replace(/\d/g, d => dg[d] + " ")) : t.replace(/1966/g, "1 9 6 6"); };
   return [...el.querySelectorAll(q)].filter(x => x.offsetParent !== null && !x.closest(".ovfoot,#tngrid,.jerr,.ovnote,.masccap") && !(x.parentElement.closest(q) && el.contains(x.parentElement.closest(q)))).slice(0, 70).map(x => say(x.innerText)).filter(Boolean).flatMap(t => t.split(/(?<=[。！？])/)).filter(x => x.trim());
 }
@@ -4044,6 +4145,9 @@ document.addEventListener("click", e => {
   const a = x.pj;
   if (a === "next") return pjNext();
   if (a === "back") return pjBack();
+  if (a === "card") { const G = pjGate(); if (G) PJ.z[G.n].c = 1; spkStop(); pjDraft(); return pjRender(); }
+  if (a === "gate") { spkStop(); return pjRender(); }
+  if (/^quiz:\d$/.test(a || "")) return pjQuiz(+a.slice(5));
   if (a === "h-" || a === "h+") { const v = Math.min(16, Math.max(7, (PJ.a.time === undefined ? 9 : PJ.a.time) + (a === "h+" ? 1 : -1))); PJ.a = pjSet(PJ.a, "time", v); pjDraft(); document.getElementById("jhour").textContent = hourTxt(v); document.querySelectorAll('[name="jq"]').forEach(r => { r.checked = +r.value === v; }); document.getElementById("jerr").hidden = true; return; }
   if (a === "copylink") {
     const link = shareUrl() + pjHash(), no = () => { t.textContent = $t("Could not copy", "沒辦法複製，請用 LINE"); };
@@ -4282,7 +4386,7 @@ function navShow(v) {
     if (v.sh && sharedOpen()) { /* 分享連結的結果 */ }
     else {
       const a = Object.keys(PJ.a).length ? PJ.a : (PUB.draft && pjResume(PUB.draft).a) || (PUB.last && PUB.last.v === 4 && PUB.last.a2) || {}, f = pjFlow(a), miss = f.find(k => a[k] === undefined);
-      PJ = { a: Object.assign({}, a), k: v.k === "end" ? (miss || "end") : f.includes(v.k) && (!miss || f.indexOf(v.k) <= f.indexOf(miss)) ? v.k : (miss || "end") };
+      PJ = { z: PJ.z || (PUB.draft ? PUB.draft.z : (PUB.last || {}).z), a: Object.assign({}, a), k: v.k === "end" ? (miss || "end") : f.includes(v.k) && (!miss || f.indexOf(v.k) <= f.indexOf(miss)) ? v.k : (miss || "end") };
       showOv("pubj"); pjRender();
     }
   }

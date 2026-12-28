@@ -415,8 +415,8 @@
   },
   "hard": {
    "t": [
-    "你覺得，哪裡最難？",
-    "What felt hardest?"
+    "這些代價，先解決哪一個最有幫助？",
+    "Which one, if fixed, would ease the cost most?"
    ],
    "o": [
     {
@@ -2762,5 +2762,851 @@
    "fresh": 1,
    "tip": "carer"
   }
+ ],
+ "quiz": [
+  [
+   {
+    "id": "shade",
+    "ax": "MEASURE",
+    "pic": [
+     [
+      "👣",
+      "走 100 步",
+      "100 steps"
+     ],
+     [
+      "🌳",
+      "60 步有陰影",
+      "60 in shade"
+     ],
+     [
+      "📏",
+      "遮蔭率 60%",
+      "Shade: 60%"
+     ]
+    ],
+    "a": [
+     "遮蔭率，是一段路有多少走在陰影下。",
+     "Shade share is how much of a walk is in shadow."
+    ],
+    "b": [
+     "比一比兩條路，就知道哪一條比較不曬。",
+     "Compare two routes to see which has less sun."
+    ],
+    "q": [
+     "走 100 步，有 40 步在陰影下。遮蔭率是多少？",
+     "You walk 100 steps, 40 of them in shade. What is the shade share?"
+    ],
+    "o": [
+     [
+      "100%",
+      "100%"
+     ],
+     [
+      "40%",
+      "40%"
+     ],
+     [
+      "60%",
+      "60%"
+     ]
+    ],
+    "ok": 1,
+    "h": [
+     "數一數，在陰影下的有幾步？",
+     "Count the steps in shade."
+    ],
+    "y": [
+     "100 步裡有 40 步，就是 40%。",
+     "40 out of 100 is 40%."
+    ],
+    "l": [
+     "選路看陰影多不多，不是只看近不近。",
+     "Choose a route by its shade, not only its length."
+    ],
+    "s": {
+     "n": "這是遊戲的提醒，不是規定",
+     "u": ""
+    }
+   },
+   {
+    "id": "air",
+    "ax": "MEASURE",
+    "pic": [
+     [
+      "🌳",
+      "樹蔭",
+      "Shade"
+     ],
+     [
+      "☀️",
+      "擋太陽",
+      "Blocks sun"
+     ],
+     [
+      "🌡️",
+      "氣溫還是高",
+      "Air still hot"
+     ]
+    ],
+    "a": [
+     "樹蔭擋得住太陽，但氣溫還是很高。",
+     "Shade blocks the sun, but the air is still hot."
+    ],
+    "b": [
+     "天氣熱，上午 10 點到下午 2 點少出門。",
+     "On hot days, avoid going out from 10 am to 2 pm."
+    ],
+    "q": [
+     "大熱天中午，路上樹蔭很多。走路去安全嗎？",
+     "It is a very hot noon and the street is shady. Is walking safe?"
+    ],
+    "o": [
+     [
+      "安全，有樹蔭就好",
+      "Yes, shade is enough"
+     ],
+     [
+      "走快一點就安全",
+      "Yes, if you walk fast"
+     ],
+     [
+      "還是危險，氣溫一樣高",
+      "Still risky, the air is just as hot"
+     ]
+    ],
+    "ok": 2,
+    "h": [
+     "樹蔭擋得住熱空氣嗎？",
+     "Can shade stop hot air?"
+    ],
+    "y": [
+     "有樹蔭也會中暑。改早一點，或坐車去。",
+     "You can get heat illness in the shade. Go earlier, or by car."
+    ],
+    "l": [
+     "有樹蔭，氣溫還是高，中午少出門。",
+     "Shade helps, but the air stays hot. Avoid midday."
+    ],
+    "s": {
+     "n": "國民健康署，2026 年",
+     "u": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=577&pid=902&sid=10748"
+    }
+   }
+  ],
+  [
+   {
+    "id": "assess",
+    "ax": "GOVERN",
+    "pic": [
+     [
+      "📞",
+      "打 1966",
+      "Call 1966"
+     ],
+     [
+      "🏠",
+      "專員到家評估",
+      "Home visit"
+     ],
+     [
+      "📝",
+      "一起訂計畫",
+      "Make a plan"
+     ]
+    ],
+    "a": [
+     "打 1966，照管專員會到家裡評估，不用錢。",
+     "Call 1966. A care officer assesses at home, free."
+    ],
+    "b": [
+     "能用多少服務，看評估結果，不是自己填。",
+     "What you can use depends on the assessment."
+    ],
+    "q": [
+     "長輩能用多少長照服務，怎麼決定？",
+     "How is it decided how much care an elder can use?"
+    ],
+    "o": [
+     [
+      "自己填表決定",
+      "You decide on a form"
+     ],
+     [
+      "日照中心決定",
+      "The day centre decides"
+     ],
+     [
+      "照管專員到家裡評估",
+      "A care officer assesses at home"
+     ]
+    ],
+    "ok": 2,
+    "h": [
+     "打 1966 以後，誰會來家裡？",
+     "Who visits after you call 1966?"
+    ],
+    "y": [
+     "專員來看平常的樣子，再決定等級。評估不用錢。",
+     "The officer looks at daily life, then sets the level. It is free."
+    ],
+    "l": [
+     "長照要先評估，打 1966，評估不用錢。",
+     "Care starts with a free assessment. Call 1966."
+    ],
+    "s": {
+     "n": "衛福部 認識長照（廣告單張 PDF），2026 年",
+     "u": "https://www.mohw.gov.tw/dl-102933-bb6a9ed0-3b37-4a82-9577-92ce6b6fecfd.html"
+    }
+   },
+   {
+    "id": "station",
+    "ax": "GOVERN",
+    "pic": [
+     [
+      "🏘️",
+      "社區據點",
+      "Community station"
+     ],
+     [
+      "🚪",
+      "直接去問",
+      "Just ask"
+     ],
+     [
+      "🍱",
+      "活動、共餐",
+      "Activities, lunch"
+     ]
+    ],
+    "a": [
+     "社區據點可以直接去問，不用先申請長照。",
+     "You can go straight to a community station. No application needed."
+    ],
+    "b": [
+     "日照中心就要先評估，2 級以上才能用。",
+     "Day care needs an assessment first, at level 2 or above."
+    ],
+    "q": [
+     "還沒申請長照，明天可以先去問哪裡？",
+     "You have not applied yet. Where can you go and ask tomorrow?"
+    ],
+    "o": [
+     [
+      "附近的社區據點",
+      "A community station nearby"
+     ],
+     [
+      "日照中心的補助名額",
+      "A subsidised day-care place"
+     ],
+     [
+      "到家裡幫忙的居服員",
+      "A home-care worker"
+     ]
+    ],
+    "ok": 0,
+    "h": [
+     "哪一個不用先評估？",
+     "Which one needs no assessment?"
+    ],
+    "y": [
+     "先打電話問哪幾天有開，再出門。",
+     "Phone first to check which days it is open."
+    ],
+    "l": [
+     "還沒申請長照，也能先去社區據點。",
+     "You can go to a community station before applying."
+    ],
+    "s": {
+     "n": "衛福部 認識長照（廣告單張 PDF），2026 年",
+     "u": "https://www.mohw.gov.tw/dl-102933-bb6a9ed0-3b37-4a82-9577-92ce6b6fecfd.html"
+    }
+   }
+  ],
+  [
+   {
+    "id": "hours",
+    "ax": "RESPOND-SUSTAIN",
+    "pic": [
+     [
+      "🌅",
+      "早一點去",
+      "Go early"
+     ],
+     [
+      "☀️",
+      "10 點到 2 點",
+      "10 am to 2 pm"
+     ],
+     [
+      "🏠",
+      "少出門",
+      "Stay in"
+     ]
+    ],
+    "a": [
+     "天氣熱，上午 10 點到下午 2 點少出門。",
+     "On hot days, avoid going out from 10 am to 2 pm."
+    ],
+    "b": [
+     "要等車，就在屋裡或陰涼的地方等。",
+     "If you wait for a ride, wait indoors or in shade."
+    ],
+    "q": [
+     "大熱天，哪個時間最該少出門？",
+     "On a very hot day, when should you avoid going out?"
+    ],
+    "o": [
+     [
+      "早上 8 點",
+      "8 am"
+     ],
+     [
+      "中午 12 點",
+      "12 noon"
+     ],
+     [
+      "晚上 7 點",
+      "7 pm"
+     ]
+    ],
+    "ok": 1,
+    "h": [
+     "太陽最大的是什麼時候？",
+     "When is the sun strongest?"
+    ],
+    "y": [
+     "12 點就在 10 點到 2 點中間，最該避開。",
+     "Noon falls inside 10 am to 2 pm."
+    ],
+    "l": [
+     "天氣熱，上午 10 點到下午 2 點少出門。",
+     "On hot days, avoid 10 am to 2 pm."
+    ],
+    "s": {
+     "n": "國民健康署，2026 年",
+     "u": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=577&pid=902&sid=10748"
+    }
+   },
+   {
+    "id": "next",
+    "ax": "RESPOND-SUSTAIN",
+    "pic": [
+     [
+      "🥵",
+      "太熱不去",
+      "Too hot to go"
+     ],
+     [
+      "📞",
+      "馬上打電話",
+      "Phone now"
+     ],
+     [
+      "📅",
+      "約好下一次",
+      "Set a new date"
+     ]
+    ],
+    "a": [
+     "天太熱，今天不去沒關係。",
+     "If it is too hot, it is fine not to go today."
+    ],
+    "b": [
+     "先約好下一次，照顧才不會斷。",
+     "Set the next date so care does not break."
+    ],
+    "q": [
+     "今天太熱不去了。先做哪一件事？",
+     "Too hot to go today. What comes first?"
+    ],
+    "o": [
+     [
+      "打電話約好下一次",
+      "Phone and set the next date"
+     ],
+     [
+      "等天氣涼了再說",
+      "Wait until it cools down"
+     ],
+     [
+      "等中心打來",
+      "Wait for the centre to phone"
+     ]
+    ],
+    "ok": 0,
+    "h": [
+     "怎樣才知道下次什麼時候去？",
+     "How will you know when you go next?"
+    ],
+    "y": [
+     "日子定了，大家都知道下次什麼時候去。",
+     "With a date set, everyone knows when the next visit is."
+    ],
+    "l": [
+     "今天不去沒關係，先約好下一次。",
+     "Not going today is fine. Set the next date first."
+    ],
+    "s": {
+     "n": "這是遊戲的提醒，不是規定",
+     "u": ""
+    }
+   },
+   {
+    "id": "phone",
+    "ax": "RESPOND-SUSTAIN",
+    "pic": [
+     [
+      "🕗",
+      "上午 8:30–12:00",
+      "8:30–12:00"
+     ],
+     [
+      "🍚",
+      "中午沒人接",
+      "Closed at noon"
+     ],
+     [
+      "🕜",
+      "下午 1:30–5:30",
+      "1:30–5:30 pm"
+     ]
+    ],
+    "a": [
+     "1966 週一到週五有人接。",
+     "1966 answers Monday to Friday."
+    ],
+    "b": [
+     "上午 8:30 到 12:00，下午 1:30 到 5:30。",
+     "8:30 am to 12:00, and 1:30 to 5:30 pm."
+    ],
+    "q": [
+     "中午 12 點半打 1966，沒人接。怎麼辦？",
+     "You call 1966 at 12:30 and nobody answers. What now?"
+    ],
+    "o": [
+     [
+      "不申請了",
+      "Give up"
+     ],
+     [
+      "晚上再打",
+      "Call in the evening"
+     ],
+     [
+      "下午 1:30 以後再打",
+      "Call after 1:30 pm"
+     ]
+    ],
+    "ok": 2,
+    "h": [
+     "看看下午幾點開始有人接？",
+     "What time do they start in the afternoon?"
+    ],
+    "y": [
+     "中午休息，下午 1:30 以後再打。也可以上網申請。",
+     "They close at noon. Call after 1:30 pm, or apply online."
+    ],
+    "l": [
+     "1966 中午沒人接，下午 1:30 以後再打。",
+     "1966 is closed at noon. Call after 1:30 pm."
+    ],
+    "s": {
+     "n": "衛福部長照專區：申請長照服務，2026 年",
+     "u": "https://1966.gov.tw/LTC/cp-6533-70777-207.html"
+    }
+   }
+  ],
+  [
+   {
+    "id": "sos",
+    "ax": "RESPOND-SUSTAIN",
+    "pic": [
+     [
+      "🥵",
+      "頭暈、沒力",
+      "Dizzy, weak"
+     ],
+     [
+      "❄️",
+      "到涼的地方",
+      "Move to a cool place"
+     ],
+     [
+      "🚑",
+      "叫不醒打 119",
+      "No response: 119"
+     ]
+    ],
+    "a": [
+     "頭暈、沒力：到涼的地方，鬆開衣服，用涼水擦身體。",
+     "Dizzy or weak: go somewhere cool, loosen clothes, wipe with cool water."
+    ],
+    "b": [
+     "叫不醒、講話怪怪的：不要餵水，馬上打 119。",
+     "Will not wake or talks strangely: give no water, call 119."
+    ],
+    "q": [
+     "有人熱昏了，叫不醒。先做什麼？",
+     "Someone has collapsed in the heat and will not wake. What first?"
+    ],
+    "o": [
+     [
+      "餵他喝水",
+      "Give water"
+     ],
+     [
+      "打 119",
+      "Call 119"
+     ],
+     [
+      "讓他睡一下",
+      "Let them sleep"
+     ]
+    ],
+    "ok": 1,
+    "h": [
+     "叫不醒，不能餵水，也不能等。",
+     "If they will not wake, give no water and do not wait."
+    ],
+    "y": [
+     "先打 119。等救護車的時候，移到涼的地方，幫他降溫。",
+     "Call 119. While waiting, move them somewhere cool and cool them down."
+    ],
+    "l": [
+     "叫不醒、講話怪怪的：不餵水，打 119。",
+     "Will not wake or talks strangely: no water, call 119."
+    ],
+    "s": {
+     "n": "國民健康署 熱傷害急救 5 步驟（原文寫給兒童，做法摘要），2024 年",
+     "u": "https://www.mohw.gov.tw/cp-16-79099-1.html"
+    }
+   },
+   {
+    "id": "scam",
+    "ax": "RESPOND-SUSTAIN",
+    "pic": [
+     [
+      "☎️",
+      "叫你先匯款",
+      "Asks for money"
+     ],
+     [
+      "✋",
+      "先掛掉",
+      "Hang up"
+     ],
+     [
+      "📞",
+      "自己打 1966",
+      "Call 1966 yourself"
+     ]
+    ],
+    "a": [
+     "長照專員來評估，不用錢。",
+     "A care assessment is free."
+    ],
+    "b": [
+     "要你先匯款、給密碼的：先掛掉，自己打 1966 問。",
+     "Asked for money or a password? Hang up and call 1966 yourself."
+    ],
+    "q": [
+     "有人打來說：先匯錢，才能排長照。怎麼辦？",
+     "A caller says: pay first to get care. What do you do?"
+    ],
+    "o": [
+     [
+      "掛掉，自己打 1966 問",
+      "Hang up and call 1966 yourself"
+     ],
+     [
+      "先匯一點看看",
+      "Send a little first"
+     ],
+     [
+      "把提款卡密碼給他",
+      "Give your bank card password"
+     ]
+    ],
+    "ok": 0,
+    "h": [
+     "評估要不要錢？",
+     "Does an assessment cost money?"
+    ],
+    "y": [
+     "評估不用錢。已經匯款，馬上打 165。",
+     "It is free. If you already paid, call 165 at once."
+    ],
+    "l": [
+     "要先匯款的，先掛掉，自己打 1966 問。",
+     "Asked to pay first? Hang up and call 1966."
+    ],
+    "s": {
+     "n": "刑事警察局、衛福部",
+     "u": "https://www.ey.gov.tw/File/8269A86E915E6245"
+    }
+   }
+  ],
+  [
+   {
+    "id": "truth",
+    "ax": "GOVERN",
+    "pic": [
+     [
+      "🧑‍⚕️",
+      "專員來評估",
+      "Assessment day"
+     ],
+     [
+      "👨‍👩‍👧",
+      "照顧的人在場",
+      "Carer present"
+     ],
+     [
+      "🗣️",
+      "照實說",
+      "Tell it as it is"
+     ]
+    ],
+    "a": [
+     "評估那天，請平常照顧的人在場。",
+     "On assessment day, have the usual carer present."
+    ],
+    "b": [
+     "照平常的樣子說，不用逞強。",
+     "Describe an ordinary day. No need to look strong."
+    ],
+    "q": [
+     "長輩洗澡常要人扶。專員問起，怎麼說？",
+     "Your elder often needs help bathing. What do you tell the officer?"
+    ],
+    "o": [
+     [
+      "都很好，不麻煩",
+      "All fine, no trouble"
+     ],
+     [
+      "照實說，洗澡要人扶",
+      "Say it: help is needed to bathe"
+     ],
+     [
+      "先不要提",
+      "Do not mention it"
+     ]
+    ],
+    "ok": 1,
+    "h": [
+     "專員要知道平常的樣子，才能幫忙。",
+     "The officer needs to know what ordinary days are like."
+    ],
+    "y": [
+     "說出來，專員才知道要安排什麼。",
+     "Saying it lets the officer arrange the right help."
+    ],
+    "l": [
+     "專員來評估，照平常的樣子說，不逞強。",
+     "At the assessment, describe ordinary days as they are."
+    ],
+    "s": {
+     "n": "臺南市長照業務常見 Q&A（114 年 10 月，Word 檔），2025 年",
+     "u": "https://ltc.tainan.gov.tw/upload/Case120251007104743.doc"
+    }
+   },
+   {
+    "id": "respite",
+    "ax": "GOVERN",
+    "pic": [
+     [
+      "😮‍💨",
+      "家人累了",
+      "Carer is tired"
+     ],
+     [
+      "🤝",
+      "有人來接手",
+      "Someone takes over"
+     ],
+     [
+      "☕",
+      "家人休息",
+      "Carer rests"
+     ]
+    ],
+    "a": [
+     "喘息服務，是有人來接手，讓家人休息。",
+     "Respite means someone takes over so family can rest."
+    ],
+    "b": [
+     "評估 2 級以上，請了外籍看護也可以申請。",
+     "For level 2 or above. Homes with a live-in caregiver can apply too."
+    ],
+    "q": [
+     "家裡請了外籍看護，還能申請喘息服務嗎？",
+     "You have a live-in caregiver. Can you still apply for respite?"
+    ],
+    "o": [
+     [
+      "不能",
+      "No"
+     ],
+     [
+      "要先辭掉看護",
+      "Only if the caregiver leaves"
+     ],
+     [
+      "可以，打 1966 問",
+      "Yes, ask 1966"
+     ]
+    ],
+    "ok": 2,
+    "h": [
+     "有看護的家庭，也有累的時候。",
+     "Homes with a caregiver need rest too."
+    ],
+    "y": [
+     "可以申請。先打 1966，問要準備什麼。",
+     "You can. Call 1966 and ask what you need."
+    ],
+    "l": [
+     "請了外籍看護，也能申請喘息服務。",
+     "Homes with a live-in caregiver can apply for respite."
+    ],
+    "s": {
+     "n": "衛福部長照專區：聘僱外看家庭可使用長照服務，2025 年",
+     "u": "https://1966.gov.tw/LTC/cp-6460-69943-207.html"
+    }
+   }
+  ],
+  [
+   {
+    "id": "ride",
+    "ax": "MEASURE",
+    "pic": [
+     [
+      "🚐",
+      "接送一趟 115 元",
+      "NT$115 a trip"
+     ],
+     [
+      "🏛️",
+      "政府補助一部分",
+      "Part subsidised"
+     ],
+     [
+      "👛",
+      "自己付一部分",
+      "You pay part"
+     ]
+    ],
+    "a": [
+     "去日照中心的接送車，一趟 115 元，政府補助一部分。",
+     "A day-care ride is NT$115 a trip, part of it subsidised."
+    ],
+    "b": [
+     "要 2 級以上、住家 10 公里內。自己付多少，看身分。",
+     "For level 2 or above, within 10 km. Your share depends on your status."
+    ],
+    "q": [
+     "日照中心的接送車，錢是誰付的？",
+     "Who pays for the day-care ride?"
+    ],
+    "o": [
+     [
+      "政府和自己，各付一部分",
+      "The government and you, each a part"
+     ],
+     [
+      "全部自己付",
+      "You pay it all"
+     ],
+     [
+      "日照中心全部付",
+      "The centre pays it all"
+     ]
+    ],
+    "ok": 0,
+    "h": [
+     "有補助，但不是全部。",
+     "There is a subsidy, but it is not everything."
+    ],
+    "y": [
+     "打 1966 或問中心：我要付多少？",
+     "Ask 1966 or the centre: how much is my share?"
+    ],
+    "l": [
+     "日照接送有補助，自己付一部分。",
+     "Day-care rides are subsidised. You pay part."
+    ],
+    "s": {
+     "n": "臺南市衛生局，2026 年",
+     "u": "https://ltc.tainan.gov.tw/mode03_02.asp?num=20200207172522&page=1&t=sub"
+    }
+   },
+   {
+    "id": "hidden",
+    "ax": "MEASURE",
+    "pic": [
+     [
+      "💪",
+      "長輩的體力",
+      "Energy"
+     ],
+     [
+      "⏰",
+      "家人的時間",
+      "Family time"
+     ],
+     [
+      "👛",
+      "花的錢",
+      "Money"
+     ]
+    ],
+    "a": [
+     "照顧的代價不只是錢。",
+     "The cost of care is more than money."
+    ],
+    "b": [
+     "還有長輩的體力，和家人請假的時間。",
+     "It is also the elder’s energy and the time family take off."
+    ],
+    "q": [
+     "家人請假陪看病，少領一天薪水。這算代價嗎？",
+     "A family member loses a day’s pay to go to the doctor with you. Is that a cost?"
+    ],
+    "o": [
+     [
+      "不算，家人應該的",
+      "No, family should do it"
+     ],
+     [
+      "算，只是帳單上看不到",
+      "Yes, it just is not on the bill"
+     ],
+     [
+      "只有車錢才算",
+      "Only the fare counts"
+     ]
+    ],
+    "ok": 1,
+    "h": [
+     "少領的錢，是誰付的？",
+     "Who is paying for the lost wage?"
+    ],
+    "y": [
+     "看不到的，也是有人在付。說出來，才能分擔。",
+     "Someone still pays what you cannot see. Say it, and share it."
+    ],
+    "l": [
+     "家人請假少領的錢，也是照顧的代價。",
+     "Lost family wages are a cost of care too."
+    ],
+    "s": {
+     "n": "這是遊戲的提醒，不是規定",
+     "u": ""
+    }
+   }
+  ]
  ]
 }
