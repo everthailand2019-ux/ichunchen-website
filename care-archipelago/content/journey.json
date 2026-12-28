@@ -15,6 +15,15 @@
      "r": [
       "好，我陪你走。",
       "Good. I will walk with you."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "遇到事，自己想辦法",
+      "You solve problems yourself"
      ]
     },
     {
@@ -26,6 +35,15 @@
      "r": [
       "兩個人走，比較安心。",
       "It is safer with two."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人要撥出時間",
+      "A family member gives up time"
      ]
     },
     {
@@ -37,18 +55,47 @@
      "r": [
       "好，你幫忙看，題目裡的「長輩」就是你的家人。",
       "Good. In the questions, “your elder” is your family member."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "人不在旁邊，遇到事要一直接電話",
+      "You are not there, so you take the calls"
+     ]
+    },
+    {
+     "i": "👵",
+     "t": [
+      "我照顧老伴，一起去",
+      "I care for my partner, we go together"
+     ],
+     "r": [
+      "兩個人慢慢來。你自己也要顧好。",
+      "Take it slowly, both of you. Look after yourself too."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "你自己也會累",
+      "You get tired too"
      ]
     }
    ]
   },
   "where": {
    "t": [
-    "今天要去哪裡？",
-    "Where are you going today?"
+    "想去哪裡？",
+    "Where do you want to go?"
    ],
    "tp": [
-    "長輩今天要去哪裡？",
-    "Where is your elder going today?"
+    "長輩想去哪裡？",
+    "Where does your elder want to go?"
    ],
    "o": [
     {
@@ -83,11 +130,30 @@
       "失智共照中心",
       "Dementia care centre"
      ]
+    },
+    {
+     "i": "📋",
+     "t": [
+      "先問長照怎麼申請",
+      "Ask how to apply for care first"
+     ],
+     "s": [
+      "打 1966",
+      "Call 1966"
+     ],
+     "r": [
+      "好，今天不用出門，從打 1966 開始。",
+      "Good. No trip today. We start with a call to 1966."
+     ]
     }
    ],
    "r": [
     "記下來了，就去這裡。",
     "Noted. That is where we go."
+   ],
+   "p": [
+    "據點和共照中心可以直接去問，不用先申請長照。",
+    "You can go straight to a station or a dementia centre. No application needed."
    ]
   },
   "time": {
@@ -106,6 +172,10 @@
      "t": [
       "早上 8 點",
       "8 in the morning"
+     ],
+     "s": [
+      "要早起，但比較涼",
+      "An early start, but cooler"
      ]
     },
     {
@@ -114,6 +184,10 @@
      "t": [
       "早上 10 點",
       "10 in the morning"
+     ],
+     "s": [
+      "不用趕，但開始熱了",
+      "No rush, but it is getting hot"
      ]
     },
     {
@@ -122,8 +196,16 @@
      "t": [
       "中午 12 點",
       "12 noon"
+     ],
+     "s": [
+      "到那裡只剩一點時間",
+      "Little time left when you arrive"
      ]
     }
+   ],
+   "p": [
+    "情境設定：那裡早上 8 點半開門，下午 4 點結束。",
+    "Scenario: the place opens at 8:30 am and closes at 4 pm."
    ]
   },
   "heat": {
@@ -145,6 +227,10 @@
      "r": [
       "提早走，樹蔭比較多。",
       "Leaving early means more shade."
+     ],
+     "s": [
+      "比較涼，太早要等開門",
+      "Cooler, but too early means waiting"
      ]
     },
     {
@@ -154,8 +240,12 @@
       "Go at the planned time"
      ],
      "r": [
-      "那我們多喝水，慢慢走。",
-      "Then drink water and walk slowly."
+      "好，帶水出門，慢慢走。",
+      "Good. Bring water and go slowly."
+     ],
+     "s": [
+      "比較熱",
+      "Hotter"
      ]
     },
     {
@@ -167,6 +257,10 @@
      "r": [
       "不去沒關係，但要先約好下一次。",
       "That is fine. Let us set the next date now."
+     ],
+     "s": [
+      "今天就沒去成",
+      "No visit today"
      ]
     }
    ]
@@ -194,6 +288,15 @@
      "r": [
       "太好了，改到明天，照顧沒有斷。",
       "Great. Tomorrow it is, and care carries on."
+     ],
+     "s": [
+      "家人要重新安排時間",
+      "Family must rearrange their time"
+     ],
+     "c": [
+      0,
+      1,
+      0
      ]
     },
     {
@@ -409,8 +512,13 @@
       "Sit a moment, then keep walking"
      ],
      "r": [
-      "天這麼熱，再走會更危險。今天先不去，請人來接。",
-      "Walking on in this heat is dangerous. Stop for today and ask someone to pick you up."
+      "天這麼熱，再走會更危險。今天先不去，叫計程車或請人來接。",
+      "Walking on in this heat is dangerous. Stop for today. Take a taxi or ask someone to come."
+     ],
+     "c": [
+      1,
+      0,
+      0
      ]
     },
     {
@@ -431,8 +539,13 @@
       "Nearly there, push on"
      ],
      "r": [
-      "忍著走很危險。今天先不去，請人來接。",
-      "Pushing on is dangerous. Stop for today and ask someone to pick you up."
+      "忍著走很危險。今天先不去，叫計程車或請人來接。",
+      "Pushing on is dangerous. Stop for today. Take a taxi or ask someone to come."
+     ],
+     "c": [
+      2,
+      0,
+      0
      ]
     }
    ]
@@ -452,6 +565,15 @@
      "r": [
       "規定很多，不用全懂，打過去有人會說明。",
       "There are many rules. No need to know them all; someone will explain."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "要花很多力氣",
+      "Takes a lot of effort"
      ]
     },
     {
@@ -463,6 +585,11 @@
      "r": [
       "準備好了，問到什麼都答得出來。",
       "All set. You can answer what they ask."
+     ],
+     "c": [
+      0,
+      0,
+      0
      ]
     },
     {
@@ -474,6 +601,15 @@
      "r": [
       "也可以，缺什麼再補。",
       "That works too. Add the details later."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "缺資料，要再打一次",
+      "You may need to call again"
      ]
     }
    ]
@@ -497,6 +633,15 @@
      "r": [
       "好，下午有人接了。",
       "Good. Someone answers in the afternoon."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "要記得，等一小時",
+      "Wait an hour and remember"
      ]
     },
     {
@@ -508,6 +653,15 @@
      "r": [
       "可以，上網也能申請。",
       "Yes, you can apply online too."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "可能要請家人幫忙",
+      "You may need family to help"
      ]
     },
     {
@@ -553,20 +707,2060 @@
      "r": [
       "這樣專員才知道要幫什麼。",
       "Now the care manager knows what help you need."
+     ],
+     "s": [
+      "不好意思也要講",
+      "Say it even if it feels awkward"
      ]
     },
     {
      "i": "👨‍👩‍👧",
      "t": [
-      "請家人一起說",
-      "Ask family to join in"
+      "請家人或鄰居一起說",
+      "Ask family or a neighbour to join in"
      ],
      "r": [
       "家人補充，比較不會漏掉。",
       "Family can add what you miss."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人要請假在場",
+      "Family take time off to be there"
      ]
     }
    ]
+  },
+  "ride0": {
+   "t": [
+    "怎麼去日照中心？",
+    "How do you get to day care?"
+   ],
+   "o": [
+    {
+     "i": "🚐",
+     "t": [
+      "等中心的車來接",
+      "Wait for the centre’s van"
+     ],
+     "r": [
+      "先問中心有沒有車。等車時站在陰涼處。",
+      "Ask whether the centre has a van. Wait in the shade."
+     ],
+     "c": [
+      1,
+      0,
+      1
+     ],
+     "s": [
+      "要先約，付一點車錢",
+      "Book first, small fare"
+     ],
+     "x": {
+      "tip": "daybus"
+     }
+    },
+    {
+     "i": "🛵",
+     "t": [
+      "請家人或鄰居載",
+      "Ask family or a neighbour for a ride"
+     ],
+     "r": [
+      "開口請人幫忙，很好。",
+      "Asking for help is a good move."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人要請假，可能少領薪水",
+      "Someone takes time off and may lose pay"
+     ]
+    },
+    {
+     "i": "👣",
+     "t": [
+      "走過去",
+      "Walk there"
+     ],
+     "r": [
+      "走騎樓，走慢一點，多休息。",
+      "Keep to the arcades, go slowly and rest."
+     ],
+     "c": [
+      2,
+      0,
+      0
+     ],
+     "s": [
+      "不用等車，但越熱越累",
+      "No waiting, but tiring in the heat"
+     ],
+     "x": {
+      "cool": 1
+     }
+    },
+    {
+     "i": "🚕",
+     "t": [
+      "叫計程車",
+      "Take a taxi"
+     ],
+     "r": [
+      "在屋裡等車到了再出去。",
+      "Wait indoors until it arrives."
+     ],
+     "c": [
+      0,
+      0,
+      2
+     ],
+     "s": [
+      "最省力，但不能用敬老卡",
+      "Easy, but the senior card does not cover it"
+     ]
+    },
+    {
+     "i": "♿",
+     "t": [
+      "坐復康巴士",
+      "Take the accessible bus"
+     ],
+     "r": [
+      "第一次要先申請。座位有限，早點訂。",
+      "Apply the first time. Seats are limited, so book early."
+     ],
+     "c": [
+      1,
+      0,
+      1
+     ],
+     "s": [
+      "給坐輪椅、很難走路的人，要已經訂好車",
+      "For wheelchair users who have already booked"
+     ],
+     "x": {
+      "tip": "rehab"
+     }
+    }
+   ]
+  },
+  "ride1": {
+   "t": [
+    "怎麼去據點？",
+    "How do you get to the station?"
+   ],
+   "o": [
+    {
+     "i": "🚌",
+     "t": [
+      "搭公車",
+      "Take the bus"
+     ],
+     "r": [
+      "敬老卡帶了嗎？等車時找有遮陰的地方坐。",
+      "Got your senior card? Find a shaded seat while you wait."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "刷敬老卡免費，但要等車",
+      "Free with a senior card, but you wait"
+     ],
+     "x": {
+      "tip": "card"
+     }
+    },
+    {
+     "i": "🛵",
+     "t": [
+      "請家人或鄰居載",
+      "Ask family or a neighbour for a ride"
+     ],
+     "r": [
+      "開口請人幫忙，很好。",
+      "Asking for help is a good move."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人要請假，可能少領薪水",
+      "Someone takes time off and may lose pay"
+     ]
+    },
+    {
+     "i": "👣",
+     "t": [
+      "走過去",
+      "Walk there"
+     ],
+     "r": [
+      "走騎樓，走慢一點，多休息。",
+      "Keep to the arcades, go slowly and rest."
+     ],
+     "c": [
+      2,
+      0,
+      0
+     ],
+     "s": [
+      "不用等車，但越熱越累",
+      "No waiting, but tiring in the heat"
+     ],
+     "x": {
+      "cool": 1
+     }
+    },
+    {
+     "i": "🚕",
+     "t": [
+      "叫計程車",
+      "Take a taxi"
+     ],
+     "r": [
+      "在屋裡等車到了再出去。",
+      "Wait indoors until it arrives."
+     ],
+     "c": [
+      0,
+      0,
+      2
+     ],
+     "s": [
+      "最省力，但不能用敬老卡",
+      "Easy, but the senior card does not cover it"
+     ]
+    },
+    {
+     "i": "♿",
+     "t": [
+      "坐復康巴士",
+      "Take the accessible bus"
+     ],
+     "r": [
+      "第一次要先申請。座位有限，早點訂。",
+      "Apply the first time. Seats are limited, so book early."
+     ],
+     "c": [
+      1,
+      0,
+      1
+     ],
+     "s": [
+      "給坐輪椅、很難走路的人，要已經訂好車",
+      "For wheelchair users who have already booked"
+     ],
+     "x": {
+      "tip": "rehab"
+     }
+    }
+   ]
+  },
+  "ride2": {
+   "t": [
+    "怎麼去醫院問？",
+    "How do you get to the hospital?"
+   ],
+   "o": [
+    {
+     "i": "🚐",
+     "t": [
+      "坐長照接送車",
+      "Take the long-term care ride"
+     ],
+     "r": [
+      "這種車要七天前約，只能去看病、復健、洗腎。",
+      "Book seven days ahead. For the doctor, rehab and dialysis only."
+     ],
+     "c": [
+      1,
+      0,
+      1
+     ],
+     "s": [
+      "七天前要先約，付一點車錢",
+      "Booked seven days ahead, small fare"
+     ]
+    },
+    {
+     "i": "🛵",
+     "t": [
+      "請家人或鄰居載",
+      "Ask family or a neighbour for a ride"
+     ],
+     "r": [
+      "開口請人幫忙，很好。",
+      "Asking for help is a good move."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人要請假，可能少領薪水",
+      "Someone takes time off and may lose pay"
+     ]
+    },
+    {
+     "i": "👣",
+     "t": [
+      "走過去",
+      "Walk there"
+     ],
+     "r": [
+      "走騎樓，走慢一點，多休息。",
+      "Keep to the arcades, go slowly and rest."
+     ],
+     "c": [
+      2,
+      0,
+      0
+     ],
+     "s": [
+      "不用等車，但越熱越累",
+      "No waiting, but tiring in the heat"
+     ],
+     "x": {
+      "cool": 1
+     }
+    },
+    {
+     "i": "🚕",
+     "t": [
+      "叫計程車",
+      "Take a taxi"
+     ],
+     "r": [
+      "在屋裡等車到了再出去。",
+      "Wait indoors until it arrives."
+     ],
+     "c": [
+      0,
+      0,
+      2
+     ],
+     "s": [
+      "最省力，但不能用敬老卡",
+      "Easy, but the senior card does not cover it"
+     ]
+    },
+    {
+     "i": "♿",
+     "t": [
+      "坐復康巴士",
+      "Take the accessible bus"
+     ],
+     "r": [
+      "第一次要先申請。座位有限，早點訂。",
+      "Apply the first time. Seats are limited, so book early."
+     ],
+     "c": [
+      1,
+      0,
+      1
+     ],
+     "s": [
+      "給坐輪椅、很難走路的人，要已經訂好車",
+      "For wheelchair users who have already booked"
+     ],
+     "x": {
+      "tip": "rehab"
+     }
+    }
+   ]
+  },
+  "w0": {
+   "t": [
+    "中心下午四點結束，家人六點才下班",
+    "The centre closes at 4 pm. Family finish work at 6"
+   ],
+   "p": [
+    "情境設定。實際時間和收費，要問中心。",
+    "A scenario. Ask your centre about hours and charges."
+   ],
+   "o": [
+    {
+     "i": "🏃",
+     "t": [
+      "家人提早下班來接",
+      "A family member leaves work early"
+     ],
+     "r": [
+      "今天接到了。每天都這樣，會很累。",
+      "Picked up today. Doing this daily is hard."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人又要請假",
+      "More time off work"
+     ]
+    },
+    {
+     "i": "🙋",
+     "t": [
+      "問中心能不能晚一點",
+      "Ask the centre to stay later"
+     ],
+     "r": [
+      "先問有沒有延後、要多少錢，再決定。",
+      "Ask whether it is possible and what it costs."
+     ],
+     "c": [
+      0,
+      0,
+      1
+     ],
+     "s": [
+      "可能另外收費",
+      "There may be a charge"
+     ]
+    },
+    {
+     "i": "🏠",
+     "t": [
+      "先送回家，自己等兩小時",
+      "Go home and wait alone for two hours"
+     ],
+     "r": [
+      "不要讓長輩一個人等。先問中心或鄰居。",
+      "Do not leave your elder waiting alone. Ask the centre or a neighbour first."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "一個人在家，有危險",
+      "Alone at home is risky"
+     ],
+     "x": {
+      "risk": 1
+     }
+    }
+   ],
+   "tip": "late"
+  },
+  "w0s": {
+   "t": [
+    "中心下午四點結束，回到家沒有人在",
+    "The centre closes at 4 pm and nobody is home"
+   ],
+   "p": [
+    "情境設定。實際時間和收費，要問中心。",
+    "A scenario. Ask your centre about hours and charges."
+   ],
+   "o": [
+    {
+     "i": "🙋",
+     "t": [
+      "問中心能不能待晚一點",
+      "Ask to stay a little later"
+     ],
+     "r": [
+      "先問有沒有延後、要多少錢，再決定。",
+      "Ask whether it is possible and what it costs."
+     ],
+     "c": [
+      0,
+      0,
+      1
+     ],
+     "s": [
+      "可能另外收費",
+      "There may be a charge"
+     ]
+    },
+    {
+     "i": "🏘️",
+     "t": [
+      "請鄰居或里長傍晚來看一下",
+      "Ask a neighbour to look in at dusk"
+     ],
+     "r": [
+      "有人來看一下，比較安心。",
+      "It is safer when someone looks in."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "要麻煩別人",
+      "You trouble someone"
+     ]
+    },
+    {
+     "i": "📞",
+     "t": [
+      "自己回家，到家打電話報平安",
+      "Go home and phone to say you are safe"
+     ],
+     "r": [
+      "手機帶著，到家就打。沒打，家人就知道要找你。",
+      "Carry a phone and call when home. If you do not, family will know to look for you."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "要自己走完最後一段",
+      "You manage the last stretch alone"
+     ]
+    }
+   ],
+   "tip": "late"
+  },
+  "w0p": {
+   "t": [
+    "你先回家休息，四點要接老伴，膝蓋很痛",
+    "You went home to rest. At 4 pm you must fetch your partner, but your knees hurt"
+   ],
+   "p": [
+    "情境設定。實際時間和收費，要問中心。",
+    "A scenario. Ask your centre about hours and charges."
+   ],
+   "o": [
+    {
+     "i": "🚐",
+     "t": [
+      "請中心的車送老伴回來",
+      "Ask the centre’s van to bring your partner home"
+     ],
+     "r": [
+      "先問中心有沒有車、送到哪裡。",
+      "Ask whether there is a van and where it stops."
+     ],
+     "c": [
+      0,
+      0,
+      1
+     ],
+     "s": [
+      "付一點車錢",
+      "A small fare"
+     ]
+    },
+    {
+     "i": "📱",
+     "t": [
+      "請兒女或鄰居去接",
+      "Ask your children or a neighbour"
+     ],
+     "r": [
+      "開口講，你不用什麼都自己來。",
+      "Ask. You need not do it all yourself."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "要麻煩別人",
+      "Someone gives up time"
+     ]
+    },
+    {
+     "i": "🦯",
+     "t": [
+      "自己慢慢走去接",
+      "Walk there slowly yourself"
+     ],
+     "r": [
+      "你倒下了，兩個人都沒人顧。下次請人接。",
+      "If you go down, no one looks after either of you. Ask someone next time."
+     ],
+     "c": [
+      2,
+      0,
+      0
+     ],
+     "s": [
+      "膝蓋更痛",
+      "Your knees hurt more"
+     ]
+    }
+   ],
+   "tip": "late"
+  },
+  "st": {
+   "t": [
+    "今天在家，中午怎麼辦？",
+    "Home today. What about midday?"
+   ],
+   "p": [
+    "在家也會中暑。冷氣開 26 到 27 度，配電扇。",
+    "Heat can harm you at home too. Set cooling to 26–27°C and use a fan."
+   ],
+   "o": [
+    {
+     "i": "🏘️",
+     "t": [
+      "請家人或鄰居送飯、看一下",
+      "Ask someone to bring lunch and look in"
+     ],
+     "r": [
+      "有人來看一下，最安心。",
+      "Someone looking in is best."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "別人要撥出時間",
+      "Someone gives up time"
+     ]
+    },
+    {
+     "i": "🍱",
+     "t": [
+      "訂便當，開冷氣",
+      "Order lunch and turn on the cooling"
+     ],
+     "r": [
+      "便當到了就吃，記得喝水。",
+      "Eat when it arrives, and drink water."
+     ],
+     "c": [
+      0,
+      0,
+      2
+     ],
+     "s": [
+      "多花飯錢和電費",
+      "Food and electricity cost more"
+     ]
+    },
+    {
+     "i": "🌀",
+     "t": [
+      "隨便吃，開電扇就好",
+      "Eat anything, just use the fan"
+     ],
+     "r": [
+      "在家也會中暑。很熱就開冷氣。",
+      "Heat can harm you at home too. Turn on the cooling."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "省錢，但屋裡很悶熱",
+      "Cheap, but the house gets very hot"
+     ],
+     "x": {
+      "risk": 1
+     }
+    }
+   ]
+  },
+  "ref": {
+   "t": [
+    "先休息。下次怎麼約？",
+    "Rest first. How will you rebook?"
+   ],
+   "p": [
+    "休息以後沒有比較好，去看醫生。",
+    "If you are no better after resting, see a doctor."
+   ],
+   "o": [
+    {
+     "i": "📞",
+     "t": [
+      "今天就打電話，等身體好了再去",
+      "Phone today and go when well"
+     ],
+     "r": [
+      "好，先講好，身體好了就去。",
+      "Good. It is arranged for when you are well."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "要有人幫忙打",
+      "Someone helps you phone"
+     ]
+    },
+    {
+     "i": "📅",
+     "t": [
+      "下星期同一天再說",
+      "Same day next week"
+     ],
+     "r": [
+      "這樣會停七天，請人先打電話關心。",
+      "That is seven days. Ask someone to phone and check in."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "會停七天",
+      "A seven-day gap"
+     ]
+    },
+    {
+     "i": "🤷",
+     "t": [
+      "還沒決定",
+      "Not decided yet"
+     ],
+     "r": [
+      "沒有日期，照顧就停在這裡了。",
+      "With no date, care stops here."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "照顧會停下來",
+      "Care stops"
+     ]
+    }
+   ]
+  },
+  "w1": {
+   "t": [
+    "到了才發現，據點今天沒開",
+    "You arrive, but the station is closed today"
+   ],
+   "p": [
+    "每個據點開的日子不一樣，出門前先打電話。",
+    "Stations open on different days. Phone before you go."
+   ],
+   "o": [
+    {
+     "i": "📞",
+     "t": [
+      "打電話，改去隔壁里的據點",
+      "Phone, then go to the next one"
+     ],
+     "r": [
+      "隔壁里今天有開。慢慢來，不急。",
+      "The next one is open. No hurry."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "多跑一趟，比較累",
+      "An extra trip, more tiring"
+     ]
+    },
+    {
+     "i": "🛵",
+     "t": [
+      "請里長或鄰居載一程",
+      "Ask the village chief or a neighbour for a lift"
+     ],
+     "r": [
+      "開口問，常常就有人幫忙。",
+      "Ask, and someone often helps."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "麻煩人家一下",
+      "Someone gives up time"
+     ]
+    },
+    {
+     "i": "🏠",
+     "t": [
+      "記下開的日子，明天再來",
+      "Note the open days, come tomorrow"
+     ],
+     "r": [
+      "日子記好了，明天先打電話再出門。",
+      "Dates noted. Phone first tomorrow."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "今天沒有活動",
+      "No activity today"
+     ],
+     "x": {
+      "care": 2
+     }
+    }
+   ],
+   "tip": "station"
+  },
+  "w2": {
+   "t": [
+    "要出門了，長輩說：我沒有病，不去",
+    "Time to go. Your elder says: I am not ill, I am not going"
+   ],
+   "t0": [
+    "要出門了，你突然不想去",
+    "Time to go, but you do not feel like it"
+   ],
+   "p": [
+    "不要爭對錯，也不要硬拉。",
+    "Do not argue and do not pull."
+   ],
+   "o": [
+    {
+     "i": "🍵",
+     "t": [
+      "坐下來聊，晚一點再出門",
+      "Sit and talk, leave a little later"
+     ],
+     "r": [
+      "慢慢講，心情好了就願意走。",
+      "Talk slowly. A calmer mood helps."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "要有人陪，花時間",
+      "Someone must stay and take time"
+     ]
+    },
+    {
+     "i": "👋",
+     "t": [
+      "說：你陪我去看醫生好不好",
+      "Say: will you come with me to the doctor?"
+     ],
+     "r": [
+      "換個說法，長輩比較願意出門。可以先請志工幫忙看著。",
+      "Put this way, your elder is more willing. Volunteers can help keep an eye."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "一路要安撫，比較累",
+      "You soothe them all the way"
+     ]
+    },
+    {
+     "i": "📅",
+     "t": [
+      "今天不勉強，打電話改約",
+      "Do not push, phone to rebook"
+     ],
+     "r": [
+      "改好日子了。也可以先由家人去問。",
+      "Rebooked. Family can also go and ask first."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "要再等一次",
+      "Another wait"
+     ],
+     "x": {
+      "care": 2
+     }
+    }
+   ],
+   "tip": "dem"
+  },
+  "w2s": {
+   "t": [
+    "要出門了，你突然不想去",
+    "Time to go, but you do not feel like it"
+   ],
+   "p": [
+    "不想去很平常。先跟一個人說。",
+    "Not wanting to go is normal. Tell one person."
+   ],
+   "o": [
+    {
+     "i": "📱",
+     "t": [
+      "打電話，找家人一起去",
+      "Phone family to come along"
+     ],
+     "r": [
+      "有人陪，比較好開口。",
+      "It is easier to talk with someone there."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人要撥出時間",
+      "Family give up time"
+     ]
+    },
+    {
+     "i": "🍵",
+     "t": [
+      "坐一下，等心情好再去",
+      "Sit a while, go when you feel better"
+     ],
+     "r": [
+      "休息好了，慢慢走。",
+      "Rested now. Take it slowly."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "晚一點出門，比較累",
+      "Leaving later is more tiring"
+     ]
+    },
+    {
+     "i": "📅",
+     "t": [
+      "打電話，改天再去",
+      "Phone and change the day"
+     ],
+     "r": [
+      "改好日子了。",
+      "The new day is set."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "要再等一次",
+      "Another wait"
+     ],
+     "x": {
+      "care": 2
+     }
+    }
+   ],
+   "tip": "dem"
   }
- }
+ },
+ "tips": {
+  "card": {
+   "t": [
+    "設籍臺南、滿 65 歲：刷敬老卡搭市區公車免費（111 路和雙層巴士除外）。只帶身分證要買半票。敬老卡不能搭計程車。",
+    "Registered in Tainan and 65 or over: city buses are free with the senior card (not route 111 or double-deckers). With only an ID card you pay half fare. The card does not cover taxis."
+   ],
+   "src": "臺南市民卡，2026 年",
+   "url": "https://civilcard.tainan.gov.tw/page.asp?mainid=18B11D05-1BD3-44E8-96EB-AF0A1A1E6C5F"
+  },
+  "daybus": {
+   "t": [
+    "長照 2 級以上，住家到日照中心 10 公里內，接送車有補助。一趟 115 元，自己付其中一部分，看身分。",
+    "Level 2 or above and within 10 km: rides between home and day care are subsidised. A trip is NT$115; you pay part of it, depending on your status."
+   ],
+   "src": "臺南市衛生局，2026 年",
+   "url": "https://ltc.tainan.gov.tw/mode03_02.asp?num=20200207172522&page=1&t=sub"
+  },
+  "yellow": {
+   "t": [
+    "公車少的地方有小黃公車：2 個人以上，前一天下午 5 點前打電話約，可以到家附近接。刷敬老卡免費。每條路線的車行不同，先打這支問你那裡有沒有。",
+    "Where buses are few, Tainan has taxi-buses: two or more people, booked by 5 pm the day before, picked up near home. Free with the senior card. Operators differ by route, so ask whether your area is covered."
+   ],
+   "src": "臺南市佳里區公所、社會局",
+   "url": "https://jiali722.tainan.gov.tw/cp.aspx?n=37909",
+   "tel": "063000000",
+   "lab": [
+    "台一大車隊 06-300-0000",
+    "Taxi-bus fleet 06-300-0000"
+   ]
+  },
+  "rehab": {
+   "t": [
+    "坐輪椅或很難走路的人，可以訂復康巴士。第一次要先申請。週一到週五訂車：溪北 06-632-8899、溪南 06-297-5678、永華 06-299-7220。",
+    "Wheelchair users and people who can hardly walk can book the accessible bus. Apply first. Weekday booking: north 06-632-8899, south 06-297-5678, Yonghua 06-299-7220."
+   ],
+   "src": "臺南市社會局，2026 年",
+   "url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21381&s=4378360"
+  },
+  "late": {
+   "t": [
+    "臺南的日照可以有「延長托顧」。每一家的時間和收費不同，參觀時就先問：最晚幾點接？晚接多少錢？",
+    "Day care in Tainan can include extended hours. Times and charges differ, so ask when you visit: how late, and how much?"
+   ],
+   "src": "臺南市衛生局，2026 年",
+   "url": "https://ltc.tainan.gov.tw/mode03_02.asp?num=20111205150628&page=1&t=sub"
+  },
+  "station": {
+   "t": [
+    "每個據點開的日子不一樣。像七股區，有的中午休息，有的週末也開。出門前先打電話問。不用先申請長照。",
+    "Stations keep different days. In Qigu District, some close at noon, some open at weekends. Phone before you go. No long-term care application needed."
+   ],
+   "src": "臺南市七股區公所名冊，2025 年",
+   "url": "https://cigu.tainan.gov.tw/cp.aspx?n=6314"
+  },
+  "dem": {
+   "t": [
+    "長輩不肯看醫生，可以請他陪你去，或說去看睡不好、頭痛。也可以自己先去問。失智症關懷專線：週一到週五，早上 9 點到晚上 9 點。",
+    "If your elder will not see a doctor, ask them to come with you, or say it is about sleep or headaches. You can also go and ask first. Dementia line: weekdays, 9 am to 9 pm."
+   ],
+   "src": "臺北市立聯合醫院、衛福部",
+   "url": "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&sms=87415A8B9CE81B16&s=CB773683A5733229",
+   "tel": "0800474580",
+   "lab": [
+    "失智症關懷專線 0800-474-580",
+    "Dementia line 0800-474-580"
+   ]
+  },
+  "med": {
+   "t": [
+    "慢性病的藥要按時吃，不要自己停。忘了帶或不確定，打電話問藥師或診所。",
+    "Take long-term medicine on time and do not stop on your own. If unsure, phone a pharmacist or clinic."
+   ],
+   "src": "食品藥物管理署，2026 年",
+   "url": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=4&id=t624124"
+  },
+  "carer": {
+   "t": [
+    "照顧的人也需要有人聽。家庭照顧者關懷專線：週一到週五，早上 9 點到下午 6 點。",
+    "Carers need someone to listen too. Family carer line: weekdays, 9 am to 6 pm."
+   ],
+   "src": "衛福部",
+   "url": "https://www.mohw.gov.tw/fp-23-135-1.html",
+   "tel": "0800507272",
+   "lab": [
+    "照顧者專線 0800-507-272",
+    "Carer line 0800-507-272"
+   ]
+  },
+  "respite": {
+   "t": [
+    "家裡有外籍看護，也可以申請喘息服務。先打 1966 問。",
+    "Families with a live-in caregiver can also apply for respite. Ask 1966."
+   ],
+   "src": "衛福部",
+   "url": "",
+   "tel": "1966",
+   "lab": [
+    "打 1966",
+    "Call 1966"
+   ]
+  },
+  "desk": {
+   "t": [
+    "不知道要帶什麼，出門前先打電話問那裡，一次問清楚：身分證、健保卡、要不要印章？",
+    "Not sure what to bring? Phone first and ask in one go: ID card, health card, a seal?"
+   ],
+   "src": "這是提醒，不是規定",
+   "url": ""
+  },
+  "temple": {
+   "t": [
+    "繞境會封路，公車也會改道。出門前看臺南市交通局的公告，或查「大台南公車」。",
+    "Processions close roads and move buses. Check the city transport notices or the Tainan bus app before leaving."
+   ],
+   "src": "臺南市政府",
+   "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8780725"
+  },
+  "scam": {
+   "t": [
+    "接到可疑電話，先掛掉，再打 165 查證。長照評估不用錢，要問長照就自己打 1966。",
+    "Suspicious call? Hang up and check with 165. The care assessment is free; for care questions, call 1966 yourself."
+   ],
+   "src": "刑事警察局、衛福部",
+   "url": "https://www.ey.gov.tw/File/8269A86E915E6245",
+   "tel": "165",
+   "lab": [
+    "打 165",
+    "Call 165"
+   ]
+  }
+ },
+ "cards": [
+  {
+   "id": "paper",
+   "at": 2,
+   "t": [
+    "櫃檯說：還少一份資料",
+    "The desk says one paper is missing"
+   ],
+   "o": [
+    {
+     "i": "🤝",
+     "t": [
+      "請個管員打電話幫忙問",
+      "Ask the case manager to phone"
+     ],
+     "r": [
+      "等了一下，問清楚就進去了。",
+      "A short wait, then you go in."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "要在櫃檯等一下",
+      "A wait at the desk"
+     ]
+    },
+    {
+     "i": "📱",
+     "t": [
+      "請家人拍照傳過來",
+      "Ask family to send a photo"
+     ],
+     "r": [
+      "照片傳來了，今天先進去。",
+      "The photo arrives and you go in."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人要放下手邊的事",
+      "Family stop what they are doing"
+     ]
+    },
+    {
+     "i": "🏠",
+     "t": [
+      "回家拿，明天再來",
+      "Go home and come back tomorrow"
+     ],
+     "r": [
+      "明天帶來。出門前先問要帶什麼。",
+      "Bring it tomorrow. Ask what to bring first."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "今天沒有進去",
+      "You do not get in today"
+     ],
+     "x": {
+      "care": 2
+     }
+    }
+   ],
+   "p": [
+    "情境設定，實際做法依各單位為準。",
+    "A scenario. Real practice depends on each unit."
+   ],
+   "w": {
+    "where": [
+     0,
+     2
+    ]
+   },
+   "tip": "desk"
+  },
+  {
+   "id": "rain",
+   "at": 1,
+   "t": [
+    "突然下大雨",
+    "A sudden downpour"
+   ],
+   "o": [
+    {
+     "i": "🏪",
+     "t": [
+      "到便利商店坐著等雨停",
+      "Wait it out in a convenience store"
+     ],
+     "r": [
+      "坐著等，雨小了再走。",
+      "Sit, and go when it eases."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "要等一陣子",
+      "A long wait"
+     ]
+    },
+    {
+     "i": "🚕",
+     "t": [
+      "改叫計程車",
+      "Switch to a taxi"
+     ],
+     "r": [
+      "在屋簷下等車到。",
+      "Wait under cover."
+     ],
+     "c": [
+      0,
+      0,
+      2
+     ],
+     "s": [
+      "多花車錢",
+      "Extra fare"
+     ]
+    },
+    {
+     "i": "🧥",
+     "t": [
+      "穿雨衣趕快走",
+      "Put on a raincoat and hurry"
+     ],
+     "r": [
+      "下雨地滑，趕路最容易跌倒。",
+      "Wet ground and hurrying cause falls."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "地上很滑",
+      "The ground is slippery"
+     ],
+     "x": {
+      "risk": 1
+     }
+    }
+   ],
+   "w": {
+    "ride": [
+     0,
+     2
+    ]
+   },
+   "tip": "yellow"
+  },
+  {
+   "id": "late",
+   "at": 1,
+   "t": [
+    "過了 20 分鐘，車還沒來",
+    "Twenty minutes on, no vehicle yet"
+   ],
+   "o": [
+    {
+     "i": "🪑",
+     "t": [
+      "找地方坐，再等等",
+      "Find a seat and wait"
+     ],
+     "r": [
+      "坐著等，車來了。",
+      "You sit, and it comes."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "站久了會累",
+      "Tiring"
+     ]
+    },
+    {
+     "i": "📱",
+     "t": [
+      "打電話請家人來載",
+      "Phone family for a lift"
+     ],
+     "r": [
+      "家人來了，先謝謝他。",
+      "Family arrive. Thank them."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人要臨時出來",
+      "Family drop everything"
+     ]
+    },
+    {
+     "i": "🚕",
+     "t": [
+      "不等了，叫計程車",
+      "Stop waiting, take a taxi"
+     ],
+     "r": [
+      "多花一點錢，少站一點。",
+      "More money, less standing."
+     ],
+     "c": [
+      0,
+      0,
+      2
+     ],
+     "s": [
+      "多花車錢",
+      "Extra fare"
+     ]
+    }
+   ],
+   "w": {
+    "ride": [
+     0
+    ]
+   },
+   "tip": "yellow"
+  },
+  {
+   "id": "med",
+   "at": 1,
+   "t": [
+    "走到一半，想起藥沒帶",
+    "Halfway there, you remember the medicine"
+   ],
+   "o": [
+    {
+     "i": "🔙",
+     "t": [
+      "回家拿藥",
+      "Go back for it"
+     ],
+     "r": [
+      "拿到了。下次前一晚就放進包包。",
+      "Got it. Pack it the night before."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "多走一趟",
+      "An extra trip"
+     ]
+    },
+    {
+     "i": "🛵",
+     "t": [
+      "請家人或鄰居送來",
+      "Ask someone to bring it"
+     ],
+     "r": [
+      "藥送到了，照時間吃。",
+      "It arrives in time."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "麻煩人家跑一趟",
+      "Someone makes a trip"
+     ]
+    },
+    {
+     "i": "🤷",
+     "t": [
+      "少吃一次沒關係",
+      "Skipping one is fine"
+     ],
+     "r": [
+      "不要自己停藥。打電話問藥師或診所。",
+      "Do not skip on your own. Phone a pharmacist or clinic."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "不省這個比較好",
+      "Not worth saving"
+     ],
+     "x": {
+      "risk": 1
+     }
+    }
+   ],
+   "w": {},
+   "tip": "med"
+  },
+  {
+   "id": "arcade",
+   "at": 1,
+   "t": [
+    "騎樓停滿機車，地又高高低低",
+    "The arcade is full of scooters and uneven"
+   ],
+   "o": [
+    {
+     "i": "🐢",
+     "t": [
+      "慢慢繞過去",
+      "Go round slowly"
+     ],
+     "r": [
+      "慢一點沒關係，看好腳下。",
+      "Slow is fine. Watch your step."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "多花力氣",
+      "More effort"
+     ]
+    },
+    {
+     "i": "🙋",
+     "t": [
+      "請店家幫忙移車、扶一下",
+      "Ask the shop to move a scooter and help"
+     ],
+     "r": [
+      "店家出來幫忙，路就通了。",
+      "They help, and the way is clear."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "麻煩別人一下",
+      "Someone gives a hand"
+     ]
+    },
+    {
+     "i": "🛣️",
+     "t": [
+      "走到馬路上比較快",
+      "Step into the road, it is faster"
+     ],
+     "r": [
+      "走在車道上很危險，寧可慢慢繞。",
+      "Walking in traffic is dangerous."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "車子很近",
+      "Traffic is close"
+     ],
+     "x": {
+      "risk": 1
+     }
+    }
+   ],
+   "w": {
+    "ride": [
+     2
+    ]
+   },
+   "tip": "rehab"
+  },
+  {
+   "id": "temple",
+   "at": 1,
+   "t": [
+    "廟會繞境，前面封路",
+    "A temple procession has closed the road"
+   ],
+   "o": [
+    {
+     "i": "👣",
+     "t": [
+      "在路口下車，走進去",
+      "Get out and walk the rest"
+     ],
+     "r": [
+      "人多，走旁邊，慢慢走。",
+      "It is crowded. Keep to the side and go slowly."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "要走一段，中午很危險",
+      "A walk, dangerous at midday"
+     ],
+     "x": {
+      "walk": 1
+     }
+    },
+    {
+     "i": "🔄",
+     "t": [
+      "繞遠路過去",
+      "Take the long way round"
+     ],
+     "r": [
+      "繞了一圈，還是到了。",
+      "A long way round, but you arrive."
+     ],
+     "c": [
+      0,
+      0,
+      1
+     ],
+     "s": [
+      "多花車錢",
+      "Extra cost"
+     ]
+    },
+    {
+     "i": "📅",
+     "t": [
+      "今天先回家，改約明天",
+      "Go home, rebook for tomorrow"
+     ],
+     "r": [
+      "約好明天了，照顧沒有斷。",
+      "Rebooked for tomorrow."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "今天沒去成",
+      "No visit today"
+     ],
+     "x": {
+      "care": 2
+     }
+    }
+   ],
+   "w": {
+    "ride": [
+     0,
+     1,
+     3
+    ]
+   },
+   "tip": "temple"
+  },
+  {
+   "id": "work",
+   "at": 1,
+   "t": [
+    "公司打來，要你馬上回去",
+    "Work phones: you must go back"
+   ],
+   "o": [
+    {
+     "i": "📝",
+     "t": [
+      "你請假，陪到底",
+      "You take leave and stay"
+     ],
+     "r": [
+      "今天有人陪。也要想想下一次怎麼辦。",
+      "Company today. Think about next time too."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "少半天，可能少領薪水",
+      "Half a day gone, and maybe the pay"
+     ]
+    },
+    {
+     "i": "🤝",
+     "t": [
+      "拜託那裡的人先接手",
+      "Ask the staff there to take over"
+     ],
+     "r": [
+      "先打電話講好，請人在門口接。",
+      "Phone ahead so someone meets them at the door."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "長輩要自己走進去",
+      "Your elder walks in alone"
+     ]
+    },
+    {
+     "i": "🏠",
+     "t": [
+      "一起回家，明天再去",
+      "Go home together, try tomorrow"
+     ],
+     "r": [
+      "約好明天了，照顧沒有斷。",
+      "Rebooked for tomorrow."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "今天沒去成",
+      "No visit today"
+     ],
+     "x": {
+      "care": 2
+     }
+    }
+   ],
+   "w": {
+    "who": [
+     1
+    ],
+    "ride": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "tip": "carer"
+  },
+  {
+   "id": "auntie",
+   "at": 1,
+   "t": [
+    "隔壁阿姨說：我陪你一起去",
+    "A neighbour says: I will come with you"
+   ],
+   "o": [
+    {
+     "i": "🤗",
+     "t": [
+      "好啊，麻煩你了",
+      "Yes please, thank you"
+     ],
+     "r": [
+      "有伴一起走，輕鬆很多。",
+      "Much easier with company."
+     ],
+     "c": [
+      -1,
+      0,
+      0
+     ],
+     "s": [
+      "路上有伴，不那麼累",
+      "Company makes it easier"
+     ],
+     "x": {
+      "free": 1
+     }
+    },
+    {
+     "i": "📒",
+     "t": [
+      "留電話，請阿姨有事幫忙聯絡",
+      "Swap numbers in case of trouble"
+     ],
+     "r": [
+      "多一個人可以聯絡，家人比較放心。",
+      "One more person to call. Family feel easier."
+     ],
+     "c": [
+      0,
+      -1,
+      0
+     ],
+     "s": [
+      "家人可以少跑一趟",
+      "Family need not rush over"
+     ],
+     "x": {
+      "free": 1
+     }
+    },
+    {
+     "i": "🙅",
+     "t": [
+      "不用啦，不好意思麻煩你",
+      "No, I could not trouble you"
+     ],
+     "r": [
+      "謝謝他。下次可以試著答應。",
+      "Thank them. Next time, try saying yes."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "自己來，比較累",
+      "You manage alone, more tiring"
+     ],
+     "x": {
+      "free": 1
+     }
+    }
+   ],
+   "w": {}
+  },
+  {
+   "id": "helper",
+   "at": 1,
+   "t": [
+    "家裡的看護今天休假",
+    "The live-in caregiver has the day off"
+   ],
+   "o": [
+    {
+     "i": "📝",
+     "t": [
+      "再找一個家人來幫忙",
+      "Find another family member to help"
+     ],
+     "r": [
+      "今天有人幫忙。下次可以早點問喘息服務。",
+      "Covered today. Ask early about respite next time."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人要撥出時間",
+      "Someone gives up time"
+     ]
+    },
+    {
+     "i": "🐢",
+     "t": [
+      "慢慢來，多休息",
+      "Go slowly and rest often"
+     ],
+     "r": [
+      "多坐、多休息，手機帶在身上。",
+      "Rest often and carry a phone."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "少一個人扶，比較累",
+      "One less person to lean on"
+     ]
+    },
+    {
+     "i": "📞",
+     "t": [
+      "改約明天，順便問喘息服務",
+      "Rebook, and ask about respite"
+     ],
+     "r": [
+      "請了看護，也可以問喘息服務。打 1966。",
+      "Families with a caregiver can ask about respite too. Call 1966."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "今天沒去成",
+      "No visit today"
+     ],
+     "x": {
+      "care": 2
+     }
+    }
+   ],
+   "w": {
+    "who": [
+     1,
+     2
+    ]
+   },
+   "tip": "respite"
+  },
+  {
+   "id": "scam",
+   "at": 1,
+   "t": [
+    "有人打來：先匯保證金，才能排長照",
+    "A caller says: pay a deposit to join the care queue"
+   ],
+   "o": [
+    {
+     "i": "💸",
+     "t": [
+      "怕沒名額，先匯過去",
+      "Pay now, in case places run out"
+     ],
+     "r": [
+      "評估不用錢。叫你先匯款，就是警訊。",
+      "Assessments are free. Being told to pay first is a warning sign."
+     ],
+     "c": [
+      0,
+      0,
+      3
+     ],
+     "s": [
+      "錢可能拿不回來",
+      "You may not get it back"
+     ],
+     "x": {
+      "scam": 1
+     }
+    },
+    {
+     "i": "📵",
+     "t": [
+      "掛掉，自己打 1966 問",
+      "Hang up and call 1966 yourself"
+     ],
+     "r": [
+      "做得好。自己打 1966，最準。",
+      "Well done. Calling 1966 yourself is safest."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "多打一通電話",
+      "One more call"
+     ]
+    },
+    {
+     "i": "👨‍👩‍👧",
+     "t": [
+      "先不答應，問過家人再說",
+      "Say no for now and ask family"
+     ],
+     "r": [
+      "家人一看就說：這是詐騙。",
+      "Family say at once: it is a scam."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "家人幫忙看一下",
+      "Family take a look"
+     ]
+    }
+   ],
+   "fresh": 1,
+   "tip": "scam"
+  },
+  {
+   "id": "wait",
+   "at": 1,
+   "t": [
+    "還在等評估，這幾天沒人顧",
+    "Still waiting for the visit, and no one is free"
+   ],
+   "o": [
+    {
+     "i": "👨‍👩‍👧",
+     "t": [
+      "家人輪流請假",
+      "Family take turns off work"
+     ],
+     "r": [
+      "先撐過這幾天，也要輪流休息。",
+      "Get through these days, and take turns resting."
+     ],
+     "c": [
+      0,
+      2,
+      0
+     ],
+     "s": [
+      "家人很累",
+      "Tiring for family"
+     ]
+    },
+    {
+     "i": "💰",
+     "t": [
+      "先自己付錢請人",
+      "Pay for help yourself for now"
+     ],
+     "r": [
+      "可以，但先打 1966 問：這筆能不能補助？",
+      "You can, but ask 1966 first whether it may be covered."
+     ],
+     "c": [
+      0,
+      0,
+      2
+     ],
+     "s": [
+      "這筆錢不一定能退",
+      "It may not be refunded"
+     ]
+    },
+    {
+     "i": "🤸",
+     "t": [
+      "白天先去附近的據點",
+      "Use a nearby community station by day"
+     ],
+     "r": [
+      "據點不用先評估，打電話問就可以。",
+      "No assessment needed. Just phone and ask."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "要自己走過去",
+      "You get there yourself"
+     ]
+    }
+   ],
+   "fresh": 1,
+   "tip": "station"
+  },
+  {
+   "id": "brother",
+   "at": 1,
+   "t": [
+    "親戚說：請外人照顧，不孝",
+    "A relative says: hiring outsiders is not filial"
+   ],
+   "o": [
+    {
+     "i": "🍵",
+     "t": [
+      "找一天，全家坐下來談",
+      "Set a day to talk it over together"
+     ],
+     "r": [
+      "把誰做什麼寫下來，比較不會吵。",
+      "Writing down who does what helps."
+     ],
+     "c": [
+      0,
+      1,
+      0
+     ],
+     "s": [
+      "要喬大家的時間",
+      "Finding a time for everyone"
+     ]
+    },
+    {
+     "i": "🗣️",
+     "t": [
+      "請專員來的時候一起說明",
+      "Ask the care manager to explain"
+     ],
+     "r": [
+      "有人說明，親戚比較聽得進去。",
+      "An outsider’s explanation often helps."
+     ],
+     "c": [
+      1,
+      0,
+      0
+     ],
+     "s": [
+      "那天要說很多話",
+      "A long day of talking"
+     ]
+    },
+    {
+     "i": "🛑",
+     "t": [
+      "算了，先不要申請",
+      "Drop the application for now"
+     ],
+     "r": [
+      "申請停下來了，幫忙也不會來。",
+      "The application stops, and no help comes."
+     ],
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "s": [
+      "又回到原來的樣子",
+      "Back to how it was"
+     ],
+     "x": {
+      "care": 0
+     }
+    }
+   ],
+   "fresh": 1,
+   "tip": "carer"
+  }
+ ]
 }

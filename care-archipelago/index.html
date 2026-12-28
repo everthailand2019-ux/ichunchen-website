@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <title>Climate Care Routes｜照護路徑</title>
-<meta name="description" content="天氣熱、要等車、要辦手續，照顧還接得上嗎？跟阿榕走一趟，3 分鐘看看路會斷在哪裡。">
+<meta name="description" content="天氣熱、要等車、要辦手續，照顧還接得上嗎？跟阿榕走一趟，看看路會斷在哪裡。">
 <link rel="canonical" href="https://ichunchen.org/care-archipelago/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Climate Care Routes｜照護路徑">
 <meta property="og:title" content="阿榕陪你走不斷線的路｜照護路徑">
-<meta property="og:description" content="天氣熱、要等車、要辦手續，照顧還接得上嗎？跟阿榕走一趟，3 分鐘看看路會斷在哪裡。">
+<meta property="og:description" content="天氣熱、要等車、要辦手續，照顧還接得上嗎？跟阿榕走一趟，看看路會斷在哪裡。">
 <meta property="og:url" content="https://ichunchen.org/care-archipelago/">
 <meta property="og:image" content="https://ichunchen.org/care-archipelago/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,6 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="image" href="mascot-sm.webp">
 <link rel="preload" as="fetch" crossorigin href="config.json">
 <link rel="preload" as="fetch" crossorigin href="content/journey.json">
 <link rel="preload" as="fetch" crossorigin href="content/ltc.json">
@@ -646,6 +645,29 @@ html.big .ovl { font-size: 1.1875rem; }
 .jroute .todo i { background: #fff; border-color: #6B6459; } .jroute .stop i { background: #B5472A; border-color: #B5472A; }
 .jres { display: flex; flex-wrap: wrap; gap: 0 16px; } .jgo > p { margin: 0; } .jgo .callbtn { margin-top: 0; }
 .qrrow { display: flex; align-items: center; gap: 14px; margin-top: 14px; } @media (max-width: 700px) { .qrrow { display: none; } }
+/* 碼頭開場 */
+#landing .ovhero.pier { position: relative; overflow: hidden; border-radius: 22px; background: #FDF6E9; border: 2px solid #CFE3EA; padding: 16px 16px 0; display: block; } .piersc { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 110px; } .piertx { position: relative; padding: 0 0 100px; } .pier .ovlede { margin: 6px 0 0; padding-right: 128px; }
+#landing .pier .ovmasc { position: absolute; right: 12px; bottom: 25px; width: 128px; background: none; border: 0; padding: 0; margin: 0; } .pier .ovmasc img { border-radius: 0; } @media (min-width: 641px) { #landing .pier .ovmasc { right: 60px; width: 176px; } .pier .ovlede { padding-right: 215px; } .piersc { height: auto; aspect-ratio: 400 / 110; } .piertx { padding-bottom: 150px; } #landing .pier .ovmasc { bottom: 44px; } }
+.pierbtn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.4em), 1fr)); gap: 10px; margin: 12px 0 4px; } .pierbtn .btn { min-height: 76px; padding: 8px 10px; line-height: 1.35; } .pierbtn small { display: block; font-size: 1.125rem !important; font-weight: 500; }
+@media (max-width: 400px) and (max-height: 760px) { .ovhero.pier .piertx { padding-bottom: 78px; } .piersc { height: 78px; } #landing .ovhero.pier { padding-top: 10px; } #landing .pier .ovmasc { bottom: 17px; width: 112px; } .pier .ovlede { padding-right: 112px; line-height: 1.5; } .pierbtn { gap: 8px; margin-top: 8px; } .pierbtn .btn { min-height: 68px; } }
+/* 六站進度地圖、代價點數、阿榕的樣子 */
+.jtrail { position: sticky; top: 0; z-index: 3; background: #fff; border-bottom: 2px solid var(--rule); margin: 4px 0 14px; padding: 6px 0; } .jtrail ol { list-style: none; position: relative; display: flex; justify-content: space-between; margin: 0; padding: 0; } .jtrail ol::before { content: ""; position: absolute; left: 6px; right: 6px; top: 13px; border-top: 4px dashed #8A8172; }
+.ovl .jtrail li { position: relative; width: 30px; height: 30px; margin: 0; border-radius: 50%; border: 3px solid #6B6459; background: #fff; color: #191919; box-sizing: border-box; font-size: 16px !important; font-weight: 800; line-height: 24px; text-align: center; } .ovl .jtrail li.ok { background: #2E7D55; border-color: #2E7D55; color: #fff; } .ovl .jtrail li.on { background: #125FA8; border-color: #125FA8; color: #fff; box-shadow: 0 0 0 4px #BBD7F2; }
+.jtrail p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin: 6px 0 0 !important; line-height: 1.4; color: #191919; } .pjopt, [data-pj="next"], [data-pj="back"] { scroll-margin-top: 7.5rem; }
+.pjin .jtrail li.on { animation: jgo .5s ease-out; } @keyframes jgo { from { transform: scale(.5); } to { transform: none; } } @media (prefers-reduced-motion: reduce) { .pjin .jtrail li.on { animation: none; } }
+.jev { margin: 0 0 8px !important; } .jev b { display: inline-block; background: #FFE9B8; border: 2px solid #B07A00; border-radius: 99px; padding: 2px 14px; color: #191919; }
+.jmood { position: relative; flex: none; line-height: 0; } .jmood b { position: absolute; right: -8px; top: -6px; font-size: 24px; line-height: 1; }
+.jsofar { border-top: 2px solid var(--rule); margin-top: 14px; padding-top: 4px; } .jend .jsofar { border-color: rgba(0,0,0,.18); margin-top: 6px; } .jsofar > p { margin: 0 !important; }
+.jcost p { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; margin: 2px 0 !important; color: #191919; line-height: 1.4; } .jcost p > b { min-width: 6em; } .jcost .dots { display: flex; gap: 5px; } .jcost .dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #6B6459; background: #fff; box-sizing: border-box; } .jcost .dots i.on { background: #125FA8; border-color: #125FA8; } .jcost .over .dots i.on { background: #B5472A; border-color: #B5472A; } .jcost .over { font-weight: 800; }
+.jtiph { font-size: 1.25rem; margin: 18px 0 6px; } .jtip p { margin: 0 0 6px !important; } .jtip .btn { width: 100%; } .jtip .jsrc { font-size: 1.125rem; margin: 6px 0 0 !important; } .jend, .jroute span { overflow-wrap: anywhere; }
+.cities a, .cities b { flex-direction: column; justify-content: center; line-height: 1.3; } .cities small { font-size: 1.125rem !important; font-weight: 500; }
+html.big2 { font-size: 125%; } html.big2 .ovl { font-size: 1.1875rem; }
+.jtip .jsrc a { display: inline-block; min-height: 48px; padding: 10px 0; color: var(--link); }
+#pjstage h2 { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 結局：進度列在上面，結果排緊一點，第一屏看得到下一步 */
+.jend .jres { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 2px 0 0; } .jend { padding: 8px 14px; } .jend h2 { margin: 0 0 6px !important; } .jend .jsofar { margin-top: 0; padding-top: 0; } .jend ~ .jsay { margin: 8px 0; padding: 6px 14px; } .jtrail:has(+ .jend) { position: static; margin: 0 0 8px; padding-top: 0; }
+.ovl .jend .figb { min-height: 48px; } #pjstage .jend h2 { font-size: 1.3rem; }
 .srcb { background: none; border: 0; font: inherit; text-align: left; text-decoration: underline; cursor: pointer; color: var(--link); font-weight: 700; padding: 12px 0; min-height: 48px; overflow-wrap: anywhere; }
 #srcdlg a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; } #srcdlg .btn.quiet { background: #fff; color: #0F5EA6; border: 2px solid #0F5EA6; }
 #srcdlg.doc { max-width: 900px; width: calc(100% - 16px); max-height: calc(100dvh - 16px); padding: 0 14px 18px; }
@@ -678,35 +700,36 @@ html.big .ovl { font-size: 1.1875rem; }
 <div class="ovl" id="landing" lang="zh-Hant">
  <div class="ovwrap">
   <div class="ovtop"><span class="ovbrand"><svg viewBox="0 0 48 48" width="26" height="26" style="vertical-align:-6px;margin-right:7px" aria-hidden="true"><path d="M34 41 C20 46 8 40 10 32" fill="none" stroke="#AFC3D6" stroke-width="7" stroke-linecap="round"/><path d="M38 11 C24 3 11 8 12.5 17 C14 26 34 23 36 32 C38 41 26 45 15 40" fill="none" stroke="#1B7ACD" stroke-width="7.5" stroke-linecap="round"/><circle cx="42" cy="8" r="5" fill="#FFC72C"/><circle cx="13" cy="17" r="4" fill="#fff" stroke="#1B7ACD" stroke-width="2.5"/><circle cx="35.5" cy="31.5" r="4" fill="#fff" stroke="#1B7ACD" stroke-width="2.5"/></svg>Climate Care <b>Routes</b> 照護路徑</span><span class="ovtools"><button class="tool" data-ov="lang" id="ovlang" lang="en" aria-label="Switch to English">EN</button><button class="tool" data-ov="big" aria-pressed="false" aria-label="放大字級">A+</button></span></div>
-  <nav class="cities" aria-label="選城市"><span>選城市</span><b aria-current="page">臺南</b><a href="https://ichunchen.org/care-bangkok/" data-city>曼谷</a><a href="https://ichunchen.org/care-dortmund/" data-city>多特蒙德</a></nav>
-  <div class="ovhero">
-   <div>
+  <nav class="cities" aria-label="選城市"><span>選城市</span><b aria-current="page">臺南<small>遊戲＋查詢</small></b><a href="https://ichunchen.org/care-bangkok/" data-city>曼谷<small>查詢</small></a><a href="https://ichunchen.org/care-dortmund/" data-city>多特蒙德<small>查詢</small></a></nav>
+  <div class="ovhero pier">
+   <svg class="piersc" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path d="M0 30h400v80H0z" fill="#BFE0EC"/><path d="M120 30q16-20 38-10 18-14 40 10z" fill="#9CC9A4"/><path d="M0 48q12-7 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0M0 98q12-7 24 0t24 0 24 0 24 0 24 0 24 0 24 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M34 66h78l-12 22H46z" fill="#125FA8"/><path d="M72 66V14" stroke="#6B4A2E" stroke-width="4"/><path d="M76 17l30 42H76z" fill="#fff" stroke="#125FA8" stroke-width="2"/><path d="M212 82h188v11H212z" fill="#B98A5A"/><path d="M212 93h188v5H212z" fill="#8F6538"/><path d="M224 74h10v36h-10zM300 93h10v17h-10zM384 74h10v36h-10z" fill="#8F6538"/></svg>
+   <div class="piertx">
     <h1 class="ovh1">阿榕陪你走<br><span class="hl">不斷線</span>的路</h1>
-    <p class="ovlede">吃飯、看病、有人顧，該打給誰？選你住的區，電話就在這裡。</p>
+    <p class="ovlede">阿榕在碼頭等你。一起走六站，看照顧會斷在哪裡。</p>
    </div>
-   <div class="ovmasc"><img src="mascot-sm.webp" width="360" height="450" alt="阿榕，會走路的老榕樹吉祥物 Banyan" fetchpriority="high"><p class="masccap">阿榕 Banyan — The Shade Tree</p></div>
+   <div class="ovmasc"><img src="data:image/webp;base64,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" width="242" height="300" alt="阿榕，會走路的老榕樹吉祥物 Banyan"></div>
   </div>
+  <div class="pierbtn">
+   <button class="btn go" data-ov="pubj" id="startbtn"></button>
+   <button class="btn quiet" data-ov="course" id="coursebtn"></button>
+  </div>
+  <button class="linkbtn" data-ov="reset" id="courseres" hidden>清除課程進度</button>
+  <div id="lastwrap"></div>
+  <h2 class="playh">要找電話、找人幫忙？</h2>
   <button class="btn bigbtn" data-ov="find" id="findbtn"><span aria-hidden="true">📍 </span><span>找附近的幫忙</span></button>
   <div class="two">
    <button class="btn quiet" data-ov="ltc"><span aria-hidden="true">📋 </span><span>長照怎麼申請</span></button>
    <button class="btn quiet" data-ov="tnmap"><span aria-hidden="true">🗺️ </span><span>台南照護站地圖</span></button>
   </div>
   <div class="heatbn" id="heatbn"></div>
-  <h2 class="playh">想先走一趟看看？</h2>
-  <p>天氣熱、要等車、少帶資料，照顧會斷在哪裡？跟阿榕走一趟，大約 3 分鐘。</p>
-  <div id="lastwrap"></div>
-  <button class="btn quiet wide" data-ov="pubj" id="startbtn">開始旅程，走走看</button>
   <p class="ovslogan">走得慢，也能走得涼。</p>
   <div class="ovstats">
    <div class="ovstat"><button class="figb" data-fig="resn">1,496 筆</button><span>臺南有電話的照顧資源</span></div>
-   <div class="ovstat"><button class="figb" data-fig="min3">約 3 分鐘</button><span>一趟照護旅程</span></div>
+   <div class="ovstat"><button class="figb" data-fig="min3">最多 9 題</button><span>走一趟照護旅程</span></div>
    <div class="ovstat"><button class="figb" data-fig="st11">11 站</button><span>台南真實照護站</span></div>
-   <div class="ovstat"><button class="figb" data-fig="line4">4 條</button><span>國際照護制度線</span></div>
   </div>
-  <details class="more"><summary>老師、機構與研究入口</summary>
+  <details class="more"><summary>機構與研究入口</summary>
    <nav class="prevnav" aria-label="方案與預覽">
-    <button data-ov="course" id="coursebtn">課程模式（教師入口）</button>
-    <button data-ov="reset" id="courseres" hidden>清除課程進度</button>
     <button data-ov="plan">免費 vs 家屬方案</button>
     <button data-ov="appeal">申訴路徑（家屬方案預覽）</button>
     <button data-ov="inst">機構版（預覽）</button>
@@ -943,8 +966,8 @@ const STATIONS = [
   { k: "gate", n: "Ticket gate: who gets in?" },
   { k: "pay", n: "Fare: who pays?" },
   { k: "home", n: "Congestion: what is hard?" },
-  { k: "hall", n: "Reroute hearing" },
-  { k: "incident", n: "Service disruption" }
+  { k: "hall", n: "Reroute hearing: your say" },
+  { k: "incident", n: "Service disruption: a surprise" }
 ];
 
 const ISLANDS = {
@@ -1929,7 +1952,7 @@ const ZH_NEWS = {
 
 const ZH_UI = {
   METERS: [{ label: "負擔", title: "家庭負擔得起" }, { label: "可近", title: "取得床位的機會" }, { label: "尊嚴", title: "冒險的尊嚴" }, { label: "財政", title: "公共財政空間" }, { label: "連續", title: "壓力下的照護連續性" }],
-  STATIONS: [{ n: "進站" }, { n: "票閘門：誰能進" }, { n: "票價：誰付錢" }, { n: "壅塞：難在哪" }, { n: "改線聽證會" }, { n: "營運中斷" }],
+  STATIONS: [{ n: "進站（碼頭）" }, { n: "票閘門（資格檢查站）" }, { n: "票價（誰付錢站）" }, { n: "壅塞（等候站）" }, { n: "改線聽證會（大家來評理站）" }, { n: "營運中斷（突發狀況站）" }],
   PLACES: { taiwan: "台灣", japan: "日本", france: "法國", germany: "德國", belgium: "比利時", us: "美國", thailand: "泰國" }
 };
 const $t = (en, zh) => S.lang === "zh" ? zh : en;
@@ -3043,7 +3066,6 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 const OV_EN = {
 "天氣熱、要等車、要辦手續，照顧還接得上嗎？回答幾個問題，走一趟看看。": "Hot weather, waiting for a ride, paperwork. Can care still stay connected? Answer a few questions and walk it.",
 "長照怎麼申請": "How to apply for care",
-"約 3 分鐘": "About 3 min",
 "台南真實照護站": "real care stations in Tainan",
 "老師、機構與研究入口": "For teachers, organisations and researchers",
 "課程模式（教師入口）": "Course mode (for teachers)",
@@ -3057,7 +3079,6 @@ const OV_EN = {
 "吃飯、看病、有人顧，該打給誰？選你住的區，電話就在這裡。": "Meals, rides, someone to help: who do you phone? Choose your district and the numbers are here.",
 "找附近的幫忙": "Find help nearby",
 "想先走一趟看看？": "Want to walk it first?",
-"天氣熱、要等車、少帶資料，照顧會斷在哪裡？跟阿榕走一趟，大約 3 分鐘。": "Heat, waiting for a ride, a missing paper: where does care break? Walk it with Banyan, about 3 minutes.",
 "臺南有電話的照顧資源": "care contacts in Tainan with a phone number",
 "資料怎麼用、關於本站": "How data is used, about this site",
 "路線比較（示意，不是真的路線）": "Route comparison (illustrative, not real directions)",
@@ -3071,6 +3092,27 @@ const OV_EN = {
 "臺南": "Tainan",
 "曼谷": "Bangkok",
 "多特蒙德": "Dortmund",
+"臺南市民卡，2026 年": "Tainan Citizen Card, 2026",
+"臺南市衛生局，2026 年": "Tainan Health Bureau, 2026",
+"臺南市佳里區公所、社會局": "Tainan Jiali District Office; Social Affairs Bureau",
+"臺南市社會局，2026 年": "Tainan Social Affairs Bureau, 2026",
+"臺南市七股區公所名冊，2025 年": "Tainan Qigu District Office list, 2025",
+"臺北市立聯合醫院、衛福部": "Taipei City Hospital; Ministry of Health and Welfare",
+"食品藥物管理署，2026 年": "Food and Drug Administration, 2026",
+"衛福部": "Ministry of Health and Welfare",
+"這是提醒，不是規定": "A reminder, not a rule",
+"臺南市政府": "Tainan City Government",
+"刑事警察局、衛福部": "Criminal Investigation Bureau; Ministry of Health and Welfare",
+"遊戲＋查詢": "Game + search",
+"查詢": "Search",
+"先玩一趟照護旅程": "Play a care journey first",
+"最多 9 題": "Up to 9 questions",
+"走一趟照護旅程": "One care journey",
+"臺南市衛生局長照名冊": "Tainan long-term care list",
+"天氣熱、要等車、突然下雨，照顧會斷在哪裡？跟阿榕走一趟，最多 9 題，遇到的事會換。": "Heat, waiting for a ride, a sudden downpour: where does care break? Walk it with Banyan. Up to 9 questions, and the surprise changes.",
+"阿榕在碼頭等你。一起走六站，看照顧會斷在哪裡。": "Banyan is waiting at the pier. Walk six stations and see where care breaks.",
+"要找電話、找人幫忙？": "Need a phone number or some help?",
+"機構與研究入口": "For organisations and researchers",
 "社會實驗": "Social experiment",
 "照護路徑": "",
 "阿榕陪你走": "Walk with Banyan on",
@@ -3312,13 +3354,14 @@ function track(name, props) {
 
 /* ===== 數字來源：點數字看出處、年份、狀態 ===== */
 const FIGS = {
-  min3: { s: "smp", t: ["約 3 分鐘", "About 3 minutes"], b: ["團隊估計的時間，還沒有用真實使用者計時。", "A team estimate. Not yet timed with real users."], n: ["Climate Care Lab 估計", "Climate Care Lab estimate"], y: 2026 },
+  min3: { s: "ok", t: ["六站，最多 9 題", "6 stations, 9 questions at most"], b: ["一趟最多 9 題，申請長照的路線最多 8 題。每一趟的突發狀況會換。要玩多久，還沒有用真實使用者計時。", "At most 9 questions, or 8 on the application route. The surprise changes each trip. Not yet timed with real users."], n: ["本頁遊戲內容", "This page's game content"], y: 2026 },
+  cost: { s: "smp", t: ["今天的代價", "What today cost"], b: ["遊戲規則：每個選項會花掉長輩的體力、家人的時間或錢，一格是一點。體力 4 格算累壞，家人的時間 3 格算快撐不住，花費 4 格算不少。這不是健康評估，也不是實際金額。", "Game rule: each choice uses the older person's energy, family time or money, one dot at a time. Four dots of energy means worn out, three of family time means stretched, four of money means costly. Not a health assessment and not real prices."], n: ["Climate Care Lab 遊戲規則", "Climate Care Lab game rule"], y: 2026 },
   resn: { s: "ok", t: ["1,496 筆照顧資源", "1,496 care contacts"], b: ["臺南市政府 16 份公開名冊裡，有電話的單位。同一個單位做兩種服務，會算兩筆。整理日 2026-12-25；名額和電話會變，請打電話確認。", "Units with a phone number in 16 public registers of Tainan City Government. A unit offering two services counts twice. Compiled 2026-12-25; numbers and vacancies change, so please phone."], n: ["臺南市政府衛生局長期照護科名冊、政府資料開放平臺", "Tainan Health Bureau registers; data.gov.tw"], y: 2026, u: "https://ltc.tainan.gov.tw/" },
   st11: { s: "ok", t: ["11 個站點", "11 stations"], b: ["名稱、地址、電話依政府名單與機構官網查證，查證日 2026-12-24。", "Names, addresses and phones checked against government lists and official sites on 2026-12-24."], n: ["臺南市政府衛生局、社會局名單；機構官網", "Tainan City Health and Social Affairs Bureau lists; official sites"], y: 2026 },
   line4: { s: "ok", t: ["4 條線", "4 lines"], b: ["這是本頁課程內容的數量：台灣、日本、法國三條制度線，加上台南場域線。", "A count of this page's own course content: Taiwan, Japan and France, plus the Tainan field line."], n: ["本頁課程內容", "This page's course content"], y: 2026 },
   shade: { s: "smp", t: ["樹蔭比例", "Shade share"], b: ["示意模型：早上和傍晚樹蔭多，中午少。不是實地測量，不能當成某條路的真實數字。", "An illustrative model: more shade early and late, least at noon. Not measured on any real street."], n: ["Climate Care Lab 示意模型", "Climate Care Lab illustrative model"], y: 2026 },
   safe: { s: "smp", t: ["身體安全", "Body safety"], b: ["這是遊戲規則，不是健康評估。橙色燈號時，上午 10 點到下午 4 點前走路去，遊戲裡一定會頭暈。國民健康署提醒長者避免上午 10 點到下午 2 點外出；下午還很熱，遊戲多算兩小時。", "A game rule, not a health assessment. Under an orange signal, walking between 10 am and 4 pm always ends in dizziness here. The Health Promotion Administration advises older people to avoid going out from 10 am to 2 pm; the game adds two hours because afternoons stay hot."], n: ["國民健康署提醒，加上 Climate Care Lab 遊戲規則", "Health Promotion Administration advice plus a Climate Care Lab game rule"], y: 2026, u: "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=577&pid=902&sid=10748" },
-  days: { s: "smp", t: ["照顧接續", "Care continuity"], b: ["依你選的下次日期算，並假設每週去一次。改到明天不算中斷；「還沒決定」算還沒約。這是遊戲情境，不是真實統計。", "Counted from the next date you choose, assuming one visit a week. Moving to tomorrow does not count as a break. A game scenario, not real statistics."], n: ["Climate Care Lab 遊戲規則", "Climate Care Lab game rule"], y: 2026 },
+  days: { s: "smp", t: ["照顧接續", "Care continuity"], b: ["依你選的下次日期算，並假設每週去一次。改到隔天不算中斷；「還沒決定」算還沒約。這是遊戲情境，不是真實統計。", "Counted from the next date you choose, assuming one visit a week. Moving to tomorrow does not count as a break. A game scenario, not real statistics."], n: ["Climate Care Lab 遊戲規則", "Climate Care Lab game rule"], y: 2026 },
   rings: { s: "smp", t: ["走路 5、10、15 分鐘", "5, 10 and 15 minutes on foot"], b: ["假設長輩每分鐘走 50 公尺，畫直線距離：250、500、750 公尺。真的走路要繞路、等紅燈，會更久。", "Assumes an older walker covers 50 m a minute, in a straight line: 250, 500 and 750 m. Real streets take longer."], n: ["步速為本頁假設", "Walking speed is this page's assumption"], y: 2026 },
   st416: { s: "ok", t: ["各區關懷據點數", "Community care stations by district"], b: ["全市名冊共 416 個據點，其中 263 個註記為巷弄站（115 年 2 月 28 日名冊）。", "The city register lists 416 stations, 263 marked as neighbourhood stations (register of 2026-02-28)."], n: ["政府資料開放平臺 103346：臺南市社區照顧關懷據點及 C 級巷弄站聯絡名冊", "data.gov.tw 103346: Tainan community care stations"], y: 2026, u: "https://data.gov.tw/dataset/103346" },
   dcount: { s: "ok", t: ["各區服務數量", "Services by district"], b: ["A 單位以服務據點計，全市 70 處。C 級是巷弄站加醫事 C，全市 267 處。日照中心全市 137 家。B 單位沒有查到分區數字，所以不列。", "A-units are service points: 70 citywide. C-level counts neighbourhood and medical stations: 267. Day care: 137. No district figures were found for B-units, so they are left out."], n: ["臺南市政府衛生局長期照護科 115 年名冊", "Tainan Health Bureau long-term care registers, 2026"], y: 2026, u: "https://ltc.tainan.gov.tw/mode03_02.asp?num=20211230170523&page=1&t=sub" },
@@ -3400,13 +3443,13 @@ function showOv(m) {
   const el = document.getElementById(m); if (el) holdTop(el); return el;
 }
 function setOv(m) {
-  if (m === "big") { S.big = !S.big; applyPrefs(); save(); document.querySelectorAll('[data-ov="big"]').forEach(bb => bb.setAttribute("aria-pressed", String(!!S.big))); return; }
+  if (m === "big") { S.big = ((S.big === true ? 1 : +S.big || 0) + 1) % 3; /* 一般 → 大 → 更大 */ applyPrefs(); document.documentElement.classList.toggle("big2", S.big === 2); save(); document.querySelectorAll('[data-ov="big"]').forEach(bb => bb.setAttribute("aria-pressed", String(!!S.big))); return; }
   if (m === "lang") { S.lang = S.lang === "zh" ? "en" : "zh"; langStore(S.lang); save(); setLang(S.lang); renderPanel(true); ovLang(); return; }
   spkStop();
   if (m === "print") { window.print(); return; }
   if (m === "course") { document.body.classList.remove("ov", ...OVS.map(x => "ov-" + x)); return; }
-  if (m === "last" && PUB.last) { const o = PUB.last.a2, old = !o ? PUB.last : o.ltc === undefined ? { a: pjOld(o) } : null; PJ = { a: old ? {} : Object.assign({}, o), legacy: old, k: "end" }; showOv("pubj"); pjRender(); return; }
-  if (m === "resume" && PUB.draft) { const o = PUB.draft; PJ = { a: Object.assign({}, o.a), k: o.a.ltc === undefined && o.k !== "who" ? "ltc" : o.k }; showOv("pubj"); pjRender(); return; }
+  if (m === "last" && PUB.last) { const o = PUB.last.a2, old = !o ? PUB.last : PUB.last.v !== 4 ? { a: pjOld(o) } : null; PJ = { a: old ? {} : Object.assign({}, o), legacy: old, k: "end" }; showOv("pubj"); pjRender(); return; }
+  if (m === "resume" && PUB.draft) { PJ = pjResume(PUB.draft); showOv("pubj"); pjRender(); return; }
   const el = showOv(m);
   if (m === "pubj") { PJ = { a: {}, k: "who" }; track("journey_start"); pjRender(); }
   if (m === "tnmap") { tnAll(); }
@@ -3419,9 +3462,9 @@ function setOv(m) {
 function landingRender() {
   const cb = document.getElementById("coursebtn"), cr = document.getElementById("courseres"), sb = document.getElementById("startbtn");
   const has = !!(S && (S.caseId || S.group));
-  if (cb) cb.textContent = has ? $t("Continue course", "繼續課程進度") : $t("Course mode (for teachers)", "課程模式（教師入口）");
+  if (cb) cb.innerHTML = "<span>🎓 " + $t("Course mode", "課程模式") + "<small>" + (has ? $t("Continue", "接著上次") : $t("For teachers", "老師上課用")) + "</small></span>";
   if (cr) { cr.hidden = !has; cr.textContent = $t("Clear course progress", "清除課程進度"); cr.dataset.armed = ""; }
-  if (sb) sb.textContent = PUB.draft ? $t("Start the journey again", "旅程從頭開始") : $t("Start the journey (3 min)", "開始旅程，走走看");
+  if (sb) sb.innerHTML = "<span>🚢 " + $t("Public journey", "公眾旅程") + "<small>" + (PUB.draft ? $t("Start again", "從頭開始") : $t("6 stations", "走六站看看")) + "</small></span>";
 }
 function lastWrap() {
   const w = document.getElementById("lastwrap"); if (!w) return;
@@ -3438,55 +3481,128 @@ const pjHour = a => a.time === undefined ? null : a.heat === 0 ? Math.max(7, a.t
 const pjHot = a => { const h = pjHour(a); return h !== null && h >= 10 && h <= 15; };
 const pjFaint = a => a.heat !== undefined && a.heat !== 2 && a.ride === 2 && pjHot(a);
 /* 兩條路線：還沒申請長照的人，從打 1966 開始；申請過的人才出門 */
+/* 只有日照中心要先申請長照；據點和共照中心可以直接去問 */
+const pjFresh = a => a.where === 3 || (a.where === 0 && a.ltc >= 1);
 function pjFlow(a) {
-  if (a.ltc >= 1) return ["who", "ltc", "ready", "noon"].concat(a.noon === 2 ? [] : ["ask"], ["hard"]);
-  return ["who", "ltc", "where", "time", "heat"].concat(a.heat === 2 ? ["re"] : pjFaint(a) ? ["ride", "faint", "re"] : ["ride", "paper"], ["hard"]);
+  const h = ["who", "where"].concat(a.where === 0 ? "ltc" : []), end = ["hard"];
+  if (pjFresh(a)) {
+    h.push("ready", "noon"); if (a.noon === 2) return h.concat(end);
+    const x = pjX("fv", a); return h.concat("fv", x.scam || x.care !== undefined ? [] : "ask", end);
+  }
+  h.push("time", "heat"); if (a.heat === 2) return h.concat("re", "st", end);
+  if (a.where === 2) { h.push("w2"); if (pjX("w2", a).care !== undefined) return h.concat(end); }
+  h.push("ride"); if (pjFaint(a)) return h.concat("faint", "re", end);
+  h.push("ev"); if (pjX("ev", a).care !== undefined) return h.concat(end);
+  return h.concat(a.where === 0 ? "w0" : a.where === 1 ? "w1" : [], end);
 }
-/* 遊戲規則：身體安全和照顧接續分開看，不合成一個分數。規則文字見 FIGS.safe／FIGS.days
+/* 題目：交通看去哪裡；突發狀況看抽到哪一張卡 */
+function pjStep(k, a) {
+  if (k === "ride") return JS()["ride" + (a.where || 0)]; if (k === "w2" && a.who === 0) return JS().w2s; if (k === "w0" && a.who === 0) return JS().w0s; if (k === "w0" && a.who === 3) return JS().w0p; if (k === "re" && a.heat !== 2) return JS().ref; if (k === "ev" || k === "fv") return DATA.journey.cards[a.evt] || DATA.journey.cards[0]; return JS()[k];
+}
+const pjOpt = (k, a) => a[k] === undefined || k === "time" ? null : pjStep(k, a).o[a[k]];
+const pjX = (k, a) => (pjOpt(k, a) || {}).x || {};
+/* 哪些卡這一趟可能遇到：下雨只在中午以後、騎樓只有走路的人會遇到 */
+function pjFits(n, a) {
+  const c = DATA.journey.cards[n], w = c && c.w; if (!c || !!c.fresh !== pjFresh(a)) return false; if (c.fresh) return true;
+  return (!w.where || w.where.includes(a.where)) && (!w.ride || w.ride.includes(a.ride)) && (!w.who || w.who.includes(a.who)) && (!w.from || pjHour(a) >= w.from);
+}
+/* 改一題：後面跟著變的題目要重問，不能留著舊答案 */
+function pjSet(a, k, v) {
+  const b = Object.assign({}, a, { [k]: v }), del = l => l.forEach(q => delete b[q]);
+  if (a[k] !== undefined && a[k] !== v) { if (k === "who") del(["w0", "w2"]); if (k === "where") del(["ride", "evt", "ev", "w0", "w1", "w2"]); if (k === "heat" && (a.heat === 2 || v === 2)) del(["re"]); }
+  if (!!(a.time !== undefined && a.heat === 2) !== !!(b.heat === 2)) del(["re"]);
+  return pjClean(b);
+}
+/* 前面改了答案，抽到的卡不合情境，就把那一題收回 */
+function pjClean(a) { if (a.evt !== undefined && !pjFits(a.evt, a)) { delete a.evt; delete a.ev; delete a.fv; } return a; }
+function pjDraw(a) {
+  if (a.evt !== undefined) return; const all = DATA.journey.cards.map((c, n) => n).filter(n => pjFits(n, a)), seen = PUB.seen || [], fresh = all.filter(n => !seen.includes(n)), from = fresh.length ? fresh : all.filter(n => n !== seen[seen.length - 1]);
+  a.evt = from[Math.floor(Math.random() * from.length)]; PUB.seen = (fresh.length ? seen : []).concat(a.evt); pubStore();
+}
+/* 遊戲規則：每個選項有代價 [體力, 家人的時間, 花費]，寫在 journey.json 的 c；x.care 是今天去不成、x.risk 是有危險。規則文字見 FIGS.safe／days／cost
    safe 2 安全、1 要小心、0 危險；care 3 今天有去、2 改到明天、1 停 7 天、0 還沒約；tone 是結局的顏色 */
+function pjCost(a) {
+  const s = [0, 0, 0], add = c => c && c.forEach((n, i) => { s[i] += n; });
+  pjFlow(a).forEach(k => { if (k === "time") { if (a.heat !== 2 && a.time !== undefined && a.heat !== undefined && pjHour(a) <= 8) add([pjHour(a) < 8 ? 2 : 0, 0, 0]); return; } const o = pjOpt(k, a); if (o) add(o.c); });
+  if (a.ride === 2 && a.heat !== 2 && pjHour(a) <= 9) s[0]--; /* 早上涼，走路比較不累 */
+  if (a.ride === 0 && a.heat !== 2 && pjHot(a)) s[0]++; /* 大熱天在外面等車，更累 */
+  if (a.ev !== undefined && !pjX("ev", a).free) { if (a.who === 0) s[0]++; if (a.who === 2) s[1]++; } /* 一個人遇到事比較累；遠距幫忙要一直接電話 */
+  return s.map(n => Math.max(0, n));
+}
 function pjCalc(a) {
-  if (a.ltc >= 1) { const care = a.noon === 2 ? 0 : a.ask === 0 ? 1 : 3; return { fresh: true, care: care, safe: 2, went: false, days: 0, tone: ["bad", "warn", "", "good"][care] }; }
-  const f = pjFaint(a), stay = a.heat === 2, x = stay || f ? a.re : a.paper, went = !stay && !f && a.paper === 0;
-  const care = went ? 3 : stay || f ? 2 - (x || 0) : a.paper === 2 ? 1 : 2;
-  const safe = stay ? 2 : f ? 0 : a.ride === 2 || (a.ride === 0 && pjHot(a)) ? 1 : 2;
-  const tone = f ? (care === 2 ? "warn" : "bad") : went || (stay && care === 2) ? "good" : care === 0 ? "bad" : "warn";
-  return { hour: pjHour(a), faint: f, stay: stay, safe: safe, care: care, went: went, days: care >= 2 ? 0 : 7, tone: tone };
+  const s = pjCost(a), x = { cost: s, tired: s[0] >= 4, worn: s[1] >= 3, dear: s[2] >= 4 }, f = pjFlow(a), risk = f.filter(k => pjX(k, a).risk || (pjX(k, a).walk && pjHot(a))).length;
+  if (pjFresh(a)) {
+    const scam = !!pjX("fv", a).scam, stop = a.noon === 2 || pjX("fv", a).care === 0, care = stop ? 0 : scam ? 2 : a.ask === 0 ? 1 : 3;
+    return Object.assign(x, { fresh: true, scam: scam, care: care, safe: 2, went: false, days: 0, tone: scam || !care ? "bad" : care === 1 || x.worn || x.dear || x.tired ? "warn" : "good" });
+  }
+  const ft = pjFaint(a), stay = a.heat === 2, off = ["w2", "ev", "w1", "w0"].map(k => f.includes(k) ? pjX(k, a).care : undefined).find(v => v !== undefined), went = !stay && !ft && off === undefined;
+  const care = went ? 3 : stay || ft ? 2 - (a.re || 0) : off, short = went && pjHour(a) >= 12;
+  const safe = stay ? (risk ? 1 : 2) : ft ? (a.faint === 1 ? 1 : 0) : Math.max(0, (a.ride === 2 || (a.ride === 0 && pjHot(a)) ? 1 : 2) - risk);
+  const over = x.tired || x.worn || x.dear, alone = stay && a.st === 1 && a.where !== 2, tone = care === 0 || (ft && (care !== 2 || safe === 0)) ? "bad" : ft || care === 1 || risk || over || short || alone || (!stay && !went) ? "warn" : "good";
+  return Object.assign(x, { hour: pjHour(a), faint: ft, stay: stay, safe: safe, risk: risk, short: short, alone: alone, care: care, went: went, days: care >= 2 ? 0 : 7, tone: tone });
+}
+/* 代價：三排點，四格 */
+const COSTN = () => [$t("Energy", "體力"), $t("Family time", "家人的時間"), $t("Money", "花費")];
+function costHtml(c) {
+  const lim = [4, 3, 4], w = [$t("none", "沒花"), $t("a little", "一點"), $t("some", "有一些"), $t("a lot", "很多"), $t("too much", "太多了")];
+  return '<div class="jcost">' + COSTN().map((n, i) => { const v = c.cost[i], ov = v >= lim[i], t = v === 0 ? w[0] : ov ? w[4] : v === lim[i] - 1 ? w[3] : v === 1 ? w[1] : w[2]; return '<p class="' + (ov ? "over" : "") + '"><b>' + n + '</b><span class="dots" aria-hidden="true">' + [0, 1, 2, 3].map(k => '<i class="' + (k < v ? "on" : "") + '"></i>').join("") + "</span><span>" + t + "</span></p>"; }).join("") + "</div>";
 }
 const safeTxt = c => [$t("Danger", "危險"), $t("Take care", "要小心"), $t("Safe", "安全")][c.safe];
-const careTxt = c => c.fresh ? [$t("Not started", "還沒開始"), $t("Started, needs not stated", "開始了，但需要沒說出來"), "", $t("Started", "開始了")][c.care]
-  : [$t("No date yet", "還沒約下次"), $t("Stops for 7 days", "停 7 天"), $t("Moved to tomorrow", "改到明天"), $t("Went today", "今天有去")][c.care];
+const careTxt = c => c.fresh ? [$t("Not started", "還沒開始"), $t("Started, needs not stated", "開始了，但需要沒說出來"), $t("On hold, deal with the scam first", "先停下來，處理詐騙"), $t("Started", "開始了")][c.care]
+  : [$t("No date yet", "還沒約下次"), $t("Stops for 7 days", "停 7 天"), $t("Next date is set", "約好下次了"), $t("Went today", "今天有去")][c.care];
 /* 舊版紀錄（v2）只列出當時的選擇，不套新規則 */
-const pjOld = a => ["who", "where", "time", "heat", "re", "ride", "paper", "hard"].filter(k => a[k] !== undefined && !(a.heat === 2 ? k === "ride" || k === "paper" : k === "re")).map(k => optTxt(k, a[k]));
+const pjOld = a => JK3.filter(k => a[k] !== undefined && !(a.heat === 2 ? k === "ride" || k === "paper" : k === "re" && a.faint === undefined)).map(k => optTxt(k, a[k], 1));
 const hourTxt = h => S.lang === "zh" ? (h < 12 ? "早上 " + h + " 點" : h === 12 ? "中午 12 點" : "下午 " + (h - 12) + " 點") : (h < 12 ? h + " am" : h === 12 ? "12 noon" : (h - 12) + " pm");
-function optTxt(k, v) { if (k === "time") return hourTxt(v); const o = JS()[k].o[v]; return o ? T(o.t) : ""; }
+function optTxt(k, v, old) { if (k === "time") return hourTxt(v); const o = (old ? JS()[k] : pjStep(k, PJ.a)).o[v]; return o ? (old ? T(o.t) : pjW(T(o.t))) : ""; }
 function pjSayLine() {
   const f = pjFlow(PJ.a), i = f.indexOf(PJ.k), p = i > 0 ? f[i - 1] : null;
   if (!p) return $t("Hello, I am Banyan. Take your time.", "你好，我是阿榕。慢慢來，不急。");
   if (p === "time") { const sh = PJ_SHADE[PJ.a.time]; return sh >= 60 ? $t("Good. There is more shade then.", "這時候樹蔭比較多，很好。") : sh >= 50 ? $t("The sun is getting strong. Bring water.", "太陽開始大了，記得帶水。") : $t("Noon has the least shade.", "中午樹蔭最少，會很曬。"); }
   if (p === "heat" && PJ.a.heat !== 2 && pjHot(PJ.a)) return PJ.a.heat === 0 && PJ.a.time > 10 ? $t("One hour earlier is still very hot. Walking is dangerous. Go by car if you can.", "提早一小時還是很熱。走路去很危險，最好坐車。") : $t("This is the hottest time. Walking is dangerous. Go by car if you can.", "這時間最熱。走路去很危險，最好坐車。");
   if (p === "ride" && pjFaint(PJ.a)) return $t("There is some shade, but the air is still very hot.", "路上有樹蔭，但氣溫還是很高。");
-  const s = JS()[p]; return T((s.o[PJ.a[p]] || {}).r || s.r);
+  const s = pjStep(p, PJ.a); return pjW(T((s.o[PJ.a[p]] || {}).r || s.r));
 }
-function pjDraft() { PUB.draft = { a: PJ.a, k: PJ.k }; pubStore(); }
+function pjDraft() { PUB.draft = { v: 4, a: PJ.a, k: PJ.k }; pubStore(); }
+/* 舊版玩到一半：只留新舊意思相同的前幾題，從第一個沒答的接著問 */
+function pjResume(d) {
+  if (d.v === 4) return { a: Object.assign({}, d.a), k: d.k };
+  const a = {}; for (let k = "who"; ["who", "where", "ltc", "time", "heat"].includes(k) && d.a[k] !== undefined; k = pjFlow(a).find(q => a[q] === undefined)) a[k] = d.a[k];
+  return { a: a, k: pjFlow(a).find(k => a[k] === undefined) };
+}
 function pjRender(keep) {
   const st = document.getElementById("pjstage"); if (!st) return;
   if (!DATA) { st.innerHTML = loadMsg(); return; }
   if (PJ.legacy) return pjLegacy(st);
   if (PJ.k === "end") return pjResult(keep);
-  const f = pjFlow(PJ.a), i = f.indexOf(PJ.k), s = JS()[PJ.k], proxy = PJ.a.who === 2, left = f.length - i - 1;
+  if (PJ.k === "ev" || PJ.k === "fv") pjDraw(PJ.a);
+  const f = pjFlow(PJ.a), i = f.indexOf(PJ.k), s = pjStep(PJ.k, PJ.a), proxy = PJ.a.who === 2, left = pjLeft(i, f);
   const cur = PJ.a[PJ.k], prog = $t("Question " + (i + 1) + ". " + (left ? left + " more to go." : "This is the last one."), "第 " + (i + 1) + " 題，" + (left ? "還有 " + left + " 題" : "這是最後一題"));
   const val = (o, n) => PJ.k === "time" ? o.v : n;
   const std = PJ.k !== "time" || cur === undefined || s.o.some(o => o.v === cur);
-  let h = '<p class="jprog">' + prog + '</p><div class="jbar" aria-hidden="true"><i style="width:' + Math.round((i + 1) / f.length * 100) + '%"></i></div>' +
-    '<div class="jsay">' + MASC_IMG(56) + "<p>" + pjSayLine() + "</p></div>" +
-    '<h2 id="jq" tabindex="-1">' + T(PJ.a.who > 0 && s.te ? s.te : proxy && s.tp ? s.tp : s.t) + "</h2>" + (s.p ? '<p class="jp">' + T(s.p) + "</p>" : "") +
-    '<div class="pjopts" role="radiogroup" aria-labelledby="jq">' + s.o.map((o, n) => '<label class="pjopt"><input type="radio" name="jq" value="' + val(o, n) + '"' + (cur === val(o, n) ? " checked" : "") + '><span class="ic" aria-hidden="true">' + o.i + "</span><span>" + T(o.t) + (o.s ? "<small>" + T(o.s) + "</small>" : "") + "</span></label>").join("") + "</div>";
+  let h = '<p class="jprog">' + prog + '</p>' + pjTrail() +
+    (PJ.k === "ev" || PJ.k === "fv" ? '<p class="jev"><b>' + $t("Something happens", "突發狀況") + "</b></p>" : "") + '<div class="jsay">' + pjMood(pjNow()) + "<p>" + pjSayLine() + "</p></div>" +
+    '<h2 id="jq" tabindex="-1">' + pjW(T(PJ.a.who === 0 && s.t0 ? s.t0 : PJ.a.who > 0 && s.te ? s.te : proxy && s.tp ? s.tp : s.t)) + "</h2>" + (s.p ? '<p class="jp">' + pjW(T(s.p)) + "</p>" : "") +
+    '<div class="pjopts" role="radiogroup" aria-labelledby="jq">' + s.o.map((o, n) => '<label class="pjopt"><input type="radio" name="jq" value="' + val(o, n) + '"' + (cur === val(o, n) ? " checked" : "") + '><span class="ic" aria-hidden="true">' + o.i + "</span><span>" + pjW(T(o.t)) + (o.s ? "<small>" + pjW(T(o.s)) + "</small>" : "") + "</span></label>").join("") + "</div>";
   if (PJ.k === "time") h += '<details class="more"' + (std ? "" : " open") + "><summary>" + $t("Choose another time", "自己選別的時間") + '</summary><div class="jstep"><button class="btn quiet" data-pj="h-" aria-label="' + $t("One hour earlier", "早一小時") + '">−</button><output id="jhour" aria-live="polite">' + hourTxt(cur === undefined ? 9 : cur) + '</output><button class="btn quiet" data-pj="h+" aria-label="' + $t("One hour later", "晚一小時") + '">＋</button></div></details>';
   h += '<p class="jerr" id="jerr" role="alert" hidden></p><div class="jnav"><button class="btn go" data-pj="next">' + (left ? $t("Next", "下一題") : $t("See the result", "看結果")) + "</button>" +
     (i ? '<button class="btn quiet" data-pj="back">' + $t("Back to the last question", "回上一題") + "</button>" : "") + "</div>";
-  if (PJ.a.ltc === 0 && PJ.a.heat !== 2 && ["faint", "paper"].includes(PJ.k)) { const c = pjCalc(PJ.a); h += '<div class="jstat"><span>' + $t("So far: ", "到目前：") + "</span>" + fig("safe", $t("Body safety: ", "身體安全：") + safeTxt(c)) + "</div>"; }
+  if (i > 3) h += '<div class="jsofar"><p>' + fig("cost", $t("Spent so far", "到目前花掉的")) + "</p>" + costHtml(pjCalc(PJ.a)) + "</div>";
   st.innerHTML = h; if (!keep) pjShow(st);
 }
+/* 稱呼跟著第 1 題變：照顧老伴的人看到「老伴」，陪家人的人看到「你」 */
+const pjW = s => PJ.a.who === 3 ? s.replace(/長輩/g, "老伴").replace(/([Yy])our elder/g, "$1our partner") : PJ.a.who === 1 && ["ride", "w0", "ask"].includes(PJ.k) ? s.replace(/家人(?=要|又|六點|請假|提早)/g, "你").replace("Family finish work", "You finish work").replace("A family member leaves", "You leave").replace(/^(Someone takes|Family take) time/, "You take time") : s;
+/* 上方的六站進度：走過、目前、下一站；往下捲也看得到。第 6 站「誰付錢」就是結局頁的代價 */
+const PST = () => [$t("Pier", "碼頭"), $t("Can I use it?", "資格檢查站"), $t("Waiting", "等候站"), $t("Surprise", "突發狀況站"), $t("Your say", "大家來評理站"), $t("Who pays?", "誰付錢站")];
+const pjSt = k => k === "re" && PJ.a.heat !== 2 ? 3 : { who: 0, where: 0, ltc: 1, ready: 1, noon: 2, time: 2, heat: 2, re: 2, w2: 2, ride: 2, faint: 3, ev: 3, fv: 3, st: 3, w1: 3, w0: 4, ask: 4, hard: 4 }[k];
+/* 還有幾題：還沒確定的先算最多的，數字只會變少 */
+const pjLeft = (i, f) => (PJ.a.where === undefined || (PJ.a.where === 2 && PJ.a.ride === undefined && PJ.a.heat !== 2) ? 9 : f.length) - i - 1;
+function pjTrail(end) {
+  const n = end ? 5 : pjSt(PJ.k), N = PST();
+  return '<div class="jtrail"><ol aria-hidden="true">' + N.map((x, q) => '<li class="' + (q < n ? "ok" : q === n ? "on" : "") + '">' + (q < n ? "✓" : q + 1) + "</li>").join("") + "</ol><p><b>" + $t("Station " + (n + 1) + ": ", "第 " + (n + 1) + " 站 ") + N[n] + "</b><span>" + (end ? $t("Last station", "最後一站") : $t("Next: ", "下一站：") + N[n + 1]) + "</span></p></div>";
+}
+/* hot 流汗、worry 擔心、ok 開心 */
+const pjNow = () => PJ.k === "faint" || pjCalc(PJ.a).risk ? "worry" : ["ride", "re", "w2"].includes(PJ.k) || (PJ.k === "ev" && pjHot(PJ.a)) ? "hot" : PJ.k === "ev" || PJ.k === "fv" ? "worry" : "";
+const pjMood = m => '<span class="jmood">' + MASC_IMG(56) + (m ? '<b aria-hidden="true">' + { hot: "💦", worry: "😟", ok: "😊" }[m] + "</b>" : "") + "</span>";
 function pjShow(st) {
   st.classList.remove("pjin"); void st.offsetWidth; st.classList.add("pjin");
   const o = document.getElementById("pubj"); if (o) o.scrollTop = 0;
@@ -3495,72 +3611,104 @@ function pjShow(st) {
 function pjNext() {
   const e = document.getElementById("jerr");
   if (PJ.a[PJ.k] === undefined) { e.hidden = false; e.textContent = $t("Please choose one answer first.", "請先選一個答案。"); return; }
-  spkStop(); const f = pjFlow(PJ.a), i = f.indexOf(PJ.k);
+  spkStop(); pjClean(PJ.a); const f = pjFlow(PJ.a), i = f.indexOf(PJ.k);
   track("journey_step", { step: PJ.k, n: i + 1, of: f.length });
   /* 從結果頁回來改一題：後面還有沒答的才繼續問 */
-  let n = i + 1; if (PJ.edit) while (n < f.length && PJ.a[f[n]] !== undefined) n++;
-  if (n >= f.length) { PJ.k = "end"; PJ.edit = false; PUB.draft = null; PUB.last = { a2: Object.fromEntries(f.map(k => [k, PJ.a[k]])) }; PJ.a = Object.assign({}, PUB.last.a2); pubStore(); track("journey_complete", { went: pjCalc(PJ.a).went, days: pjCalc(PJ.a).days }); }
+  pjClean(PJ.a); let n = i + 1; if (PJ.edit) while (n < f.length && PJ.a[f[n]] !== undefined) n++;
+  if (n >= f.length) { PJ.k = "end"; PJ.edit = false; PUB.draft = null; PUB.last = { v: 4, a2: pjKeep(PJ.a) }; PJ.a = Object.assign({}, PUB.last.a2); pubStore(); track("journey_complete", { went: pjCalc(PJ.a).went, days: pjCalc(PJ.a).days }); }
   else { PJ.k = f[n]; pjDraft(); }
   pjRender();
 }
 function pjBack() { spkStop(); const f = pjFlow(PJ.a), i = f.indexOf(PJ.k); if (i > 0) { PJ.k = f[i - 1]; PJ.edit = false; pjDraft(); pjRender(); } }
+const pjKeep = a => { const o = {}; pjFlow(a).concat("evt").forEach(k => { if (a[k] !== undefined) o[k] = a[k]; }); return o; };
 /* 只改一個答案，哪一個能讓結局變好；改了以後有新題目，就接著問 */
 function pjBetter() {
   if (pjCalc(PJ.a).tone === "good") return null; /* 已經是好結局，不再勸人改 */
-  const a = PJ.a, rank = c => ({ bad: 0, warn: 1, good: 2 })[c.tone] * 10 + c.safe * 3 + c.care, now = rank(pjCalc(a)); let best = null;
-  pjFlow(a).forEach(k => { if (!["time", "heat", "re", "ride", "paper", "noon", "ask"].includes(k)) return;
-    (k === "time" ? [8, 10, 12] : [0, 1, 2]).forEach(v => { if (v === a[k]) return;
-      const b = Object.assign({}, a, { [k]: v }), miss = pjFlow(b).filter(q => b[q] === undefined), d = pjCalc(Object.assign({ re: 0, paper: 0, faint: 1, ask: 1 }, b)), g = rank(d) - now;
-      if (g > 0 && (!best || g > best.g)) best = { k: k, v: v, d: d, g: g, more: miss.length > 0 }; }); });
+  const a = PJ.a, rank = c => ({ bad: 0, warn: 1, good: 2 })[c.tone] * 20 + c.safe * 3 + c.care - (c.cost[0] + c.cost[1] + c.cost[2]) / 10, c0 = pjCalc(a), now = rank(c0); let best = null;
+  pjFlow(a).forEach(k => { if (["who", "ltc", "where", "hard", "faint"].includes(k)) return;
+    (k === "time" ? [8, 10, 12] : pjStep(k, a).o.map((o, n) => n)).forEach(v => { if (v === a[k]) return;
+      if (k === "heat" && v === 2 && !pjFaint(a)) return; /* 不勸人不出門 */
+      const b = pjSet(a, k, v), miss = pjFlow(b).filter(q => b[q] === undefined), d = pjCalc(Object.assign({ re: 0, faint: 1, ask: 1 }, b)), g = rank(d) - now - (miss.length ? 3 : 0);
+      if (c0.risk && d.risk >= c0.risk) return; /* 剛剛有危險，先改危險的那一題 */
+      if (g > 1 && (!best || g > best.g)) best = { k: k, v: v, d: d, g: g, more: miss.length > 0 }; }); });
   return best;
 }
 function pjTry(k, v) {
-  PJ.shared = false; PJ.a[k] = v; const f = pjFlow(PJ.a), miss = f.find(q => PJ.a[q] === undefined);
+  PJ.shared = false; PJ.a = pjSet(PJ.a, k, v); const f = pjFlow(PJ.a), miss = f.find(q => PJ.a[q] === undefined);
   if (miss) { PJ.k = miss; PJ.edit = true; pjDraft(); }
-  else { PJ.a = Object.fromEntries(f.map(q => [q, PJ.a[q]])); PUB.last = { a2: Object.assign({}, PJ.a) }; pubStore(); }
+  else { PJ.a = pjKeep(PJ.a); PUB.last = { v: 4, a2: Object.assign({}, PJ.a) }; pubStore(); }
   pjRender();
 }
 function shareText() {
   const c = pjCalc(PJ.a);
+  if (c.scam) return $t("In this game I fell for a fake care officer. Assessments are free: check with 1966. Try it.", "我在遊戲裡被假的長照專員騙了。評估不用錢，接到電話先打 1966 查證。你也來試試看。");
   if (c.fresh) return c.care ? $t("I practised applying for long-term care with Banyan. It starts with a call to 1966. Try it.", "我和阿榕練習了一次申請長照，從打 1966 開始。你也來試試看。") : $t("I practised applying for long-term care with Banyan and stopped halfway. Can you get through?", "我和阿榕練習申請長照，這次停在半路。你來試試，能不能打通？");
   if (c.faint) return $t("In this game I walked in the midday heat and got dizzy halfway. On very hot days, go early or by car. Try it.", "我在遊戲裡大熱天走路去，走到一半就頭暈了。天很熱，要早點出門或坐車。你也來走走看。");
-  if (c.went) return $t("I walked a care journey with Banyan. It was hot, but care stayed connected.", "我和阿榕走了一趟照護路。天氣很熱，照顧還是接上了。");
+  if (c.went) return c.tone === "good" ? $t("I walked a care journey with Banyan. It was hot, but care stayed connected.", "我和阿榕走了一趟照護路。天氣很熱，照顧還是接上了。") : $t("I walked a care journey with Banyan: ", "我和阿榕走了一趟照護路：") + pjEnd(PJ.a, c)[0] + $t(" Can you do it better?", "你來走，會怎麼選？");
   if (c.tone === "good") return $t("Too hot today, so Banyan and I stayed home and moved the visit to tomorrow. Care carries on.", "天太熱，我和阿榕今天在家休息，改約明天。照顧沒有斷。");
   return $t("I walked a care journey with Banyan. This time care did not connect. Try it and see where your route breaks.", "我和阿榕走了一趟照護路，這次照顧沒有接上（遊戲情境）。你也來走走看，路會斷在哪裡。");
 }
+/* 走到第幾站：0 家、1 路上、2 櫃檯、3 目的地門口、4 走到了 */
+function pjAt(a, c) {
+  if (c.fresh) return c.care === 0 || c.scam ? 1 : c.care === 3 ? 3 : 2;
+  return c.stay || pjX("w2", a).care !== undefined ? 0 : c.faint ? 1 : c.went ? 4 : pjX("ev", a).care !== undefined ? pjStep("ev", a).at || 1 : 3;
+}
 /* 路線圖：四站，走到哪裡停下來。s：ok 走過、stop 停在這裡、rest 今天休息、todo 還沒走到 */
 function pjRoute(a, c) {
-  const N = c.fresh ? [$t("Prepare", "準備"), $t("Call 1966", "打 1966"), $t("Home visit", "專員來訪"), $t("Care plan", "訂計畫")] : [$t("Home", "家"), $t("Street", "路上"), $t("Front desk", "櫃檯"), T(JS().where.o[a.where].s)];
-  const at = c.fresh ? (c.care === 0 ? 1 : c.care === 1 ? 2 : 3) : c.stay ? 0 : c.faint ? 1 : c.went ? 4 : 2, good = c.tone === "good";
+  const N = c.fresh ? [$t("Prepare", "準備"), $t("Apply", "提出申請"), $t("Home visit", "專員來訪"), $t("Care plan", "訂計畫")] : [$t("Home", "家"), $t("Street", "路上"), $t("Front desk", "櫃檯"), T(JS().where.o[a.where].s)];
+  const at = pjAt(a, c), good = c.tone === "good" || (c.fresh && c.care === 3 && !c.scam);
   const cap = at === 4 ? $t("All the way there.", "一路走到了。") : c.fresh && good ? $t("Next stop: ", "下一站：") + N[at] : c.stay && good ? $t("Resting at home today. We go tomorrow.", "今天在家休息，明天再走。") : $t("The route stops at: ", "路停在：") + N[at];
   return '<div class="jroute" aria-hidden="true">' + N.map((n, i) => '<span class="' + (i < at ? "ok" : i > at || (c.fresh && good) ? "todo" : good ? "rest" : "stop") + '"><i>' + (i < at ? "✓" : i > at || (c.fresh && good) ? "" : good ? "✓" : "✕") + "</i>" + n + "</span>").join("") + '</div><p class="jcap"><b>' + cap + "</b></p>";
 }
 /* 結局之後的下一步：第一顆看「哪裡最難」，第二顆看「今天要去哪裡」 */
+function tipBox(k) { const t = DATA.journey.tips[k]; return '<div class="mapinfo jtip"><p>' + pjW(T(t.t)) + "</p>" + (t.tel ? '<a class="btn quiet callbtn" href="tel:' + t.tel + '">' + T(t.lab) + "</a>" : "") + '<p class="jsrc">' + (t.url ? $t("Source: ", "來源：") + '<a href="' + t.url + '" target="_blank" rel="noopener">' + esc(tr(t.src)) + "</a>" : esc(tr(t.src))) + "</p></div>"; }
+/* 剛剛遇到的事，在臺南怎麼辦：最多兩條，都有來源 */
+function pjTips(a, c) {
+  const f = pjFlow(a), l = a.hard === 1 && !c.fresh ? [["daybus"], ["card", "yellow"], []][a.where] : []; ["fv", "ev", "w0", "w1", "w2", "ride"].forEach(k => { if (!f.includes(k)) return; const t = k === "ride" ? pjX(k, a).tip : pjStep(k, a).tip; if (t && !l.includes(t)) l.push(t); });
+  if (c.scam) return ""; if (c.worn && !l.includes("carer")) l.unshift("carer"); if (a.who === 0) l.splice(0, l.length, ...l.filter(k => k !== "carer")); /* 自己去的人不是照顧者 */
+  return l.slice(0, 2).map(tipBox).join("");
+}
+/* 剛剛危險的是哪一件，就提醒哪一件 */
+function pjRisk(a) { const k = pjFlow(a).find(q => pjX(q, a).risk); return k ? pjW(T(pjOpt(k, a).r)) : $t("Even a short walk is dangerous at the hottest time.", "天最熱的時候，走一小段也很危險。"); }
+/* 結局的一句話：先說最要緊的那一件 */
+function pjEnd(a, c) {
+  if (c.scam) return [$t("The money is gone. It was a scam.", "錢匯出去了，這是詐騙。"), $t("The home assessment is free. Call 165 now, then 1966 to check.", "專員來評估不用錢。先打 165，再打 1966 查證。")];
+  if (c.fresh) return [[$t("The application has stopped.", "申請停在半路。"), $t("Call 1966 again on the next working day, all right?", "下一個上班日，再打一次 1966，好嗎？")], [$t("The application started, but the needs were not stated.", "申請開始了，但需要沒有說出來。"), $t("Tell the care manager what an ordinary day is like. It is no trouble.", "平常怎麼過，就照實跟專員說，不算麻煩人。")], 0,
+    c.worn ? [$t("The application has started, but family are stretched.", "申請開始了，但家人快撐不住。"), a.who === 0 ? $t("Tell the care manager your family cannot keep covering for you.", "專員來的時候，也說家人沒辦法一直請假。") : $t("Tell 1966 the carer is exhausted too. That is also a need.", "打 1966 時，也說照顧的人很累。這也是需要。")] : [$t("The application has started.", "申請開始了。"), $t("A case manager plans with you next. Ask: who will phone me, and when does it start?", "接下來 A 單位個管員會一起訂計畫。問清楚：誰會打給我？什麼時候開始？")]][c.care];
+  if (c.faint) return [$t("Dizzy halfway. You had to stop.", "走到一半頭暈，只能停下來。"), $t("Safety comes first. Next time go by car, or early in the morning.", "人平安最重要。下次坐車去，或一大早出門。")];
+  if (c.stay) return c.care === 2 ? [$t("Rest today. Care carries on.", "今天休息，照顧沒有斷。"), c.risk ? $t("It can be too hot at home as well. Turn on the cooling, and have someone look in.", "在家也會中暑。開冷氣，請人來看一下。") : c.alone ? $t("Safe at home, but no company all day. Phone them tonight.", "在家平安，但一整天沒人說話。晚上打個電話聊聊。") : c.worn ? $t("Staying home also takes family time. Share it out.", "在家也要有人顧，找人一起分擔。") : $t("Resting at home in this heat is a good decision.", "大熱天在家休息，是好決定。")] : [$t("You did not go today.", "今天沒有去。"), c.care ? $t("Seven days is long. Who can phone and check in?", "七天有點久，找誰先打電話關心一下？") : $t("No next date yet. Shall we phone now?", "還沒約下次。現在打電話約，好嗎？")];
+  if (!c.went) return [$t("You did not get there today.", "今天沒有去成。"), c.care === 2 ? $t("The next date is set, so care has not broken.", "下次約好了，照顧沒有斷。") : c.care ? $t("Seven days is long. Who can phone and check in?", "七天有點久，找誰先打電話關心一下？") : $t("No next date yet. Shall we phone now?", "還沒約下次。現在打電話約，好嗎？")];
+  if (c.risk) return [$t("You arrived, but it was risky.", "到了，但剛剛很危險。"), pjRisk(a)];
+  if (c.worn) return [$t("You arrived, but family are stretched.", "到了，但家人快撐不住。"), $t("One person cannot carry it all. Share it out.", "不能都靠同一個人，找人一起分擔。")];
+  if (c.tired) return [$t("You arrived, worn out.", "到了，但累壞了。"), $t("Going slowly is fine. Next time save some energy for coming home.", "下次留一點力氣回家。")];
+  if (c.dear) return [$t("You arrived, but it cost a lot.", "到了，但花了不少錢。"), $t("Ask which rides and services are subsidised.", "問問看，哪些車資和服務有補助。")];
+  if (c.short) return [$t("You arrived, but only for a short while.", "到了，但只待了一下。"), a.where === 2 ? $t("Leave a little earlier to have time for questions.", "早一點出門，才有時間慢慢問。") : $t("Leaving a little earlier gives you lunch and company.", "早一點出門，才趕得上活動和午餐。")];
+  const near = [3, 2, 3].findIndex((n, i) => c.cost[i] >= n);
+  if (near >= 0) return [$t("You arrived. Care stayed connected.", "到了，照顧有接上。"), [$t("It took a lot of energy today. Rest early tonight.", "今天花了很多力氣，晚上早點休息。"), $t("It took a lot of family time today. Find someone to share the next trip.", "今天用掉很多家人的時間。下次找人輪流。"), $t("It cost quite a bit today. Ask which fares are subsidised.", "今天花了不少錢。問問看，哪些車資有補助。")][near]];
+  return [$t("You arrived. Care stayed connected.", "到了，照顧有接上。"), $t("Today’s energy, time and money are all manageable.", "今天的力氣、時間和錢，都還撐得住。")];
+}
 function pjNextHelp(a, c) {
   const need = (id, t, go) => '<button class="btn ' + (go ? "go" : "quiet") + '" data-need="' + id + '">' + t + "</button>", card = (id, t, go) => '<button class="btn ' + (go ? "go" : "quiet") + '" data-needcard="' + id + '">' + t + "</button>";
   const first = go => a.hard === 0 ? need("cool", $t("Find a cool place nearby", "找附近的涼爽地點"), go) : a.hard === 1 ? need("ride", $t("Find a ride to the doctor or rehab", "找看病、復健的接送車"), go)
     : c.fresh ? card("apply", $t("See how to apply, step by step", "看申請的四個步驟"), go) : need("start", $t("Find who can arrange care", "找幫忙安排的人"), go);
   const note = a.hard === 1 ? "<p>" + (a.where === 0 && !c.fresh ? $t("These rides are for the doctor, rehab and dialysis. For day care, ask the centre whether it offers a ride.", "這種車只能去看病、復健、洗腎。去日照中心，請問中心有沒有接送。") : $t("These rides are for the doctor, rehab and dialysis only.", "這種車只能去看病、復健、洗腎。")) + "</p>" : "";
-  const said = "<p>" + $t("You said the hardest part was “", "你說最難的是「") + optTxt("hard", a.hard) + $t("”. Start here:", "」，先從這裡開始：") + "</p>";
-  if (c.fresh) return '<div class="jnav jgo"><p>' + $t("For real: 1966 answers Monday to Friday, 8:30–12:00 and 1:30–5:30 pm.", "真的要申請：1966 週一到週五有人接，上午 8:30 到 12:00、下午 1:30 到 5:30。") + '</p><a class="btn go callbtn" href="tel:1966">' + $t("Call 1966", "打 1966") + "</a>" + said + first(false) + note + "</div>";
-  return '<div class="jnav jgo">' + said + first(true) + note + [need("day", $t("Find day-care centres near me", "找附近的日照中心")), need("eat", $t("Find community stations near me", "找附近的社區據點")), need("dem", $t("Find dementia care near me", "找失智共照中心、據點"))][a.where] + "</div>";
+  const said = "<p>" + (c.worn ? $t("Family time ran out today. Share the load first:", "今天家人的時間用太多了，先找人分擔：") : $t("You said the hardest part was “", "你說最難的是「") + optTxt("hard", a.hard) + $t("”. Start here:", "」，先從這裡開始：")) + "</p>";
+  if (c.scam) return '<div class="jnav jgo"><p>' + $t("If this really happens, phone the anti-fraud line.", "如果真的遇到，馬上打反詐騙專線。") + '</p><a class="btn go callbtn" href="tel:165">' + $t("Call 165", "打 165") + '</a><a class="btn quiet callbtn" href="tel:1966">' + $t("Call 1966 to check", "打 1966 查證") + "</a></div>";
+  const main = go => c.worn ? need("rest", $t("Find support for carers", "找讓家人喘口氣的服務"), go) : first(go), note2 = c.worn ? "" : note;
+  if (c.fresh) return '<div class="jnav jgo"><p>' + $t("For real: 1966 answers Monday to Friday, 8:30–12:00 and 1:30–5:30 pm.", "真的要申請：1966 週一到週五有人接，上午 8:30 到 12:00、下午 1:30 到 5:30。") + '</p><a class="btn go callbtn" href="tel:1966">' + $t("Call 1966", "打 1966") + "</a>" + said + main(false) + note2 + "</div>";
+  return '<div class="jnav jgo">' + said + main(true) + note2 + [need("day", $t("Find day-care centres near me", "找附近的日照中心")), need("eat", $t("Find community stations near me", "找附近的社區據點")), need("dem", $t("Find dementia care near me", "找失智共照中心、據點"))][a.where] + (a.who === 2 && a.hard !== 2 ? need("start", $t("Care office in your elder’s district", "長輩那一區的照管中心電話")) : "") + "</div>";
 }
 function pjResult(keep) {
   const st = document.getElementById("pjstage"), a = PJ.a, c = pjCalc(a), f = pjFlow(a), b = pjBetter(), url = shareUrl() + pjHash(), txt = shareText();
-  const ttl = c.fresh ? [$t("The application has not started.", "申請還沒開始。"), $t("The application started, but the needs were not stated.", "申請開始了，但需要沒有說出來。"), "", $t("The application has started.", "申請開始了。")][c.care]
-    : c.faint ? $t("Dizzy halfway. You had to stop.", "走到一半頭暈，只能停下來。") : c.went ? $t("You arrived. Care stayed connected.", "到了，照顧有接上。") : c.stay ? (c.care === 2 ? $t("Rest today. Care carries on.", "今天休息，照顧沒有斷。") : $t("You did not go today.", "今天沒有去。")) : $t("You did not get in today.", "今天沒有進去。");
-  const say = c.fresh ? [$t("Call 1966 again on the next working day, all right?", "下一個上班日，再打一次 1966，好嗎？"), $t("Tell the care manager what an ordinary day is like. It is no trouble.", "平常怎麼過，就照實跟專員說，不算麻煩人。"), "", $t("Next, a care manager visits. Ask 1966 how long the wait is.", "接下來專員會到家裡看狀況。要等多久，打 1966 時問清楚。")][c.care]
-    : c.faint ? $t("Safety comes first. Next time go by car, or early in the morning.", "人平安最重要。下次坐車去，或一大早出門。")
-    : c.went ? [$t("You waited in the shade, and the shuttle came.", "在陰涼處等，車也等到了。"), $t("By car, so no walking in the heat.", "坐車去，不用在大熱天走路。"), $t("You made it. On hot days, take care when walking.", "慢慢走，也走到了。天熱走路，還是要小心。")][a.ride]
-    : c.care === 0 ? $t("No next date yet. Shall we phone now?", "還沒約下次。現在打電話約，好嗎？") : c.care === 1 ? $t("Seven days is long. Who can phone and check in?", "七天有點久，找誰先打電話關心一下？")
-    : c.stay ? $t("Resting at home in this heat is a good decision.", "大熱天在家休息，是好決定。") : $t("Bring the paper tomorrow.", "明天把資料帶來就好。");
-  const lab = { ltc: $t("Applied?", "申請長照"), ready: $t("Prepare", "先準備"), noon: $t("No answer", "沒人接"), ask: $t("Home visit", "專員來訪"), faint: $t("Dizzy", "頭暈時"), who: $t("Who", "誰去"), where: $t("Where", "去哪裡"), time: $t("When", "幾點"), heat: $t("Hot day", "天氣熱"), re: $t("Next date", "下次"), ride: $t("Shuttle", "等車"), paper: $t("Missing paper", "少資料"), hard: $t("Hardest part", "最難的") };
+  const E = pjEnd(a, c), ttl = E[0], say = E[1];
+  const lab = { st: $t("At home", "在家時"), w0: $t("Going home", "回家時"), w1: $t("At the door", "到門口"), w2: $t("Before leaving", "出門前"), ev: $t("Surprise", "突發狀況"), fv: $t("Surprise", "突發狀況"), ltc: $t("Applied?", "申請長照"), ready: $t("Prepare", "先準備"), noon: $t("No answer", "沒人接"), ask: $t("Home visit", "專員來訪"), faint: $t("Dizzy", "頭暈時"), who: $t("Who", "誰去"), where: $t("Where", "去哪裡"), time: $t("When", "幾點"), heat: $t("Hot day", "天氣熱"), re: $t("Next date", "下次"), ride: $t("How", "怎麼去"), hard: $t("Hardest part", "最難的") };
   let h = (PJ.shared ? '<p class="stt chk">' + $t("Shared by family, view only", "家人分享給你看的") + "</p>" : "") +
-    '<div class="jend ' + c.tone + '"><h2 tabindex="-1">' + ttl + "</h2>" + pjRoute(a, c) +
-    (c.fresh ? "" : '<p class="jres">' + fig("safe", $t("Body safety: ", "身體安全：") + '<b id="rsafe">' + safeTxt(c) + "</b>") + " " + fig("days", $t("Care: ", "照顧：") + '<b id="rcare">' + careTxt(c) + "</b>") + "</p>") + "</div>" +
-    '<div class="jsay">' + MASC_IMG(56) + "<p>" + say + "</p></div>" + pjNextHelp(a, c);
-  if (c.faint) h += '<div class="mapinfo"><p><b>' + $t("If this really happens", "如果真的發生") + "</b></p><p>" + $t("Move somewhere cool, loosen clothes, wipe with cool water. Sip water only if fully awake. Cannot be woken or confused: give no water, call 119.", "到涼的地方，鬆開衣服，用涼水擦身體。人清醒才慢慢喝水。叫不醒、講話怪怪的，不要餵水，馬上打 119。") + '</p><a class="btn quiet callbtn" href="tel:119">' + $t("Call 119", "打 119") + "</a></div>";
-  if (b) h += '<div class="mapinfo"><p><b>' + $t("What if you chose “", "如果改成「") + optTxt(b.k, b.v) + $t("”?", "」") + "</b></p><p>" + (c.fresh ? $t("Application: ", "申請：") + careTxt(c) + " → " + careTxt(b.d) : [c.safe !== b.d.safe ? $t("Body safety: ", "身體安全：") + safeTxt(c) + " → " + safeTxt(b.d) : "", !b.more && c.care !== b.d.care ? $t("Care: ", "照顧：") + careTxt(c) + " → " + careTxt(b.d) : ""].filter(Boolean).join("<br>")) + '</p><button class="btn quiet" style="width:100%;margin-top:8px" data-pj="try:' + b.k + ":" + b.v + '">' + (b.more ? $t("Try it and go on", "改改看，接著走") : $t("Try it", "改改看")) + "</button></div>";
+    pjTrail(true) + '<div class="jend ' + c.tone + '"><h2 tabindex="-1">' + ttl + "</h2>" + pjRoute(a, c) +
+    (c.fresh ? "" : '<p class="jres">' + fig("safe", $t("Body safety: ", "身體安全：") + '<b id="rsafe">' + safeTxt(c) + "</b>") + " " + fig("days", $t("Care: ", "照顧：") + '<b id="rcare">' + careTxt(c) + "</b>") + "</p>") + '<div class="jsofar"><p>' + fig("cost", $t("What today cost", "今天的代價")) + "</p>" + costHtml(c) + "</div></div>" +
+    '<div class="jsay">' + pjMood(c.tone === "good" ? "ok" : "worry") + "<p>" + say + "</p></div>" + pjNextHelp(a, c);
+  const tips = pjTips(a, c); if (tips) h += '<h3 class="jtiph">' + $t("In Tainan, you can do this", "剛剛的事，在臺南可以這樣辦") + "</h3>" + tips;
+  if (c.faint) h += '<div class="mapinfo"><p><b>' + $t("If this really happens", "如果真的發生") + "</b></p><p>" + $t("Move somewhere cool, loosen clothes, wipe with cool water. Sip water only if fully awake. Cannot be woken or confused: give no water, call 119.", "到涼的地方，鬆開衣服，用涼水擦身體。人清醒才慢慢喝水。叫不醒、講話怪怪的，不要餵水，馬上打 119。") + "</p><p>" + $t("Temperature keeps rising or hard to breathe: call 119. No better after resting: see a doctor.", "體溫一直升高、喘不過氣，也打 119。休息以後沒有比較好，去看醫生。") + '</p><a class="btn quiet callbtn" href="tel:119">' + $t("Call 119", "打 119") + "</a></div>";
+  if (b) h += '<div class="mapinfo"><p><b>' + $t("What if you chose “", "如果改成「") + optTxt(b.k, b.v) + $t("”?", "」") + (b.k === "time" && a.heat === 0 ? $t(" (one hour earlier: " + hourTxt(pjHour({ time: b.v, heat: 0 })) + ")", "（提早一小時，" + hourTxt(pjHour({ time: b.v, heat: 0 })) + "出門）") : "") + "</b></p><p>" + (c.fresh ? (c.care !== b.d.care ? $t("Application: ", "申請：") + careTxt(c) + " → " + careTxt(b.d) : $t("The application goes on, and the load is lighter.", "申請一樣往前走，負擔比較輕。")) : [c.safe !== b.d.safe ? $t("Body safety: ", "身體安全：") + safeTxt(c) + " → " + safeTxt(b.d) : "", !b.more && c.care !== b.d.care ? $t("Care: ", "照顧：") + careTxt(c) + " → " + careTxt(b.d) : "", !b.more && c.tone !== "good" && b.d.tone === "good" ? $t("The ending turns green.", "結局會變成綠色。") : ""].filter(Boolean).join("<br>")) + '</p><button class="btn quiet" style="width:100%;margin-top:8px" data-pj="try:' + b.k + ":" + b.v + '">' + (b.more ? $t("Try it and go on", "改改看，接著走") : $t("Try it", "改改看")) + "</button></div>";
   h += '<details class="more" id="jshare"><summary>' + $t("Send to family", "傳給家人") + '</summary><p id="pjsharetext">' + txt + '</p><div class="sharebtns"><a class="btn" id="shline" data-share="line" target="_blank" rel="noopener" href="https://line.me/R/share?text=' + encodeURIComponent(txt + "\n" + url) + '">' + $t("Send on LINE", "用 LINE 傳給家人") + '</a><a class="btn quiet" id="shthreads" data-share="threads" target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text=' + encodeURIComponent(txt + "\n" + url) + '">' + $t("Post on Threads", "貼到 Threads") + '</a><button class="btn quiet" data-pj="copylink">' + $t("Copy link", "複製連結") + '</button></div><div class="qrrow"><div class="qr">' + QR_SVG + "</div><p>" + $t("Scan to open the site on a phone.", "用手機掃描，打開網站。") + "</p></div></details>";
   h += '<details class="more" id="jchg"><summary>' + $t("See or change my answers", "看我的答案，或改一題") + '</summary><ul class="jlist">' + f.map(k => "<li><span><b>" + lab[k] + "</b>" + optTxt(k, a[k]) + '</span><button class="btn quiet" data-pj="edit:' + k + '" aria-label="' + $t("Change: ", "改這一題：") + lab[k] + '">' + $t("Change", "改") + "</button></li>").join("") + "</ul></details>";
   h += '<div class="jnav"><button class="btn quiet" data-ov="pubj">' + $t("Walk again", "再走一趟") + '</button><p class="jp">' + $t("A game scenario, not a health assessment.", "這是遊戲情境，不是健康評估。") + "</p></div>";
@@ -3572,16 +3720,16 @@ function pjLegacy(st) {
   st.innerHTML = '<div class="jsay">' + MASC_IMG(72) + "<p>" + $t("This trip was made in an earlier version.", "這是舊版的旅程紀錄。") + '</p></div><h2 tabindex="-1">' + $t("The route", "走過的路") + '</h2><ul class="jlist">' + a.map(x => "<li><span>" + esc(tr(String(x))) + "</span></li>").join("") + '</ul><div class="jnav"><button class="btn go" data-ov="pubj">' + $t("Walk the new version", "走走看新版") + "</button></div>";
   pjShow(st);
 }
-const JK = ["who", "ltc", "where", "time", "heat", "re", "ride", "faint", "paper", "ready", "noon", "ask", "hard"], JK2 = ["who", "where", "time", "heat", "re", "ride", "paper", "hard"];
-function pjHash() { return "#j=" + btoa("3," + JK.map(k => PJ.a[k] === undefined ? -1 : PJ.a[k]).join(",")); }
+const JK = ["who", "ltc", "where", "time", "heat", "re", "w2", "ride", "faint", "evt", "ev", "st", "w0", "w1", "ready", "noon", "ask", "fv", "hard"], JK3 = ["who", "ltc", "where", "time", "heat", "re", "ride", "faint", "paper", "ready", "noon", "ask", "hard"], JK2 = ["who", "where", "time", "heat", "re", "ride", "paper", "hard"];
+function pjHash() { return "#j=" + btoa("4," + JK.map(k => PJ.a[k] === undefined ? -1 : PJ.a[k]).join(",")); }
 function pjDecode(raw) {
   const t = atob(raw); if (!/^[\d,:-]+$/.test(t)) return { legacy: JSON.parse(decodeURIComponent(t)) };
   const n = t.split(",").map(Number);
-  const K = n[0] === 3 && n.length === JK.length + 1 ? JK : n[0] === 2 && n.length === 9 ? JK2 : null;
+  const K = n[0] === 4 && n.length === JK.length + 1 ? JK : n[0] === 3 && n.length === JK3.length + 1 ? JK3 : n[0] === 2 && n.length === 9 ? JK2 : null;
   if (K) {
-    const a = {}; K.forEach((k, i) => { const v = n[i + 1], ok = k === "time" ? v >= 7 && v <= 16 : v >= 0 && v <= 2; if (Number.isInteger(v) && ok) a[k] = v; });
-    if (K === JK2) return { legacy: { a: pjOld(a) } };
-    if (!pjFlow(a).every(k => a[k] !== undefined)) throw new Error("bad link"); return { a: a };
+    const a = {}; K.forEach((k, i) => { const v = n[i + 1], ok = k === "time" ? v >= 7 && v <= 16 : v >= 0 && v <= 99; if (Number.isInteger(v) && ok) a[k] = v; });
+    if (K !== JK) return { legacy: { a: pjOld(a) } };
+    if (a.evt !== undefined && !pjFits(a.evt, a) || !pjFlow(a).every(k => a[k] !== undefined && (k === "time" || pjOpt(k, a)))) throw new Error("bad link"); return { a: a };
   }
   const O = [["我自己", "陪爸媽", "我是照顧者", "路人，關心一下"], ["YMCA東門日間照顧中心", "德光愛心會社區照顧關懷據點", "成大醫院社區健康照護中心", "澄輝日照中心"], null, ["提早出發，避開正午", "照原計畫，帶水帶帽", "改搭接駁車", "今天先取消"], ["等，找騎樓站", "走陰涼路，多 12 分鐘", "打電話給家人來載", "走最短路，衝過去"], ["打 1966 長照專線", "找 A 單位個管師", "回家補文件再來", "上網查規定自己申訴"]];
   return { legacy: { a: O.map((o, i) => o ? o[n[i]] : n[i] + ":00").filter(Boolean) } };
@@ -3741,9 +3889,9 @@ function spkVoice() {
 /* 唸目前這個畫面：標題、說明、選項；電話號碼逐字唸 */
 function spkText() {
   const el = document.querySelector(".ovl#" + (OVS.find(m => document.body.classList.contains("ov-" + m)) || "landing"));
-  const q = "h1,h2,h3,p,dt,dd,li,label.pjopt,.dsel span,.lopt,.jcard,.heatbn", dg = "零一二三四五六七八九";
+  const q = "h1,h2,h3,p,dt,dd,li,label.pjopt,.dsel span,.lopt,.jcard,.heatbn,a[href^='tel:']", dg = "零一二三四五六七八九";
   const say = t => { t = t.replace(/\p{Extended_Pictographic}|\uFE0F|[ⓘ🔒★☆]/gu, " ").replace(/→/g, $t(" to ", "，變成")).replace(/\s+/g, " ").trim(); return S.lang === "zh" ? t.replace(/1966|0\d{1,3}(?:-\d{3,8}){1,2}/g, n => n.replace(/-/g, "").replace(/\d/g, d => dg[d] + " ")) : t.replace(/1966/g, "1 9 6 6"); };
-  return [...el.querySelectorAll(q)].filter(x => x.offsetParent !== null && !x.closest(".ovfoot,#tngrid,.jerr,.ovnote,.masccap") && !(x.parentElement.closest(q) && el.contains(x.parentElement.closest(q)))).slice(0, 26).map(x => say(x.innerText)).filter(Boolean).flatMap(t => t.split(/(?<=[。！？])/)).filter(x => x.trim());
+  return [...el.querySelectorAll(q)].filter(x => x.offsetParent !== null && !x.closest(".ovfoot,#tngrid,.jerr,.ovnote,.masccap") && !(x.parentElement.closest(q) && el.contains(x.parentElement.closest(q)))).slice(0, 70).map(x => say(x.innerText)).filter(Boolean).flatMap(t => t.split(/(?<=[。！？])/)).filter(x => x.trim());
 }
 function spkStart(btn) {
   SPK.btn = btn;
@@ -3855,7 +4003,7 @@ function rcInit() {
 
 /* ===== 事件 ===== */
 document.addEventListener("change", e => {
-  if (e.target.name === "jq") { PJ.a[PJ.k] = +e.target.value; const x = document.getElementById("jerr"), o = document.getElementById("jhour"); if (x) x.hidden = true; if (o) o.textContent = hourTxt(PJ.a.time); pjDraft(); const nx = document.querySelector('[data-pj="next"]'); if (nx && nx.getBoundingClientRect().bottom > innerHeight - 8) nx.scrollIntoView({ block: "end" }); }
+  if (e.target.name === "jq") { PJ.a = pjSet(PJ.a, PJ.k, +e.target.value); const x = document.getElementById("jerr"), o = document.getElementById("jhour"); if (x) x.hidden = true; if (o) o.textContent = hourTxt(PJ.a.time); pjDraft(); const nx = document.querySelector('[data-pj="next"]'); if (nx && nx.getBoundingClientRect().bottom > innerHeight - 8) nx.scrollIntoView({ block: "end" }); }
   if (e.target.id === "rcfrom") { RC.from = e.target.value; rcRender(); }
   if (e.target.id === "rcto") { RC.to = +e.target.value; rcRender(); }
 });
@@ -3896,7 +4044,7 @@ document.addEventListener("click", e => {
   const a = x.pj;
   if (a === "next") return pjNext();
   if (a === "back") return pjBack();
-  if (a === "h-" || a === "h+") { const v = Math.min(16, Math.max(7, (PJ.a.time === undefined ? 9 : PJ.a.time) + (a === "h+" ? 1 : -1))); PJ.a.time = v; pjDraft(); document.getElementById("jhour").textContent = hourTxt(v); document.querySelectorAll('[name="jq"]').forEach(r => { r.checked = +r.value === v; }); document.getElementById("jerr").hidden = true; return; }
+  if (a === "h-" || a === "h+") { const v = Math.min(16, Math.max(7, (PJ.a.time === undefined ? 9 : PJ.a.time) + (a === "h+" ? 1 : -1))); PJ.a = pjSet(PJ.a, "time", v); pjDraft(); document.getElementById("jhour").textContent = hourTxt(v); document.querySelectorAll('[name="jq"]').forEach(r => { r.checked = +r.value === v; }); document.getElementById("jerr").hidden = true; return; }
   if (a === "copylink") {
     const link = shareUrl() + pjHash(), no = () => { t.textContent = $t("Could not copy", "沒辦法複製，請用 LINE"); };
     track("journey_share", { via: "copy" });
@@ -3987,7 +4135,7 @@ function resNote(o) {
   if (o.k === "cool") return hoursT(o.x);
   if (o.k === "c") return $t("Serves: ", "服務里：") + esc(o.x);
   if (o.k === "day" || o.k === "multi") { const p = o.x.split("|"); return (p[0] ? $t("Size: " + p[0] + " people", "規模 " + p[0] + " 人") : "") + (p[1] ? $t(", dementia only", "，只收失智") : "") + (dis(o) ? $t(". The name says disability service: ask if older people are accepted", "。名稱寫身障，先問收不收長輩") : ""); }
-  if (o.k === "trans") return esc(o.x.split("|").filter(Boolean).map(z => /^\d/.test(z) ? $t("Phone hours ", "電話時間 ") + z.replace(/~/g, "–") : z).join($t(". ", "。")));
+  if (o.k === "trans") return esc(o.x.split("|").filter(Boolean).map(z => /^\d/.test(z) ? $t("Phone hours ", "電話時間 ") + z.replace(/~/g, "–").replace(/(\d\d:\d\d)(?=\d\d:\d\d)/g, $t("$1, ", "$1、")) : z).join($t(". ", "。")));
   return esc(o.x);
 }
 function resCard(o) {
@@ -4046,6 +4194,8 @@ function needHtml(nd) {
   h += '<h2 id="fcount" tabindex="-1">' + (nd.all ? $t(all.length + " in Tainan", "全臺南 " + all.length + " 家") : $t(dn + ": " + all.length + (all.length === 1 ? " place" : " places"), dn + "有 " + all.length + (nd.id === "cool" ? " 個可以去" : " 個可以問"))) + "</h2>";
   if (all.length > 8) h += '<label class="dsel"><span>' + $t("Look for a name, village or road (optional)", "找名字、里名或路名（可以不填）") + '</span><input id="fq" type="search" value="' + esc(FD.q) + '" autocomplete="off" enterkeyhint="search"></label>';
   h += '<div id="flist">' + listHtml(show, rest, hit.length, nd) + "</div>" + heatTip(nd);
+  if (nd.id === "ride") h += "<h2>" + $t("Other ways to get there", "還有這些車可以坐") + "</h2>" + ["rehab", "card", "yellow", "daybus"].map(tipBox).join("");
+  if (nd.id === "dem") h += tipBox("dem");
   h += '<div class="jnav">' + (nd.card ? '<button class="btn quiet" data-needcard="' + nd.card + '">' + (nd.id === "cool" ? $t("Looking after yourself in the heat", "天氣熱，怎麼照顧自己") : $t("Who can use it, and the cost", "誰可以用、要多少錢")) + "</button>" : "") + '<a class="btn quiet" target="_blank" rel="noopener" href="https://line.me/R/share?text=' + encodeURIComponent($t(dn + ": " + t + " (" + all.length + " places)", dn + "「" + t + "」有 " + all.length + " 個可以問") + "\n" + shareUrl() + "#f=" + nd.id + "." + d) + '">' + $t("Send this list on LINE", "把這一頁用 LINE 傳給家人") + "</a></div>" + back + srcLine(nd) + resFoot();
   return h;
 }
@@ -4131,7 +4281,7 @@ function navShow(v) {
   else if (v.ov === "pubj") {
     if (v.sh && sharedOpen()) { /* 分享連結的結果 */ }
     else {
-      const a = Object.keys(PJ.a).length ? PJ.a : (PUB.draft && PUB.draft.a) || (PUB.last && PUB.last.a2) || {}, f = pjFlow(a), miss = f.find(k => a[k] === undefined);
+      const a = Object.keys(PJ.a).length ? PJ.a : (PUB.draft && pjResume(PUB.draft).a) || (PUB.last && PUB.last.v === 4 && PUB.last.a2) || {}, f = pjFlow(a), miss = f.find(k => a[k] === undefined);
       PJ = { a: Object.assign({}, a), k: v.k === "end" ? (miss || "end") : f.includes(v.k) && (!miss || f.indexOf(v.k) <= f.indexOf(miss)) ? v.k : (miss || "end") };
       showOv("pubj"); pjRender();
     }
